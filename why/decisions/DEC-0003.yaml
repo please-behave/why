@@ -6,7 +6,7 @@ context: >-
 decision: >-
   Each component has its own repository. References to another repository use
   the alias declared according to the
-  [Why standard](https://github.com/why-first/why/blob/main/standard/README.md#artifact-references).
+  [Why specification](https://github.com/why-first/why/blob/main/spec/README.md#artifact-references).
 rationale: >-
   Repository boundaries keep code and its governing artifacts together.
   Declared aliases keep references unambiguous when a repository is renamed.
