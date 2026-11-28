@@ -19,7 +19,8 @@
 - **Counts.** Show outcome counts as `<number> <outcome label>`, such as `1 Warn` or `3 Not run`. Use the same label for every count without inflecting it.
 - **Row classifications.** Show a rule kind, blocking state or other row classification in a tinted rectangle with a small corner radius.
 - **Object references.** Show references such as a Rule Set or a repository on the dashboard map as fully rounded capsules that link to the referenced object. In a table heading, make the object's name the heading link and omit the capsule.
-- **Repository references.** Show `organization/repository` on one line, with the link to the repository on the `repository` part.
+- **Repository references.** If the group's heading names the repository's organization, show only the repository name. Everywhere else, show `organization/repository` on one line. In both forms, link the repository name to the repository.
+- **Emphasis.** Use semibold only for table column headers, region and section headings, the current navigation segment and outcome labels. Use regular weight for table cell text, links, control labels and control values unless they serve one of those roles.
 - **Popups.** Use a popup only to add information the view does not already show, such as the full value of truncated text or an explanation. Omit repeated visible text.
 - **Times.** Show timestamps relative to now, for example `4 days ago`. Show the exact time in the viewer's local time zone in a popup that follows the popup rule, in accordance with [DEC-0027](../why/decisions/DEC-0027.yaml). Label the time when the system received a fact `Reported` in every view.
 - **Versions.** Wherever a Rule Set or rule name appears, append its version, when available, in the form `Name · major.minor`. Use the middle dot as the separator and omit any version prefix. Display release versions exactly as reported, as free text.
