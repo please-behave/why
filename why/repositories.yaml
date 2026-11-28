@@ -14,3 +14,5 @@ linked:
     source: github:please-behave/github-collector
   - alias: ledger
     source: github:please-behave/ledger
+  - alias: why-spec
+    source: github:why-first/why

@@ -2,26 +2,11 @@
 
 [![build](https://github.com/please-behave/why/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/please-behave/why/actions/workflows/ci.yml) [![license](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-3949ab.svg)](https://polyformproject.org/licenses/noncommercial/1.0.0/)
 
-Why is a documentation approach that puts the reasons first. The name is an acronym with a pun: **W** is for What, **H** is for How and **Y** is for Why, and the English word "why" is pronounced like the letter Y.
-
-## Approach
-
-Code shows what a system does. It rarely says why it does so, and it can drift away from what was intended. Why keeps the reasons and expectations next to the code.
-
-- **Requirements** state what the product must satisfy.
-- **Decisions** record why it is the way it is.
-- **Components** assign the large building blocks and their responsibilities, and so show how the product is built.
-- **Contracts** define interfaces and the obligations at those interfaces.
-
-The documentation leads. It is the source of truth. If code and documentation disagree, either the code is changed or the documentation is corrected afterwards, and the difference is judged explicitly. Neither silently wins.
-
-Why describes the present state and the agreed specification. Keep future proposals in a separate vision document.
+The shared Why of Please Behave holds its product principles, shared decisions, vision and visual identity. Each component repository owns its own Why. Please Behave follows the [Why approach](https://github.com/why-first/why), which defines the artifact schemas, cross-repository references and the repository declaration.
 
 ## Layout
 
-The [Why standard](standard/README.md) defines the approach, artifact schemas and cross-repository references.
-
-The [product Why](why/README.md) holds the principles and decisions shared across Please Behave. Each component repository owns its own Why. The [repository declaration](why/repositories.yaml) records the repository identities used by shared artifacts.
+The [product Why](why/README.md) holds the principles and decisions shared across Please Behave. The [repository declaration](why/repositories.yaml) records the repository identities used by shared artifacts.
 
 ## Repositories
 
