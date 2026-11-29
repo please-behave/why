@@ -6,7 +6,7 @@ The shared Why of Please Behave holds its product principles, shared decisions, 
 
 ## Layout
 
-The [product Why](why/README.md) holds the principles and decisions shared across Please Behave. The [repository declaration](why/repositories.yaml) records the repository identities used by shared artifacts.
+The [product Why](why/README.md) holds the principles and decisions shared across Please Behave. The [repository declaration](why/repository.yaml) records the repository identities used by shared artifacts.
 
 ## Repositories
 
@@ -19,7 +19,7 @@ The [product Why](why/README.md) holds the principles and decisions shared acros
 | [Cockpit](https://github.com/please-behave/cockpit) | Shows reported attestations to authorized viewers. |
 | [Shared Why](https://github.com/please-behave/why) | Holds the product principles, shared decisions and visual identity. |
 
-See the [repository declaration](why/repositories.yaml) for the aliases assigned to these sources.
+See the [repository declaration](why/repository.yaml) for the aliases assigned to these sources.
 
 ## Documents
 
