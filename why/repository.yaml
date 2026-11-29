@@ -16,3 +16,7 @@ linked:
     source: github:please-behave/ledger
   - alias: why-spec
     source: github:why-first/why
+docs:
+  - README.md
+  - vision.md
+  - brand/**
