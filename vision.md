@@ -58,7 +58,7 @@ rule knowledge in registrations.
 
 ## Sending
 
-A failed delivery is a separate outcome from the rule verdict. Each project configures whether it fails the build or lets it pass. Missing check evidence for an observed default-branch head appears in the cockpit according to the repository status in [DEC-0024](why/decisions/DEC-0024.yaml). Delivery is idempotent per repository, run, attempt and execution point, so it can be retried.
+A failed delivery is a separate outcome from the rule verdict. Each project configures whether it fails the build or lets it pass. Missing check evidence for an observed default-branch head appears in the cockpit according to the repository status in [DEC-0024](why/decisions/DEC-0024.yaml). The platform stores every accepted delivery as its own attestation, so repeating a delivery can add another one. This does not change the evidence for a commit, which uses the newest attestation containing `check` ([DEC-0021](why/decisions/DEC-0021.yaml)).
 
 ## Authentication
 
