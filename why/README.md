@@ -50,3 +50,4 @@ Does this make development expectations easier to define, verify, enforce or und
 - [DEC-0026](decisions/DEC-0026.yaml) Shared Web Interface Principles
 - [DEC-0027](decisions/DEC-0027.yaml) UTC Timestamps and Local Display
 - [DEC-0028](decisions/DEC-0028.yaml) Shared Visual Identity and Interface Palette
+- [DEC-0029](decisions/DEC-0029.yaml) Hook-Bound Execution Points Report Like Any Attestation

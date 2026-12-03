@@ -1,0 +1,45 @@
+id: DEC-0029
+name: Hook-Bound Execution Points Report Like Any Attestation
+context: >-
+  Attestations are sent from CI at the check execution point. Runs at the
+  Git-hook execution points (pre-commit, commit-msg, pre-push) are not
+  reported, so the platform cannot show that an agent or developer verified
+  earlier, or how often a local run fails before CI. No logic requires every
+  commit to have a run at every execution point, so such runs cannot define
+  status.
+decision: |-
+  Any execution point, including the Git-hook points and project-defined
+  ones, can be reported as an attestation, one per run and also when the run
+  fails. Evidence and status stay based solely on check: DEC-0021, DEC-0024,
+  the dashboard verdict of cockpit:DEC-0016 and Rule Set completeness
+  (ledger:REQ-0040). Other execution points are informational and appear in
+  the attestation histories.
+
+  The commit is optional. A run before the commit exists reports none, and an
+  attestation without a commit is evidence for no commit. An attestation
+  containing check keeps requiring one.
+
+  The authenticated API key label identifies the sender, for example a
+  workstation. The authentication method stays stored so viewers see the
+  weaker trust level of an API key (DEC-0008). An optional agent is reported
+  by the sender as an opaque, bounded string. It is self-reported, applies to
+  any attestation and gives the platform no agent-specific behavior
+  (DEC-0001). Sender and agent can identify people. Viewers see both as
+  reported attributes.
+
+  The repository in the payload is normalized identically for every
+  authentication method: lowercase host, owner and name. Reports by API key
+  and by GitHub OIDC for one repository are therefore one repository
+  (DEC-0010). Stored attestations are immutable and are not rewritten.
+  Identities already stored with another case remain separate repositories
+  until they are reconciled. New reports use the normalized identity.
+
+  Reported runs are not a complete record. Delivery stays separate from the
+  verdict (cli:DEC-0033), and an undelivered run is not retried later.
+  Viewers see these attestations as reported evidence.
+rationale: >-
+  Reporting every execution point the same way adds information without a
+  second reporting path or a second notion of status. Keeping evidence on
+  check preserves the meaning of DEC-0021 and DEC-0024. Normalizing the
+  repository for every method keeps one repository one identity, so API key
+  and OIDC reports meet in the same history.

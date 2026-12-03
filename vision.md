@@ -43,11 +43,11 @@ A small, immutable statement about one CI run:
 
 It carries no report, tool output, error messages, findings or code excerpts. Teams read those in their own CI artifacts and in local feedback. This keeps sensitive data out of the platform.
 
-Repository and commit are taken from the authenticated source, not from the payload.
+With GitHub OIDC, repository and commit come from the signed claims. With an API key the sender reports them, and the repository is normalized the same way ([DEC-0029](why/decisions/DEC-0029.yaml)).
 
 Evidence belongs to the commit reported in the attestation. A pull request run can provide feedback and help trial new Rule Sets. If squash or rebase produces a different commit, evidence for that commit requires its own attestation.
 
-Execution points tied to Git hooks are not the basis. `check` is the recommended point for CI, and a project may define further execution points that behave like it.
+`check` is the recommended point for CI and the sole basis of evidence and status. A project may define further execution points that behave like it. Any execution point, including those tied to Git hooks, can also be reported as information. These attestations appear in the histories and never define status, and the commit is optional for them. With an API key the sender is its label, for example a workstation, and an optional `agent` is self-reported ([DEC-0029](why/decisions/DEC-0029.yaml)).
 
 [DEC-0010](why/decisions/DEC-0010.yaml) defines rule identity and the role of
 the run-scoped ID. [DEC-0011](why/decisions/DEC-0011.yaml) defines rule versions.
@@ -107,7 +107,7 @@ Reviews could evaluate changes against the decisions a project has documented, s
 
 ## Open questions
 
-- **Sender.** The CLI writes the attestation and a CI step sends it, or the CLI sends it itself. The first keeps an HTTP and OIDC client out of the CLI.
+- **Sender.** The CLI writes the attestation and a CI step sends it, or the CLI sends it itself. The first keeps an HTTP and OIDC client out of the CLI. Runs at Git-hook execution points have no CI step, so the CLI sends those itself with an API key.
 - **Queue.** Whether and when to decouple gateway and ledger with a queue; the internal interface leaves room for it.
 - **Database.** A relational database is expected, because the questions are joins between expectation, evidence and facts.
 - **Source of expectations.** A versioned file, repository properties of the source-control platform, or both.
