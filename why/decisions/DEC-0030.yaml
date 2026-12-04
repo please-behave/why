@@ -1,0 +1,41 @@
+id: DEC-0030
+name: API Keys Serve Agent Environments
+context: >-
+  DEC-0029 reports Git-hook runs from developer and agent environments, where
+  an API key is the available credential. A key identifies its configured
+  label and is not bound to a repository. Giving these environments the same
+  permissions as CI lets any key holder forge check evidence, registrations
+  and release or deployment facts for other repositories.
+decision: |
+  The gateway authorizes an API key only for an attestation with at least one
+  execution point, each of which must be pre-commit, commit-msg or pre-push.
+  It returns a permission error for all other API-key
+  submissions, including attestations with no execution points or with any
+  other point, rule and Rule Set registrations, deployment target registrations,
+  release facts and deployment facts. Trusted CI authenticates with OIDC to
+  make these submissions, subject to the applicable ownership checks.
+
+  Authentication methods remain adapters. Other CI platforms can report
+  evidence, release and deployment facts and registrations once they have an
+  OIDC adapter. Until then their CI cannot make those submissions.
+
+  An API-key attestation is information from the environment identified by
+  the key label. The repository is self-asserted and normalized as specified
+  in DEC-0029. Commit evidence and repository status continue to use only
+  check attestations under DEC-0021 and DEC-0024. OIDC attributes the report
+  to its sender under DEC-0008.
+
+  This supersedes only the API-key permissions in DEC-0015, DEC-0020,
+  DEC-0022, DEC-0023 and gateway:DEC-0007. The ownership and attribution
+  rules for GitHub OIDC continue to apply, including the reporter's ability
+  to deploy a different repository to its own registered target.
+rationale: >-
+  A key available to a developer or agent can report local feedback without
+  granting its holder the authority of trusted CI. OIDC ties CI reports to
+  a verified identity without distributing shared secrets to workstations.
+supersedes:
+  - DEC-0015
+  - DEC-0020
+  - DEC-0022
+  - DEC-0023
+  - gateway:DEC-0007

@@ -31,7 +31,7 @@ Each component has its own repository, so its boundaries stay explicit and a dev
 
 ## Attestation
 
-A small, immutable statement about one CI run:
+A small, immutable statement about one verification run:
 
 - the execution point;
 - per rule: rule identity, version and registration digest when available,
@@ -47,7 +47,7 @@ With GitHub OIDC, repository and commit come from the signed claims. With an API
 
 Evidence belongs to the commit reported in the attestation. A pull request run can provide feedback and help trial new Rule Sets. If squash or rebase produces a different commit, evidence for that commit requires its own attestation.
 
-`check` is the recommended point for CI and the sole basis of evidence and status. A project may define further execution points that behave like it. Any execution point, including those tied to Git hooks, can also be reported as information. These attestations appear in the histories and never define status, and the commit is optional for them. With an API key the sender is its label, for example a workstation, and an optional `agent` is self-reported ([DEC-0029](why/decisions/DEC-0029.yaml)).
+`check` is the recommended point for CI and the sole basis of evidence and status. Attestations from Git hooks and project-defined execution points appear in the histories as information. They may omit the commit if they do not include `check`. An optional `agent` is self-reported ([DEC-0029](why/decisions/DEC-0029.yaml)).
 
 [DEC-0010](why/decisions/DEC-0010.yaml) defines rule identity and the role of
 the run-scoped ID. [DEC-0011](why/decisions/DEC-0011.yaml) defines rule versions.
@@ -64,10 +64,10 @@ A failed delivery is a separate outcome from the rule verdict. Each project conf
 
 The gateway offers authentication methods as adapters:
 
-- **GitHub OIDC.** Repository, commit and workflow come from signed claims. The accepted workflow can be restricted to an approved reusable one.
-- **API key.** Platform-independent. An organization secret that rotates. It is not bound to a repository, so the sender's identity is self-asserted.
+- **GitHub OIDC.** Trusted CI reports evidence, registrations, release facts and deployment facts. Repository, commit and workflow come from signed claims. The accepted workflow can be restricted to an approved reusable one.
+- **API key.** Developer and agent environments report Git-hook runs. The configured key label identifies the environment, and the sender supplies the repository.
 
-Every stored attestation records the method used, so the cockpit can show the weaker trust level of the second one.
+[DEC-0030](why/decisions/DEC-0030.yaml) defines the gateway's permissions for API keys. CI on other platforms can report once an OIDC adapter exists for that platform. Every stored attestation records the method used, so the cockpit can show its provenance.
 
 ## Rule sets
 
@@ -107,7 +107,7 @@ Reviews could evaluate changes against the decisions a project has documented, s
 
 ## Open questions
 
-- **Sender.** The CLI writes the attestation and a CI step sends it, or the CLI sends it itself. The first keeps an HTTP and OIDC client out of the CLI. Runs at Git-hook execution points have no CI step, so the CLI sends those itself with an API key.
+- **Sender.** The CLI can acquire the OIDC token and send the attestation in CI ([cli:DEC-0036](https://github.com/please-behave/cli/blob/main/why/decisions/DEC-0036.yaml)). Should CI integrations also support sending a CLI-generated attestation from a separate step that handles OIDC? The CLI sends Git-hook attestations directly with an API key.
 - **Queue.** Whether and when to decouple gateway and ledger with a queue; the internal interface leaves room for it.
 - **Database.** A relational database is expected, because the questions are joins between expectation, evidence and facts.
 - **Source of expectations.** A versioned file, repository properties of the source-control platform, or both.
