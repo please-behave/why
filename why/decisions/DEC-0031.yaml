@@ -1,0 +1,58 @@
+id: DEC-0031
+name: Git-Hook Run Identifiers and Commit Links
+context: >-
+  Under DEC-0029, pre-commit and commit-msg attestations are sent before the
+  commit exists. Teams want to see which commit followed their local runs,
+  including failed attempts.
+decision: |
+  The CLI generates a UUID for each Git-hook verification run, including failed
+  runs. The attestation carries it in the optional run_id field. The ID is
+  self-reported and identifies one run.
+
+  A post-commit hook reports a commit link with the normalized repository, the
+  full Git commit ID and a bounded list of run IDs from this clone since its
+  previous commit, or since the start of tracking for the first batch. The CLI
+  keeps the pending IDs in clone-local Git metadata and clears the batch at each
+  commit regardless of delivery outcome. Commit messages and the working tree
+  carry no link metadata. The link carries no rule results, execution point or
+  evidential weight.
+
+  API keys may submit commit links. The gateway forwards a validated link with
+  the authenticated sender label and uses the repository normalization of
+  DEC-0029. This extends DEC-0030 only for commit-link submissions. A delivery
+  failure produces a warning and ends the delivery attempt without retry.
+
+  The ledger stores links append-only in a dedicated table. A link resolves a
+  run only when its run ID, repository and authenticated sender label match the
+  attestation. The earliest matching link received by the ledger wins, following
+  the first-write policy in DEC-0020. Resolution works whether the link or the
+  attestation arrives first.
+
+  Attestation history and detail expose the resolved commit in its own optional
+  field alongside the reported commit. Evidence, repository status and Rule Set
+  completeness continue to use only check attestations under DEC-0021, DEC-0024
+  and DEC-0019. Those queries do not read commit links.
+
+  Rebase and amend handling through post-rewrite, squash merges, a commit view
+  and aggregation of friction per rule are out of scope.
+
+  Affected requirements and contracts
+
+  - CLI hook management, attestation projection and delivery (cli:REQ-0305,
+    cli:REQ-0346, cli:REQ-0371, cli:CON-0008).
+  - Gateway validation, forwarding and API-key admission (gateway:REQ-0007,
+    gateway:REQ-0008, gateway:REQ-0019, gateway:CON-0001). Commit links need
+    separate public gateway and internal ledger ingest contracts.
+  - Ledger attestation ingest, persistence and reads (ledger:REQ-0005,
+    ledger:REQ-0010, ledger:REQ-0064, ledger:CON-0001, ledger:CON-0003,
+    ledger:CON-0004). The evidence, status and completeness boundaries are
+    defined by ledger:REQ-0046, ledger:REQ-0060 and ledger:REQ-0040.
+  - Cockpit consumers of attestation detail and history (cockpit:REQ-0010,
+    cockpit:REQ-0021, cockpit:CON-0002, cockpit:CON-0003).
+rationale: >-
+  A separate link lets teams trace local attempts to the commit that followed
+  them while preserving the original attestations. Matching the authenticated
+  label and repository scopes the self-reported identifier. Keeping links out
+  of evidence queries preserves the meaning of check.
+supersedes:
+  - DEC-0030

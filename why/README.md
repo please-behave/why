@@ -51,4 +51,5 @@ Does this make development expectations easier to define, verify, enforce or und
 - [DEC-0027](decisions/DEC-0027.yaml) UTC Timestamps and Local Display
 - [DEC-0028](decisions/DEC-0028.yaml) Shared Visual Identity and Interface Palette
 - [DEC-0029](decisions/DEC-0029.yaml) Hook-Bound Execution Points Report Like Any Attestation
-- [DEC-0030](decisions/DEC-0030.yaml) API Keys Serve Agent Environments
+- [DEC-0030](decisions/DEC-0030.yaml) API Keys Serve Agent Environments (amended by DEC-0031)
+- [DEC-0031](decisions/DEC-0031.yaml) Git-Hook Run Identifiers and Commit Links

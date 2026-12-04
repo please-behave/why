@@ -49,6 +49,8 @@ Evidence belongs to the commit reported in the attestation. A pull request run c
 
 `check` is the recommended point for CI and the sole basis of evidence and status. Attestations from Git hooks and project-defined execution points appear in the histories as information. They may omit the commit if they do not include `check`. An optional `agent` is self-reported ([DEC-0029](why/decisions/DEC-0029.yaml)).
 
+[DEC-0031](why/decisions/DEC-0031.yaml) defines how Git-hook runs can be linked to the commit that follows them.
+
 [DEC-0010](why/decisions/DEC-0010.yaml) defines rule identity and the role of
 the run-scoped ID. [DEC-0011](why/decisions/DEC-0011.yaml) defines rule versions.
 [DEC-0012](why/decisions/DEC-0012.yaml) defines what gets registered,
