@@ -1,0 +1,45 @@
+id: DEC-0032
+name: Repository Monitoring Modes
+context: >-
+  DEC-0024 applies the same status derivation to every inventoried repository.
+  A repository that only holds a profile README can appear as never integrated.
+  A repository governed through another repository's pipeline can show overdue
+  when its own head has no direct evidence. Viewers need to record why either
+  repository receives different treatment in the cockpit.
+decision: |-
+  Every repository has a monitoring mode. The modes apply independently of the
+  archive flag in DEC-0025. The ledger continues to derive repository status on
+  read under DEC-0024 and never stores the derived status.
+
+  - `full` is the default and uses the existing dashboard and health rules.
+  - `lenient` keeps the repository on the dashboard. A pending or overdue head
+    does not count as a finding in health aggregation solely because it lacks
+    direct evidence. A reported failing check and `never_integrated` still
+    count as findings under the existing health rules. The repository's own
+    views still show its derived status, including pending and overdue.
+  - `ignored` excludes the repository from the dashboard and health aggregation.
+    The repository remains in the repository list and accessible on its own
+    page. Collection continues under the existing rules, attestation intake
+    continues and all evidence remains visible in evidence views.
+
+  `lenient` and `ignored` require a nonempty plain-text note explaining the
+  setting. The setting contract defines and enforces a maximum note length.
+  The ledger stores the mode, note, the actor's immutable provider ID and
+  display name, and the time of the change as current state without history.
+  It exposes the setting with the repository overview. `full` carries no note.
+  Returning to `full` removes the stored setting, including its mode and note.
+
+  Any viewer admitted to the cockpit may change the setting. A separate
+  decision will define any finer-grained permissions.
+
+  Affected requirements, contracts and decisions
+
+  - Ledger overview and status derivation (ledger:REQ-0059, ledger:REQ-0060,
+    ledger:CON-0024).
+  - Cockpit browser overview, dashboard and repository page (cockpit:CON-0014,
+    cockpit:REQ-0019, cockpit:REQ-0033). Monitoring modes qualify the dashboard
+    and health scope described by cockpit:DEC-0017 and cockpit:DEC-0021.
+rationale: >-
+  Recording exceptions per repository keeps dashboard findings actionable and
+  gives viewers a reason for each exception. Using the same derived status and
+  retaining evidence makes these repositories inspectable on their own pages.

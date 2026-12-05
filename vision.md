@@ -99,6 +99,8 @@ The reporter is the authenticated sender and owns the target. The subject is the
 
 [Repository Inventory and Status](why/decisions/DEC-0024.yaml) defines periodic collection, the inventory and sampled default-branch heads. The ledger combines these platform facts with reported check evidence for the exact observed commit to derive repository status on read. This shows where evidence is pending or overdue, where a repository has never integrated and where collection data is missing or stale.
 
+[Repository Monitoring Modes](why/decisions/DEC-0032.yaml) defines how each repository contributes to the cockpit dashboard and health aggregation.
+
 ## Policy inheritance and controlled exceptions
 
 Organizations may want policies that projects inherit, and exceptions that are explicit, justified and limited in time instead of silent. How this relates to immutable shared rule sets and to adoption phases is open.
