@@ -15,6 +15,11 @@ decision: |-
   every sender and gives the platform no context-specific behavior, like the
   agent (DEC-0029). Viewers escape it.
 
+  The context is recommended only when several runs of one execution point
+  at one commit happen in parallel and must be told apart, such as a matrix
+  of platforms or runtime versions. A single run needs none and is reported
+  without it. The platform neither requires nor derives a context.
+
   The CLI takes the context from the environment variable PLEASE_CONTEXT, as
   it takes the agent from PLEASE_AGENT.
 
