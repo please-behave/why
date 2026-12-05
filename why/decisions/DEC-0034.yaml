@@ -1,0 +1,52 @@
+id: DEC-0034
+name: Attestation Context and Release-Point Reporting
+context: >-
+  Attestations of one execution point at one commit can differ by platform,
+  architecture or runtime version, for example the release candidate per
+  platform or the smoke test on JDK 17, 21 and 25. Such attestations cannot be
+  told apart in the ledger and the cockpit, and the release execution point of
+  the shared release machinery is not reported at all. DEC-0029 allows any
+  execution point to be reported and keeps evidence on check.
+decision: |-
+  An attestation may carry an optional context: an opaque, self-reported
+  string of 1 to 128 characters without NUL. It names what differs between
+  runs of one execution point at one commit, such as platform, architecture,
+  runtime version or anything else. It applies to every execution point and
+  every sender and gives the platform no context-specific behavior, like the
+  agent (DEC-0029). Viewers escape it.
+
+  The CLI takes the context from the environment variable PLEASE_CONTEXT, as
+  it takes the agent from PLEASE_AGENT.
+
+  Runs of the release execution point are reported like any attestation. They
+  stay informational: evidence, status, the dashboard verdict, Rule Set
+  completeness and release evidence keep using only check (DEC-0029). Several
+  attestations for the same repository, commit and execution point can
+  coexist and are told apart by their context. There is no deduplication and
+  no completeness against expected contexts.
+
+  The CLI sends exactly one execution point per attestation. The wire format
+  keeps the execution_points array, so there is no format change (cli:DEC-0026).
+  The cockpit presents it as one execution point.
+
+  The cockpit lists attestations as Reported, Commit, Repository, Overall,
+  Execution point, Sender, Context. Reported comes first because it opens the
+  attestation.
+
+  Affected requirements and contracts
+
+  - Gateway ingest validation and forwarding (gateway:REQ-0007,
+    gateway:REQ-0008, gateway:CON-0001).
+  - Ledger ingest, storage and attestation reads (ledger:REQ-0005,
+    ledger:REQ-0064, ledger:CON-0001, ledger:CON-0002).
+  - CLI attestation projection and report contract (cli:REQ-0346).
+  - Cockpit attestation detail and history (cockpit:REQ-0010,
+    cockpit:REQ-0021, cockpit:CON-0002, cockpit:CON-0003).
+  - Action: the execution-point input accepts the release point, and the
+    context reaches the CLI through PLEASE_CONTEXT.
+rationale: >-
+  One optional opaque value tells apart runs of one execution point without a
+  second reporting path or a second notion of status. Keeping evidence on
+  check preserves DEC-0021 and DEC-0024, so release-point runs add
+  information without changing any verdict. Reusing the shape of the agent
+  keeps the contract small and avoids context-specific behavior.

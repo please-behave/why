@@ -47,7 +47,7 @@ With GitHub OIDC, repository and commit come from the signed claims. With an API
 
 Evidence belongs to the commit reported in the attestation. A pull request run can provide feedback and help trial new Rule Sets. If squash or rebase produces a different commit, evidence for that commit requires its own attestation.
 
-`check` is the recommended point for CI and the sole basis of evidence and status. Attestations from Git hooks and project-defined execution points appear in the histories as information. They may omit the commit if they do not include `check`. An optional `agent` is self-reported ([DEC-0029](why/decisions/DEC-0029.yaml)).
+`check` is the recommended point for CI and the sole basis of evidence and status. Attestations from Git hooks and project-defined execution points appear in the histories as information. They may omit the commit if they do not include `check`. An optional `agent` is self-reported ([DEC-0029](why/decisions/DEC-0029.yaml)). An optional self-reported `context` tells apart runs of one execution point at one commit, such as per platform or runtime version, and never affects evidence or status ([DEC-0034](why/decisions/DEC-0034.yaml)).
 
 [DEC-0031](why/decisions/DEC-0031.yaml) defines how Git-hook runs can be linked to the commit that follows them.
 
