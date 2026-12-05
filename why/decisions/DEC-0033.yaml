@@ -1,0 +1,31 @@
+id: DEC-0033
+name: List Archived Repositories on Request
+context: >-
+  Operators need to find archived repositories in the cockpit and see their
+  archive status on the repository page. DEC-0025 deferred how to show them.
+decision: |-
+  The ledger includes archived repositories in the repository overview only
+  when explicitly requested. Without that request, the response is unchanged
+  for existing consumers. Each returned archived repository carries an archive
+  flag. The overview computes its heartbeat summary from the same entries as
+  the default response. The exclusion from unmanaged entries and counts in
+  DEC-0025 applies to both responses.
+
+  The cockpit shows archived repositories only in the repository list and on
+  their own repository pages. The repository page identifies the repository as
+  archived. The dashboard continues to exclude archived repositories from its
+  views and aggregates.
+
+  This replaces the deferral in DEC-0025. Its other provisions still apply.
+
+  Affected requirements and contracts
+
+  - Ledger overview and heartbeat summary (ledger:REQ-0059, ledger:REQ-0060,
+    ledger:CON-0024).
+  - Cockpit browser overview, dashboard and repository page (cockpit:CON-0014,
+    cockpit:REQ-0019, cockpit:REQ-0033).
+rationale: >-
+  Explicit inclusion lets operators find archived repositories and inspect
+  their history while keeping the dashboard focused on active repositories.
+supersedes:
+  - DEC-0025

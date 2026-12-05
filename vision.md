@@ -101,6 +101,8 @@ The reporter is the authenticated sender and owns the target. The subject is the
 
 [Repository Monitoring Modes](why/decisions/DEC-0032.yaml) defines how each repository contributes to the cockpit dashboard and health aggregation.
 
+[List Archived Repositories on Request](why/decisions/DEC-0033.yaml) defines archive visibility in the repository overview and cockpit.
+
 ## Policy inheritance and controlled exceptions
 
 Organizations may want policies that projects inherit, and exceptions that are explicit, justified and limited in time instead of silent. How this relates to immutable shared rule sets and to adoption phases is open.

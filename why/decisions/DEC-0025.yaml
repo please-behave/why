@@ -13,11 +13,9 @@ decision: |-
   collection and fetch its head even if its last-activity timestamp is
   unchanged.
 
-  The ledger excludes archived repositories from the repository overview
-  (ledger:CON-0024). An archived inventory entry prevents the repository
-  from appearing or being counted as unmanaged, even if it has attestations.
-  Archived repositories are hidden by default. Configuration to show them
-  again is deferred to a separate decision.
+  An archived inventory entry prevents the repository from appearing or
+  being counted as unmanaged, even if it has attestations. DEC-0033 defines
+  when archived repositories appear in the repository overview.
 rationale: >-
   Skipping head fetches avoids unnecessary platform requests. Hiding archived
   repositories keeps the overview focused on active repositories. Retaining
