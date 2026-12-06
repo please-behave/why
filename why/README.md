@@ -40,7 +40,7 @@ Does this make development expectations easier to define, verify, enforce or und
 - [DEC-0016](decisions/DEC-0016.yaml) Rule Set Identity and Versions
 - [DEC-0017](decisions/DEC-0017.yaml) Rule Set Version Registration
 - [DEC-0018](decisions/DEC-0018.yaml) Rule Sets Bound in Attestations
-- [DEC-0019](decisions/DEC-0019.yaml) Rule Set Compliance
+- [DEC-0019](decisions/DEC-0019.yaml) Rule Set Compliance (amended by DEC-0035)
 - [DEC-0020](decisions/DEC-0020.yaml) Release Facts (amended by DEC-0030)
 - [DEC-0021](decisions/DEC-0021.yaml) Evidence per Commit
 - [DEC-0022](decisions/DEC-0022.yaml) Deployment Targets (amended by DEC-0030)
@@ -54,3 +54,4 @@ Does this make development expectations easier to define, verify, enforce or und
 - [DEC-0030](decisions/DEC-0030.yaml) API Keys Serve Agent Environments (amended by DEC-0031)
 - [DEC-0031](decisions/DEC-0031.yaml) Git-Hook Run Identifiers and Commit Links
 - [DEC-0034](decisions/DEC-0034.yaml) Attestation Context and Release-Point Reporting
+- [DEC-0035](decisions/DEC-0035.yaml) Rule Set Members That Do Not Apply Do Not Count

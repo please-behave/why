@@ -1,0 +1,53 @@
+id: DEC-0035
+name: Rule Set Members That Do Not Apply Do Not Count
+context: >-
+  DEC-0019 makes a Rule Set complete only when every member of the bound
+  version has status PASS in the newest check attestation, and the ledger
+  reports a missing result as NOT_RUN. Two kinds of member then count against
+  a repository although nothing is wrong. A member that runs at other
+  execution points only, such as a commit-message rule at commit-msg, has no
+  result in a check run. A review that declares file-change triggers is not
+  selected when no changed file matches (cli:REQ-0170), so it has no result
+  either. The cockpit shows such a set as incomplete.
+decision: |-
+  A member counts toward the completeness of a Rule Set at check only if its
+  effective execution points contain check. The effective execution points of
+  a member are its own where it declares any, and otherwise those of its Rule
+  Set.
+
+  A review that declares file-change triggers and has no result in the
+  newest check attestation counts as satisfied, because it was not selected.
+  An explicit NOT_RUN reported for a member, as with fail-fast, checks-only
+  or gating, stays non-passing, and so do WARN, FAIL and ERROR. Every other
+  member that applies still needs the status PASS, and a missing result of
+  such a member is reported as NOT_RUN as before.
+
+  Members are matched by rule identity as in DEC-0019. The ledger computes
+  completeness and the cockpit displays it without computing it. The
+  registration of a bound version carries what the ledger needs to decide
+  both cases.
+
+  This supersedes only the completeness criterion in DEC-0019: that every
+  member of the bound version has status PASS. The rest of DEC-0019 continues
+  to apply.
+
+  Rejected alternative: a new result status for members that were not
+  selected. It would spread over the gateway, the ledger, the cockpit and the
+  format versioning, and it would make a status out of a fact that the
+  registration already states.
+
+  Affected requirements and contracts
+
+  - Ledger Rule Set compliance and completed Rule Sets (ledger:REQ-0040,
+    ledger:REQ-0041, ledger:CON-0013, ledger:CON-0014).
+  - Rule Set registration contracts of the ledger and the gateway
+    (ledger:CON-0009, gateway:CON-0003).
+  - CLI registration of Rule Set versions (cli:REQ-0360, cli:REQ-0361).
+  - Cockpit registered Rule Set views (cockpit:REQ-0026).
+rationale: >-
+  A member that cannot run at check or was legitimately not selected says
+  nothing about the repository. Counting only members that apply keeps
+  completeness strict where a result is expected and removes false
+  incompleteness, without a second notion of status.
+supersedes:
+  - DEC-0019
