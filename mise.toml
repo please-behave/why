@@ -13,10 +13,6 @@ python = "3.15.2"
 description = "Format shell scripts"
 run = "shfmt -w ."
 
-[tasks.verify]
-description = "Run the deterministic checks used by CI"
-run = "GITHUB_REPOSITORY=please-behave/why please run --at check --checks-only"
-
 [tasks.setup]
 description = "Prepare the repository for CI and offline Git hooks"
 run = "true"
