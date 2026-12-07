@@ -2,7 +2,7 @@
 
 - Write documentation in English. Keep the governance configuration compatible with the published Please Behave governor pinned in `mise.toml`.
 - `brand/` holds the shared visual identity documentation and logo masters.
-- [`why/`](why/README.md) holds the Why of Please Behave, including its shared decisions and [repository declaration](why/repository.yaml). Future proposals belong in `vision.md`.
+- [`why/`](why/README.md) holds the Why of Please Behave, including its shared decisions and [repository declaration](why/repository.yaml).
 - Follow [DEC-0003](why/decisions/DEC-0003.yaml) and the [Why specification](https://github.com/why-first/why/blob/main/spec/README.md#artifact-references) for cross-repository references.
 - Keep every statement in one place. Reference the artifacts of component repositories and do not copy them.
 

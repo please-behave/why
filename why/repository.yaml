@@ -18,5 +18,4 @@ linked:
     source: github:why-first/why
 docs:
   - README.md
-  - vision.md
   - brand/**

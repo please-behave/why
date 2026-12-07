@@ -4,6 +4,12 @@ Please Behave makes software development governance explicit, executable and ver
 
 AI-assisted development is becoming more autonomous, while responsibility for quality, architectural consistency, maintainability and adherence to requirements stays with developers and organizations. Compilers, tests and linters already provide deterministic gates, but many expectations cannot be expressed through them alone: whether an implementation satisfies its documented requirements, whether a change respects architectural decisions, whether unnecessary complexity was introduced. Reviews by language models can evaluate these questions, but their judgments are probabilistic. Please Behave combines both in one configurable governance model and establishes whether explicitly configured expectations are satisfied, with evidence when they are not.
 
+## Platform
+
+The CLI verifies one repository at a time and works without the platform. The platform collects what CI and collectors report, so that an organization can see for each commit which rules passed in which version. It does not block builds; the CLI and the CI gates do.
+
+CI and developer environments send attestations, release facts and deployment facts to the gateway, which forwards them to the ledger. A source-control collector reports repository inventory and default-branch heads to the ledger directly. The cockpit reads from the ledger only.
+
 ## Principles
 
 - **Governance without orchestration.** Please Behave governs outcomes and not how they are produced ([DEC-0001](decisions/DEC-0001.yaml)).
