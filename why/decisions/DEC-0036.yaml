@@ -1,0 +1,80 @@
+id: DEC-0036
+name: Viewer Access Derived from GitHub Collaborators
+context: >-
+  The cockpit admits viewers by a static list of immutable provider IDs
+  (cockpit:DEC-0004), and the ledger's read interface returns everything it
+  holds to any caller (DEC-0006). DEC-0032 lets any admitted viewer change a
+  repository's monitoring mode and note and leaves finer-grained permissions
+  to a later decision. Each viewer should see only what they can see at
+  GitHub, and only administrators of a repository should change its setting.
+  Deriving this from GitHub keeps the product free of its own user
+  administration.
+decision: |-
+  Viewer access is derived from the collaborators of each repository at
+  GitHub. The collector reports it, the ledger stores and applies it, and the
+  cockpit passes the identity of the signed-in viewer on.
+
+  Collection
+
+  - The collector reads repository collaborators with its existing read-only
+    credential.
+  - For a private or internal repository it reads all collaborators. Anyone
+    with access may sign in and view that repository. An administrator may
+    change its monitoring mode and note (DEC-0032).
+  - For a public repository it reads only the administrators. They may sign
+    in and manage that repository. No other collaborator of a public
+    repository is read or stored. Every signed-in viewer sees public
+    repositories.
+
+  Explicit list
+
+  - The explicit list of user IDs in cockpit:DEC-0004 stays. It adds the right
+    to sign in and view, grants no maintenance rights, and an overlap with
+    derived access is not an error. The effective access is the union of both.
+
+  Refresh
+
+  - Access is refreshed per repository on a configurable interval with a
+    default of six hours, spread over time, and immediately when a repository
+    is first seen or unarchived (DEC-0025).
+  - Access that a sync does not carry stays unchanged. Only a read that
+    returned an empty result removes entries.
+  - Revocation takes effect after the refresh interval, the next sync and the
+    session lifetime. Access data that is no longer refreshed stops granting
+    rights after a stated maximum age. A viewer without access data sees
+    nothing.
+
+  Identity and scope of reads
+
+  - The viewer identity comes only from the authenticated session and is
+    never taken from client input (DEC-0007).
+  - Rule definitions are visible to every viewer. Their usage and compliance
+    cover only the repositories the viewer can see.
+
+  Known limits
+
+  - The effect of an organization's base permission on private repositories is
+    not yet verified.
+  - Organization owners and machine accounts with administrator rights are
+    included.
+  - Rights are as old as the last read.
+
+  Implemented by
+
+  - github-collector: reading collaborators and reporting access.
+  - ledger: storing access and filtering every read by the viewer, under the
+    contracts it owns (DEC-0006).
+  - cockpit: admitting viewers by the union, passing the session identity on
+    and offering the monitoring setting only to administrators.
+
+  This supersedes nothing. It fills the permission question that DEC-0032
+  left open and widens the meaning of the list in cockpit:DEC-0004 from
+  admission to sign in and view.
+rationale: >-
+  Collaborators of public repositories are often external contributors with no
+  relation to the instance. Only administrators carry responsibility for a
+  repository's status, so reading nothing else about them keeps the stored
+  personal data to a minimum. Deriving access from GitHub gives every viewer
+  the view they already have there without a user administration of the
+  product, and keeping the explicit list lets an instance admit people who
+  hold no repository rights.

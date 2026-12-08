@@ -61,3 +61,4 @@ Does this make development expectations easier to define, verify, enforce or und
 - [DEC-0031](decisions/DEC-0031.yaml) Git-Hook Run Identifiers and Commit Links
 - [DEC-0034](decisions/DEC-0034.yaml) Attestation Context and Release-Point Reporting
 - [DEC-0035](decisions/DEC-0035.yaml) Rule Set Members That Do Not Apply Do Not Count
+- [DEC-0036](decisions/DEC-0036.yaml) Viewer Access Derived from GitHub Collaborators
