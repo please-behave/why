@@ -1,0 +1,78 @@
+id: DEC-0037
+name: Visibility by Relationship to the Owner
+context: >-
+  DEC-0036 derives viewer access from the collaborators of each repository at
+  GitHub. Two of its consequences do not hold for an instance that monitors
+  several unrelated owners: every signed-in viewer sees every public
+  repository of every owner, and the explicit list of user IDs in
+  cockpit:DEC-0004 adds a second path to sign in that needs maintenance.
+  DEC-0024 defines the repository inventory, DEC-0032 the monitoring modes and
+  DEC-0006 the component-owned contracts.
+decision: |-
+  Viewer access is derived from the collaborators of each repository at
+  GitHub and from the owner of the repository. The collector reports it, the
+  ledger stores and applies it, and the cockpit passes the identity of the
+  signed-in viewer on.
+
+  Collection
+
+  - The collector reads all collaborators of every repository, public ones
+    included. People who only fork a repository and contribute through pull
+    requests are not collaborators and are not read.
+  - The platform sync states whether a repository is public. Internal
+    repositories count as private. A repository whose visibility is unknown
+    is visible only to viewers with direct access.
+
+  Sign-in
+
+  - A viewer may sign in when stored access lists them as a collaborator of
+    any repository.
+  - The explicit list of user IDs in cockpit:DEC-0004 is removed. Access has
+    no other source.
+
+  Visibility
+
+  - A viewer sees a repository when the stored access lists them for it, or
+    when it is public and the viewer is listed for any other repository of
+    the same owner.
+  - A viewer without a relationship to an owner sees nothing of it.
+  - An administrator of a repository may change its monitoring mode and note
+    (DEC-0032).
+
+  Unchanged from DEC-0036
+
+  - Refresh interval, spreading and immediate refresh of a new or unarchived
+    repository (DEC-0025), the rule that a sync which does not carry access
+    leaves it unchanged, the maximum age of access data, the revocation delay,
+    failing closed for a viewer without access data, the viewer identity
+    coming only from the authenticated session (DEC-0007) and the visibility
+    of rule definitions to every viewer with usage and compliance limited to
+    the repositories the viewer can see.
+
+  Known limits
+
+  - The effect of an organization's base permission on private repositories
+    is not yet verified.
+  - Organization owners and machine accounts with administrator rights are
+    included.
+  - Rights are as old as the last read.
+
+  Implemented by
+
+  - github-collector: reading all collaborators and reporting access and
+    visibility.
+  - ledger: storing access and visibility, deriving sign-in eligibility and
+    filtering every read by the viewer, under the contracts it owns
+    (DEC-0006).
+  - cockpit: admitting viewers by derived access only, passing the session
+    identity on and offering the monitoring setting only to administrators.
+
+  This supersedes DEC-0036.
+rationale: >-
+  The collaborators of a public repository are the people who may write to
+  it, a small and relevant group, so reading them costs little personal data
+  and tells who belongs to the owner. Sight of a public repository should
+  follow a real relationship to its owner, not mere sign-in. A single source
+  of access removes a configuration to maintain.
+supersedes:
+  - DEC-0036
