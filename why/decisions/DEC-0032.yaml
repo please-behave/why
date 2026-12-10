@@ -29,8 +29,8 @@ decision: |-
   It exposes the setting with the repository overview. `full` carries no note.
   Returning to `full` removes the stored setting, including its mode and note.
 
-  Any viewer admitted to the cockpit may change the setting. A separate
-  decision will define any finer-grained permissions.
+  Any viewer admitted to the cockpit may change the setting. DEC-0036 narrows
+  this to administrators of the repository.
 
   Affected requirements, contracts and decisions
 
