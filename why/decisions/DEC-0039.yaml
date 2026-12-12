@@ -1,0 +1,60 @@
+id: DEC-0039
+name: Owner-Assigned Rule and Rule Set Versions
+context: >-
+  DEC-0011 gives rules two-part versions, which DEC-0016 also uses for Rule
+  Sets. When the digest covers every file of a rule, owners need a way to
+  distinguish changes such as tests or refactoring from changes in behavior.
+decision: |-
+  The owner of a rule or Rule Set assigns its version in its definition and
+  chooses between A.B and A.B.C. Each part is a non-negative decimal integer
+  without leading zeros. Single-part versions are invalid. The respective
+  definition contracts continue to set the maximum length. A rule version
+  remains optional in the definition and required for registration.
+
+  A.B means A.B.0. For example, 1.2 and 1.2.0 identify the same version.
+  Registering either when the other already exists is a repeat registration
+  and returns unchanged or a conflict according to the digest. Changing
+  from two to three parts therefore requires a new version number.
+
+  Compare the parts numerically from left to right. The highest version is
+  the newest regardless of registration order. A lower version may be
+  registered later, for example to patch an older line, and is never the
+  newest while a higher version exists. The platform permits this order.
+  A local check may require versions to increase.
+
+  For a rule, use PATCH when no change in results is intended, such as for
+  tests, documentation, refactoring or clearer wording. Use MINOR for a
+  change in behavior, such as stricter or looser checks or a new parameter.
+  Use MAJOR for a replaced engine or a fundamentally different result.
+
+  For a Rule Set, use PATCH for a change to its description or knowledge,
+  a rename the owner judges minor, or a member's patch. Use MINOR for an
+  added or removed member or a member's change in behavior. Use MAJOR for
+  a substantial exchange of members or a member's major change.
+
+  For either kind, MINOR covers both lower levels when using two parts.
+  A version conveys the owner's judgment and makes no claim of
+  reproducible behavior.
+
+  This supersedes DEC-0011 and replaces the version form, comparison and
+  meaning inherited by DEC-0016. The rest of DEC-0016 continues to apply,
+  including Rule Set identity and the requirement to version a set before
+  registering it.
+
+  Affected artifacts
+
+  - Registration and read contracts (ledger:CON-0005, ledger:CON-0006,
+    ledger:CON-0009, ledger:CON-0008, gateway:CON-0002, gateway:CON-0003).
+  - Registered versions and their consumers (ledger:DEC-0005,
+    ledger:REQ-0023, ledger:REQ-0029, ledger:REQ-0030, ledger:REQ-0039,
+    cli:REQ-0352, cli:REQ-0356, cli:REQ-0360, cockpit:REQ-0024,
+    cockpit:REQ-0026).
+rationale: >-
+  A third part lets owners signal that they changed registered material
+  without intending to change results. Keeping two parts valid preserves
+  the owner's ability to use a simpler version form. Numeric ordering
+  lets a maintained older line receive patches without displacing the
+  newest version.
+supersedes:
+  - DEC-0011
+  - DEC-0016

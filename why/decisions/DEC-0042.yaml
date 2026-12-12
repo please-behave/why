@@ -1,0 +1,39 @@
+id: DEC-0042
+name: Verify Results Within Their Digest Scheme
+context: >-
+  DEC-0040 and DEC-0041 expand what a digest binds. A registration under
+  the earlier scope cannot verify the additional inputs covered by the
+  revised scope.
+decision: |-
+  Digests under DEC-0040 and DEC-0041 use a new scheme. The ledger accepts
+  registrations only in the new scheme. Registrations and results using
+  the earlier scheme remain readable, and earlier results continue to
+  verify against registrations of that scheme.
+
+  For verification, a registration for the result's rule identity and
+  version counts only when the schemes match. When the schemes differ,
+  the result is unverified with reason unregistered. When the schemes
+  match, equal digests verify the result and differing digests yield
+  the reason mismatch.
+
+  This amends only which registrations qualify for verification under
+  DEC-0013. The rest continues to apply, including unregistered status
+  for results without a version, storage and later verification of
+  unverified results, and rejection of registration conflicts.
+
+  Affected artifacts
+
+  - Ledger verification and registration (ledger:REQ-0023, ledger:REQ-0028,
+    ledger:CON-0003, ledger:CON-0005, ledger:CON-0006, ledger:CON-0008,
+    ledger:CON-0009).
+  - Gateway submission contracts (gateway:CON-0001, gateway:CON-0002,
+    gateway:CON-0003).
+  - CLI registration and cockpit verification display (cli:REQ-0357,
+    cli:REQ-0360, cockpit:REQ-0024, cockpit:REQ-0026).
+rationale: >-
+  A digest can compare the registered and reported rule inputs only when
+  both cover the same inputs. Comparing within a scheme preserves the
+  meaning of historical evidence and distinguishes absent registration
+  under the applicable scheme from disagreement about registered inputs.
+supersedes:
+  - DEC-0013

@@ -38,13 +38,13 @@ Does this make development expectations easier to define, verify, enforce or und
 - [DEC-0008](decisions/DEC-0008.yaml) Attestations Carry Reported Evidence
 - [DEC-0009](decisions/DEC-0009.yaml) Shared Visual Identity (superseded)
 - [DEC-0010](decisions/DEC-0010.yaml) Stable Rule Identity
-- [DEC-0011](decisions/DEC-0011.yaml) Owner-Assigned Rule Versions
-- [DEC-0012](decisions/DEC-0012.yaml) Rule Version Registration
-- [DEC-0013](decisions/DEC-0013.yaml) Verification Against Rule Registrations
+- [DEC-0011](decisions/DEC-0011.yaml) Owner-Assigned Rule Versions (superseded by DEC-0039)
+- [DEC-0012](decisions/DEC-0012.yaml) Rule Version Registration (superseded by DEC-0040)
+- [DEC-0013](decisions/DEC-0013.yaml) Verification Against Rule Registrations (amended by DEC-0042)
 - [DEC-0014](decisions/DEC-0014.yaml) Rule Knowledge in Registrations
 - [DEC-0015](decisions/DEC-0015.yaml) Rule Registration Ownership (amended by DEC-0030)
-- [DEC-0016](decisions/DEC-0016.yaml) Rule Set Identity and Versions
-- [DEC-0017](decisions/DEC-0017.yaml) Rule Set Version Registration
+- [DEC-0016](decisions/DEC-0016.yaml) Rule Set Identity and Versions (amended by DEC-0039)
+- [DEC-0017](decisions/DEC-0017.yaml) Rule Set Version Registration (superseded by DEC-0041)
 - [DEC-0018](decisions/DEC-0018.yaml) Rule Sets Bound in Attestations
 - [DEC-0019](decisions/DEC-0019.yaml) Rule Set Compliance (amended by DEC-0035)
 - [DEC-0020](decisions/DEC-0020.yaml) Release Facts (amended by DEC-0030)
@@ -64,3 +64,7 @@ Does this make development expectations easier to define, verify, enforce or und
 - [DEC-0036](decisions/DEC-0036.yaml) Viewer Access Derived from GitHub Collaborators (superseded by DEC-0037)
 - [DEC-0037](decisions/DEC-0037.yaml) Visibility by Relationship to the Owner
 - [DEC-0038](decisions/DEC-0038.yaml) One Logging Model for All Components
+- [DEC-0039](decisions/DEC-0039.yaml) Owner-Assigned Rule and Rule Set Versions
+- [DEC-0040](decisions/DEC-0040.yaml) Register Rule Definitions and Tracked File Digests
+- [DEC-0041](decisions/DEC-0041.yaml) Register Rule Set Definitions and Member Digests
+- [DEC-0042](decisions/DEC-0042.yaml) Verify Results Within Their Digest Scheme

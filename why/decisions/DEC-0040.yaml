@@ -1,0 +1,84 @@
+id: DEC-0040
+name: Register Rule Definitions and Tracked File Digests
+context: >-
+  DEC-0012 binds only the fields displayed in the cockpit to the registered
+  version. A different check script, reference file or review model can
+  produce a result under the same version and digest.
+decision: |-
+  Register each rule version once from the CI of the repository that holds
+  the rule, separately from runs and execution points. Registration ownership
+  continues to follow DEC-0015 as amended by DEC-0030.
+
+  The registration and digest cover the rule identity (DEC-0010) and
+  version (DEC-0039), the complete parsed rule.toml, the review prompt and the
+  complete rule knowledge document (DEC-0014). The definition includes the
+  command, parameters, review settings such as adapter, model parameters,
+  context and triggers, depends_on, run_at and enabled. Comments, formatting
+  and the order of TOML members do not change the digest. The fields the
+  cockpit displays remain available for display.
+
+  The registration and digest also cover a manifest with the content hash
+  of every Git-tracked file in the rule directory, including tests and
+  documentation. The manifest excludes the rule's rule.toml and rule.yaml,
+  which are covered separately, and excludes subdirectories that are
+  themselves rule or Rule Set directories.
+
+  The manifest also covers Git-tracked files at paths outside the rule
+  directory that the rule definition declares as shared code of its source
+  repository. Every @source/ path referenced by the command must be inside
+  the rule directory or a declared shared path. A rule with a reference
+  outside those paths has no digest.
+
+  For valid UTF-8 files, replace CRLF and CR with LF before hashing. Hash
+  other files as raw bytes. File modes, timestamps and empty directories
+  are outside the digest. A symbolic link among the covered files makes
+  the rule ineligible for a digest.
+
+  The environment is outside the digest. This includes host tools such as
+  a JDK, Gradle and Python, tools pinned in a Rule Set's mise.toml, review
+  adapters, registry packages unless pinned by a lockfile in the rule
+  directory, and the checked repository. A covered lockfile binds the
+  package pins it records. Verified means the registered rule files ran.
+  Reproducing the outcome also depends on the environment.
+
+  The ledger computes the rule digest and owns its format. Registration
+  carries the parsed definition and the manifest of hashes. The contents
+  of files represented in the manifest stay in the source repository.
+
+  A rule directory may be at the repository root. Its manifest covers the
+  whole repository subject to the exclusions above, so every commit needs
+  a new version. Recommend this layout in the documentation only for a
+  repository that consists of that one rule.
+
+  This supersedes DEC-0012. Its CI provenance and separation of
+  registration from runs and execution points continue to apply.
+
+  Rejected alternatives
+
+  - Cover only the displayed fields as in DEC-0012. Different rule logic
+    could still verify against the same registration.
+  - Require a declared file list. An author could omit a file and produce
+    a falsely verified result.
+  - Trace command references to discover files. Indirect reads, such as
+    those made by a script, could escape discovery and verify incorrectly.
+  - Include the Rule Set's tools alongside the rule directory. Set tools
+    are shared and a pin bump would require every rule to change version.
+  - Include adapters alongside the rule directory. Adapters are shared
+    and swappable, and an adapter pin bump would require every rule to
+    change version.
+
+  Affected artifacts
+
+  - Rule registration and registered version reads (ledger:CON-0005,
+    ledger:CON-0006, ledger:CON-0008, ledger:REQ-0023, gateway:CON-0002).
+  - Rule definition, knowledge, and registration (cli:REQ-0012,
+    cli:REQ-0352, cli:REQ-0353, cli:REQ-0356, cli:REQ-0357).
+  - Registered rule display (cockpit:REQ-0024).
+rationale: >-
+  An auditor can identify the rule logic behind a result without binding
+  the execution environment into the digest. Deriving the manifest from
+  Git requires no upkeep by rule authors and matches how rules reference
+  their own files through @rule/. Declaring shared paths accounts for files
+  used across rules in the same source repository.
+supersedes:
+  - DEC-0012
