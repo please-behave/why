@@ -63,3 +63,4 @@ Does this make development expectations easier to define, verify, enforce or und
 - [DEC-0035](decisions/DEC-0035.yaml) Rule Set Members That Do Not Apply Do Not Count
 - [DEC-0036](decisions/DEC-0036.yaml) Viewer Access Derived from GitHub Collaborators (superseded by DEC-0037)
 - [DEC-0037](decisions/DEC-0037.yaml) Visibility by Relationship to the Owner
+- [DEC-0038](decisions/DEC-0038.yaml) One Logging Model for All Components
