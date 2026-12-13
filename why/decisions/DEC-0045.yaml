@@ -1,0 +1,86 @@
+id: DEC-0045
+name: Compliance Against Governance Policies
+context: >-
+  DEC-0044 lets an owner bind governance policies that assign Rule Set
+  versions to classes of repositories from dated stages. Rule Set compliance
+  under DEC-0019 as amended by DEC-0035 covers only the sets a repository binds
+  itself, and repository health under DEC-0024 and DEC-0032 covers only the
+  presence of evidence and reported verdicts. Evaluating a repository against
+  the bound policies is not yet decided (please-behave/why#106).
+decision: |-
+  What applies
+
+  Evaluation happens at the current time in UTC over the active bindings of the
+  repository's owner, each policy at its highest registered version. A policy
+  bound by several owners applies to the repositories of each owner only.
+
+  A repository is in the scope of an assignment when it belongs to one of the
+  assignment's classes:
+
+  - `all` selects every repository of the owner.
+  - Property selectors select a repository when every named property matches.
+    A property matches when any listed value matches. A multi-select property
+    matches when it has any value in common with the list. Boolean values are
+    compared as the text `true` or `false`. Comparison is exact.
+  - An explicit list selects the repositories it names as `owner/name`.
+
+  Archived repositories are out of scope (DEC-0025). Forks are out of scope
+  unless a list names them explicitly.
+
+  For each Rule Set, the highest minimum version in force over all assignments
+  in whose scope the repository lies applies. Announced stages are merged the
+  same way.
+
+  Outcomes
+
+  Each Rule Set required by a stage in force is evaluated against the
+  repository's newest attestation whose execution points contain `check`, as in
+  DEC-0019:
+
+  - `no evidence` when the repository has no such attestation.
+  - `missing` when the attestation does not bind the set at `check`.
+  - `outdated` when it binds the set in a version lower than required.
+  - `failing` when the bound version is sufficient but not complete under
+    DEC-0019 and DEC-0035, including a version that is not registered.
+  - `met` when the bound version is sufficient and complete.
+
+  Each announced stage is evaluated the same way and is reported as ready or
+  not ready.
+
+  Effect
+
+  An outcome other than `met` for a stage in force is a finding in repository
+  health, with its reason. An announced stage is never a finding. Monitoring
+  modes under DEC-0032 keep their meaning, with one exception: `lenient` does
+  not suppress policy findings. `ignored` excludes the repository from health
+  as before, and the repository's page still shows its policy state.
+  Exceptions to a policy are left to waivers, which are decided separately.
+
+  Data
+
+  Collectors report the values of repository attributes as a mapping of name to
+  text or list of texts. On GitHub they are the organization's custom
+  properties. The ledger keeps the current values and their history. While the
+  values of a repository are unknown, property selectors select nothing.
+
+  Responsibility
+
+  The ledger computes the outcomes and the cockpit displays them without
+  computing them, as for DEC-0019.
+
+  Rollout
+
+  A policy introduced with a stage already in force turns every repository in
+  its scope red at once. The recommended path is an announced stage with a
+  future date.
+
+  Out of scope
+
+  Audit mode, waivers, evaluation at a point in time for reports, and changes
+  to the components, which follow in their own issues.
+rationale: >-
+  Evaluating policies against the same newest `check` evidence as Rule Set
+  compliance keeps one meaning of complete. Counting only stages in force as
+  findings lets an owner announce a requirement without turning repositories
+  red before its date. Letting `lenient` keep policy findings ensures that a
+  policy requirement cannot be relaxed by a repository-level setting.
