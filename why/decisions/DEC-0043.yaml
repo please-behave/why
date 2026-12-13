@@ -1,0 +1,28 @@
+id: DEC-0043
+name: Organization Administrators Derived from the Code Host
+context: >-
+  An owner needs someone who can administer governance across its repositories.
+  Viewer access (DEC-0037) and repository monitoring rights (DEC-0032) do not
+  establish that authority.
+decision: |-
+  For an organization, its administrators are its owners on the code host
+  (the organization role `admin` on GitHub). For a personal account, the
+  account itself is the administrator.
+
+  A collector reads the administrators, and the ledger stores the list per
+  owner with the time it was read. The list has the same maximum age as viewer
+  access under DEC-0037. A stale list grants nobody administration. When the
+  collector cannot read the administrators, administration for the owner is
+  unknown and nobody may administer it. Repository administrators retain only
+  their repository rights under DEC-0032 and DEC-0037.
+
+  The platform has no platform administrator or user management of its own.
+  The operator configures infrastructure, secrets and tenancy, including which
+  owners are collected and which repositories may send data.
+
+  Delegation to additional administrators remains open. Possible approaches
+  are delegation recorded in the ledger or a team or custom role on the code
+  host.
+rationale: >-
+  The code host supplies the authority for each owner. Expiring collected
+  authority limits how long a revoked administrator can retain access.

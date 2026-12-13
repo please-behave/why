@@ -1,0 +1,63 @@
+id: DEC-0044
+name: Governance Policies Declared in Code, Registered and Bound
+context: >-
+  Repositories choose which Rule Sets they import. Rule Set compliance under
+  DEC-0019 as amended by DEC-0035 measures those choices. An owner needs to
+  declare which Rule Set versions its repositories must run and from when,
+  including for repositories that have imported no Rule Sets.
+decision: |-
+  Document
+
+  A policy is a `policy.toml` file in any directory of any repository outside
+  Rule and Rule Set directories. It declares `kind = "please-behave/policy"`
+  and `format`, following the fixed-name document convention of cli:DEC-0040.
+
+  A policy declares repository classes and assignments. A class selects all
+  repositories, repositories by attribute values (custom properties on GitHub),
+  or an explicit list of repositories. An assignment names a Rule Set by its
+  identity under DEC-0016, the classes to which it applies, and stages. Each
+  stage gives a minimum version and the UTC date on which it takes effect.
+  Assignments and stages are unordered. Within an assignment, dates are unique
+  and minimum versions must stay the same or increase in date order. The
+  latest stage whose date has been reached is in force. Future stages are
+  announced.
+
+  Versions and registration
+
+  The policy carries its own version in `A.B` or `A.B.C` form. Versions are
+  compared as in DEC-0039. The highest registered version is current. The
+  registration digest covers the parsed document without the `kind` and
+  `format` header, with unordered collections in canonical order. Registering
+  the same version with a different digest is a conflict. The first
+  registration of a version wins.
+
+  Any repository authenticated by OIDC may register its policies from CI.
+  A policy source consists of the repository identity normalized as in
+  DEC-0010, the repository-relative directory and the branch from the verified
+  OIDC `ref`. Registration alone does not put a policy into effect.
+  Registrations are facts and are never deleted.
+
+  Binding and withdrawal
+
+  An organization administrator under DEC-0043 binds a policy to the owner by
+  naming its repository, branch and directory. An owner may bind several
+  policies, and several owners may bind the same policy. A binding follows the
+  branch and applies new versions without a binding change. Binding and
+  unbinding are appended with the actor and time. To determine what applied at
+  time T, take the highest version registered by T for each source whose
+  binding was active at T.
+
+  An owner can withdraw a policy by unbinding it. The source can withdraw its
+  assignments by registering a new current version without assignments.
+  Deleting or moving the file has no effect on existing bindings or
+  registrations. A moved file is a new source and requires a new binding.
+
+  Bounds
+
+  Limits on documents, classes, assignments, stages, repositories per list,
+  effective assignments per owner and bindings per owner have defaults. The
+  operator can override them.
+rationale: >-
+  Version control makes policy changes reviewable. Binding lets owners choose
+  which registered policies govern their repositories. Registration and binding
+  history let the platform reconstruct what applied at a given time.
