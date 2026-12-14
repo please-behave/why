@@ -59,6 +59,8 @@ Does this make development expectations easier to define, verify, enforce or und
 - [DEC-0029](decisions/DEC-0029.yaml) Hook-Bound Execution Points Report Like Any Attestation
 - [DEC-0030](decisions/DEC-0030.yaml) API Keys Serve Agent Environments (amended by DEC-0031)
 - [DEC-0031](decisions/DEC-0031.yaml) Git-Hook Run Identifiers and Commit Links
+- [DEC-0032](decisions/DEC-0032.yaml) Repository Monitoring Modes (amended by DEC-0045)
+- [DEC-0033](decisions/DEC-0033.yaml) List Archived Repositories on Request
 - [DEC-0034](decisions/DEC-0034.yaml) Attestation Context and Release-Point Reporting
 - [DEC-0035](decisions/DEC-0035.yaml) Rule Set Members That Do Not Apply Do Not Count
 - [DEC-0036](decisions/DEC-0036.yaml) Viewer Access Derived from GitHub Collaborators (superseded by DEC-0037)
