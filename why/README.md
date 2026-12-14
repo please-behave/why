@@ -52,7 +52,7 @@ Does this make development expectations easier to define, verify, enforce or und
 - [DEC-0022](decisions/DEC-0022.yaml) Deployment Targets (amended by DEC-0030)
 - [DEC-0023](decisions/DEC-0023.yaml) Deployment Facts (amended by DEC-0030)
 - [DEC-0024](decisions/DEC-0024.yaml) Repository Inventory and Status
-- [DEC-0025](decisions/DEC-0025.yaml) Archived Repositories
+- [DEC-0025](decisions/DEC-0025.yaml) Archived Repositories (amended by DEC-0033)
 - [DEC-0026](decisions/DEC-0026.yaml) Shared Web Interface Principles
 - [DEC-0027](decisions/DEC-0027.yaml) UTC Timestamps and Local Display
 - [DEC-0028](decisions/DEC-0028.yaml) Shared Visual Identity and Interface Palette
