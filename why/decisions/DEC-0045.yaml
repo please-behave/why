@@ -22,7 +22,7 @@ decision: |-
     A property matches when any listed value matches. A multi-select property
     matches when it has any value in common with the list. Boolean values are
     compared as the text `true` or `false`. Comparison is exact.
-  - An explicit list selects the repositories it names as `owner/name`.
+  - An explicit list selects the repositories it names as `host/owner/name`.
 
   Archived repositories are out of scope (DEC-0025). Forks are out of scope
   unless a list names them explicitly.
