@@ -1,0 +1,58 @@
+id: DEC-0046
+name: Waivers for Governance Policies
+context: >-
+  DEC-0045 evaluates repositories against bound governance policies and leaves
+  exceptions to waivers. A repository that cannot meet a requirement, such as a
+  fork of a foreign project or a repository about to be replaced, either stays
+  red or its owner reshapes a class so that it drops out, which hides the
+  exception without a reason or an end (please-behave/why#122).
+decision: |-
+  Declaration
+
+  A policy document under DEC-0044 declares waivers next to its classes and
+  assignments. A waiver names one repository by its identity normalized as in
+  DEC-0010 and one Rule Set by its identity under DEC-0016, with a mandatory
+  reason and a mandatory expiry date in UTC. A waiver takes effect when the
+  policy version that contains it is registered. Review and history come from
+  the policy repository, for example through a pull request. Waivers cover no
+  classes and lower no minimum version: a requirement that should apply later
+  for many repositories moves its stage date instead.
+
+  Outcome
+
+  Until its expiry date, a waiver replaces the outcome under DEC-0045 of the
+  stage in force for that repository and Rule Set with `waived`. `waived` is
+  not a finding. From the expiry date on, the repository is evaluated as
+  without the waiver.
+
+  Preview
+
+  The expiry is previewed like an announced stage: ready or not ready against
+  the stage in force at the expiry date. There is no separate state.
+
+  Hint
+
+  The cockpit hints at a stage or a waiver expiry that takes effect within 30
+  days for a repository that is not ready for it. A hint is not a finding.
+
+  Separation
+
+  Waivers are independent of the repository monitoring modes under DEC-0032
+  as amended by DEC-0045, `lenient` and `ignored`, and of their exceptions.
+
+  Rejected alternatives
+
+  - A grace period for new repositories. New repositories start compliant
+    from a template or receive a waiver.
+
+  Out of scope
+
+  Audit mode, evaluation at a point in time, and changes to the components,
+  which follow in their own issues.
+rationale: >-
+  Declaring waivers in the policy document makes each exception explicit,
+  reviewed and time-limited in the same place and history as the requirement
+  it relaxes. Limiting a waiver to one repository and one Rule Set keeps it an
+  exception rather than a second way to shape classes or stages. Previewing
+  the expiry like an announced stage and hinting 30 days ahead gives the owner
+  time to act without adding a new state.

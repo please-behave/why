@@ -72,4 +72,5 @@ Does this make development expectations easier to define, verify, enforce or und
 - [DEC-0042](decisions/DEC-0042.yaml) Verify Results Within Their Digest Scheme
 - [DEC-0043](decisions/DEC-0043.yaml) Organization Administrators Derived from the Code Host
 - [DEC-0044](decisions/DEC-0044.yaml) Governance Policies Declared in Code, Registered and Bound
-- [DEC-0045](decisions/DEC-0045.yaml) Compliance Against Governance Policies
+- [DEC-0045](decisions/DEC-0045.yaml) Compliance Against Governance Policies (amended by DEC-0046)
+- [DEC-0046](decisions/DEC-0046.yaml) Waivers for Governance Policies

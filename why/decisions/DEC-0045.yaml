@@ -54,7 +54,7 @@ decision: |-
   modes under DEC-0032 keep their meaning, with one exception: `lenient` does
   not suppress policy findings. `ignored` excludes the repository from health
   as before, and the repository's page still shows its policy state.
-  Exceptions to a policy are left to waivers, which are decided separately.
+  Exceptions to a policy are left to waivers under DEC-0046.
 
   Data
 
@@ -76,8 +76,8 @@ decision: |-
 
   Out of scope
 
-  Audit mode, waivers, evaluation at a point in time for reports, and changes
-  to the components, which follow in their own issues.
+  Audit mode, evaluation at a point in time for reports, and changes to the
+  components, which follow in their own issues.
 rationale: >-
   Evaluating policies against the same newest `check` evidence as Rule Set
   compliance keeps one meaning of complete. Counting only stages in force as
