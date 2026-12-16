@@ -58,7 +58,7 @@ Does this make development expectations easier to define, verify, enforce or und
 - [DEC-0028](decisions/DEC-0028.yaml) Shared Visual Identity and Interface Palette
 - [DEC-0029](decisions/DEC-0029.yaml) Hook-Bound Execution Points Report Like Any Attestation
 - [DEC-0030](decisions/DEC-0030.yaml) API Keys Serve Agent Environments (amended by DEC-0031)
-- [DEC-0031](decisions/DEC-0031.yaml) Git-Hook Run Identifiers and Commit Links
+- [DEC-0031](decisions/DEC-0031.yaml) Git-Hook Run Identifiers and Commit Links (superseded by DEC-0047)
 - [DEC-0032](decisions/DEC-0032.yaml) Repository Monitoring Modes (amended by DEC-0045)
 - [DEC-0033](decisions/DEC-0033.yaml) List Archived Repositories on Request
 - [DEC-0034](decisions/DEC-0034.yaml) Attestation Context and Release-Point Reporting
@@ -74,3 +74,4 @@ Does this make development expectations easier to define, verify, enforce or und
 - [DEC-0044](decisions/DEC-0044.yaml) Governance Policies Declared in Code, Registered and Bound
 - [DEC-0045](decisions/DEC-0045.yaml) Compliance Against Governance Policies (amended by DEC-0046)
 - [DEC-0046](decisions/DEC-0046.yaml) Waivers for Governance Policies
+- [DEC-0047](decisions/DEC-0047.yaml) Commit Links Follow Rewrites and Travel with the Push
