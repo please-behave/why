@@ -25,8 +25,9 @@ decision: |-
   `lenient` and `ignored` require a nonempty plain-text note explaining the
   setting. The setting contract defines and enforces a maximum note length.
   The ledger stores the mode, note, the actor's immutable provider ID and
-  display name, and the time of the change as current state without history.
-  It exposes the setting with the repository overview. `full` carries no note.
+  display name, and the time of the change as current state. DEC-0048 replaces
+  "without history" in that sentence: every change is also kept as an appended
+  event for reports. It exposes the setting with the repository overview. `full` carries no note.
   Returning to `full` removes the stored setting, including its mode and note.
 
   Any viewer admitted to the cockpit may change the setting. DEC-0036 narrows

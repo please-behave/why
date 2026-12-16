@@ -1,0 +1,96 @@
+id: DEC-0048
+name: Reports Over Time and Their History
+context: >-
+  The cockpit shows the status quo and single records. Reports over a period
+  are missing: whether compliance improves, since when a repository fails,
+  which repositories were exempt, whether a rule ever fails, how much friction
+  Git hooks cause, how many checked commits carry local hook evidence and what
+  applied at a past date. DEC-0032 keeps the monitoring mode only as current
+  state and deletes it when the mode returns to `full`, and DEC-0024 derives the
+  repository status on read and never stores it, so neither exemptions nor
+  violations can be dated. DEC-0045 and DEC-0046 left evaluation at a point in
+  time for reports out of scope (please-behave/why#132).
+decision: |-
+  Reports
+
+  Reports are a third mode of the cockpit next to the dashboard, which shows the
+  status quo, and the investigation views. A report is one of a fixed catalog of
+  predefined reports over a chosen scope and a period. The scope is an owner, a
+  repository, a policy or a Rule Set. The period is a range of calendar dates in
+  UTC (DEC-0027). Viewers cannot assemble reports. The term is "Reports".
+
+  First catalog
+
+  - Compliance over time: per day, the repositories and required Rule Sets that
+    are met, failing, exempt or without evidence.
+  - Violation duration: since when a repository or a required Rule Set fails,
+    and the failing intervals within the period.
+  - Exemptions: the lenient, ignored and waived intervals with note, actor and
+    time.
+  - Rule effectiveness: runs, failures and last failure per rule, rule version
+    and execution point, including rules that never failed.
+  - Hook friction: runs and runs not passed per pushed commit and execution
+    point (DEC-0047).
+  - Hook coverage: the share of checked commits with and without linked local
+    hook runs (DEC-0047). It measures missing local evidence and never intent.
+    Reports do not call it bypass.
+  - Point in time: what applied to a repository at a date and its outcome then.
+
+  Visibility
+
+  A report sums only over the repositories the viewer can see under DEC-0036 as
+  superseded by DEC-0037, and states how many repositories in scope are visible.
+
+  History
+
+  - Every change of the monitoring mode is kept as an appended event with mode,
+    note, the actor's provider ID and display name, and time. This replaces "as
+    current state without history" in DEC-0032. The current setting stays as
+    DEC-0032 defines it, including its removal on return to `full`.
+  - Every change of a repository's derived status under DEC-0024 and of the
+    policy outcome under DEC-0045 and DEC-0046 of each Rule Set that is required
+    of it is kept as a dated interval. The current status stays derived on read
+    as DEC-0024 and DEC-0032 require. The history records changes for reports
+    only.
+  - A change that follows from a date alone, such as a stage coming into force,
+    a waiver expiring or a pending head turning overdue, is recorded with its
+    future date as a forecast row. A later change that makes the forecast wrong
+    replaces it. The past is never rewritten.
+  - History starts when it is introduced. Earlier periods are reported as
+    without history and never reconstructed.
+
+  Responsibility
+
+  The ledger keeps the history and the aggregates and computes the report
+  results. The cockpit displays them and offers a JSON export and a print view.
+  Contracts and storage are decided in the component repositories.
+
+  Display
+
+  The interface principles define the display forms for the three chart kinds:
+  time series, ranked horizontal bars and interval timeline. Every chart comes
+  with a table of the same data.
+
+  Out of scope
+
+  Reports on rule durations, agent or model attribution and version adoption,
+  e-mail and scheduled reports, retention, and the components, which follow in
+  their own issues.
+
+  Affected decisions
+
+  - DEC-0032 as amended by DEC-0045: the history of the monitoring mode.
+  - DEC-0024: the derived status gains a history and stays derived on read.
+  - DEC-0045 and DEC-0046: policy outcomes and waivers gain a history and
+    evaluation at a point in time.
+  - DEC-0037: reports respect visibility.
+  - DEC-0047: push records and commit links feed hook friction and coverage.
+rationale: >-
+  A fixed catalog keeps each report definable, testable and comparable over
+  time, while assembling reports would turn the cockpit into an analytics tool.
+  Recording changes as intervals lets the ledger answer questions about past
+  periods without storing every derived value for every day, and forecast rows
+  for date-driven changes make future states visible without rewriting history.
+  Deriving the current status on read keeps one source for the present and
+  limits the history to what reports need. Summing only over visible
+  repositories keeps reports within DEC-0037.
