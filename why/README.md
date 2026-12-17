@@ -46,7 +46,7 @@ Does this make development expectations easier to define, verify, enforce or und
 - [DEC-0016](decisions/DEC-0016.yaml) Rule Set Identity and Versions (amended by DEC-0039)
 - [DEC-0017](decisions/DEC-0017.yaml) Rule Set Version Registration (superseded by DEC-0041)
 - [DEC-0018](decisions/DEC-0018.yaml) Rule Sets Bound in Attestations
-- [DEC-0019](decisions/DEC-0019.yaml) Rule Set Compliance (amended by DEC-0035)
+- [DEC-0019](decisions/DEC-0019.yaml) Rule Set Compliance (amended by DEC-0035 and DEC-0051)
 - [DEC-0020](decisions/DEC-0020.yaml) Release Facts (amended by DEC-0030)
 - [DEC-0021](decisions/DEC-0021.yaml) Evidence per Commit
 - [DEC-0022](decisions/DEC-0022.yaml) Deployment Targets (amended by DEC-0030)
@@ -62,7 +62,7 @@ Does this make development expectations easier to define, verify, enforce or und
 - [DEC-0032](decisions/DEC-0032.yaml) Repository Monitoring Modes (amended by DEC-0045 and DEC-0048)
 - [DEC-0033](decisions/DEC-0033.yaml) List Archived Repositories on Request
 - [DEC-0034](decisions/DEC-0034.yaml) Attestation Context and Release-Point Reporting
-- [DEC-0035](decisions/DEC-0035.yaml) Rule Set Members That Do Not Apply Do Not Count
+- [DEC-0035](decisions/DEC-0035.yaml) Rule Set Members That Do Not Apply Do Not Count (amended by DEC-0051)
 - [DEC-0036](decisions/DEC-0036.yaml) Viewer Access Derived from GitHub Collaborators (superseded by DEC-0037)
 - [DEC-0037](decisions/DEC-0037.yaml) Visibility by Relationship to the Owner
 - [DEC-0038](decisions/DEC-0038.yaml) One Logging Model for All Components
@@ -77,3 +77,5 @@ Does this make development expectations easier to define, verify, enforce or und
 - [DEC-0047](decisions/DEC-0047.yaml) Commit Links Follow Rewrites and Travel with the Push
 - [DEC-0048](decisions/DEC-0048.yaml) Reports Over Time and Their History
 - [DEC-0049](decisions/DEC-0049.yaml) Announced Stages Are the Impact Preview
+- [DEC-0050](decisions/DEC-0050.yaml) Only a Repository's Own Rules Block
+- [DEC-0051](decisions/DEC-0051.yaml) Complete Rule Sets Need Verified Results

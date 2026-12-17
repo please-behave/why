@@ -1,0 +1,47 @@
+id: DEC-0050
+name: Only a Repository's Own Rules Block
+context: >-
+  A release gate for pipelines was considered: a check that a pipeline asks
+  before it releases or deploys. A pipeline already blocks where it should,
+  because the rules a repository runs fail its run at their execution point,
+  for example check in CI or pre-push before secrets leave the machine. A gate
+  would add only governance policies (DEC-0044 to DEC-0046) and the
+  verification of results (DEC-0013, DEC-0042). Both describe the intended
+  state of an organization and are information for people. A team that does
+  not meet a policy has an organizational problem, and blocking its releases
+  or deployments over it would stop critical delivery without anything being
+  broken.
+decision: |-
+  Please Behave blocks only through the rules a repository runs at its
+  execution points, as DEC-0001 describes governance through feedback and
+  blockade. Governance policy outcomes (DEC-0045), the verification of results
+  and Rule Set completeness are information for people in the cockpit. They
+  never block a run, a release or a deployment.
+
+  There is no read path for pipelines. The gateway stays an ingest entry point
+  (gateway:DEC-0001) and the ledger read API stays internal to the cockpit
+  (DEC-0007, DEC-0036). Policy findings stay health findings, and their rollout
+  stays with announced stages (DEC-0045).
+
+  Rejected alternatives
+
+  - A gate read through the gateway: it would turn an ingest entry point into a
+    read API for machines.
+  - A gate read through the cockpit with machine tokens: it would make the
+    cockpit, a surface for people, a dependency of every release and
+    deployment, with machine credentials to issue and protect.
+  - A verdict in the ingest receipt that the CLI turns into an exit status: it
+    would mix reporting with enforcement and block a run over an organizational
+    state that the run cannot change.
+
+  Revisit only on real demand.
+
+  Out of scope
+
+  Component changes and contracts. Nothing is implemented.
+rationale: >-
+  Blocking belongs where the repository itself is wrong, and the repository's
+  own rules already do it at the execution point. Policies and verification
+  tell an organization where it stands. Turning them into a gate would stop
+  delivery for organizational reasons and would force a machine read path
+  onto components that are deliberately not one.

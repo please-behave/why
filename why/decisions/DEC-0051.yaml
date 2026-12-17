@@ -1,0 +1,43 @@
+id: DEC-0051
+name: Complete Rule Sets Need Verified Results
+context: >-
+  Completeness under DEC-0019 as amended by DEC-0035 matches the members of a
+  Rule Set to results by rule identity only. A PASS from a rule whose reported
+  version or digest does not match its registration is unverified under
+  DEC-0013 and DEC-0042, with reason unregistered or mismatch, and still makes
+  a set complete. A complete set should not rest on the result of a rule that
+  differs from the registered one.
+decision: |-
+  A member that counts under DEC-0035 is satisfied only by a matching PASS
+  result that is verified under DEC-0013 and DEC-0042. A PASS that is
+  unverified makes the Rule Set incomplete and is reported among the
+  non-passing members with its verification reason.
+
+  Completeness follows later registrations, as verification does: a
+  registration that verifies a result can complete a set.
+
+  Attestation reads and their per-result verification stay unchanged.
+  Attestations stay as reported.
+
+  This supersedes only the member criterion of DEC-0019 as amended by DEC-0035,
+  in the form DEC-0035 uses: that a counting member has a matching PASS. The
+  rest of both decisions continues to apply. It therefore affects commit
+  evidence (DEC-0021), release and deployment evidence (DEC-0020, DEC-0023) and
+  the policy outcome met (DEC-0045). Like completeness itself, it is
+  information for people and blocks nothing (DEC-0050).
+
+  Affected artifacts
+
+  - Ledger completeness and compliance requirements and contracts
+    (ledger:REQ-0040, ledger:REQ-0041, ledger:REQ-0046, ledger:CON-0013,
+    ledger:CON-0014, ledger:CON-0016).
+  - Cockpit completeness display.
+rationale: >-
+  Completeness is the statement that every expected rule passed in the version
+  the owner registered. A result that cannot be tied to that registration does
+  not support the statement. Counting only verified results keeps one meaning
+  of complete everywhere it is used, and re-evaluating after later
+  registrations means a late registration repairs a set without a new run.
+supersedes:
+  - DEC-0019
+  - DEC-0035
