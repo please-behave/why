@@ -76,3 +76,4 @@ Does this make development expectations easier to define, verify, enforce or und
 - [DEC-0046](decisions/DEC-0046.yaml) Waivers for Governance Policies
 - [DEC-0047](decisions/DEC-0047.yaml) Commit Links Follow Rewrites and Travel with the Push
 - [DEC-0048](decisions/DEC-0048.yaml) Reports Over Time and Their History
+- [DEC-0049](decisions/DEC-0049.yaml) Announced Stages Are the Impact Preview

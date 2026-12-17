@@ -47,8 +47,8 @@ decision: |-
 
   Out of scope
 
-  Audit mode, evaluation at a point in time, and changes to the components,
-  which follow in their own issues.
+  Evaluation at a point in time and changes to the components, which follow in
+  their own issues. An audit mode is not planned (DEC-0049).
 rationale: >-
   Declaring waivers in the policy document makes each exception explicit,
   reviewed and time-limited in the same place and history as the requirement

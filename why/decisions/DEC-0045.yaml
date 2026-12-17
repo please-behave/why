@@ -76,8 +76,8 @@ decision: |-
 
   Out of scope
 
-  Audit mode, evaluation at a point in time for reports, and changes to the
-  components, which follow in their own issues.
+  Evaluation at a point in time for reports and changes to the components,
+  which follow in their own issues. An audit mode is not planned (DEC-0049).
 rationale: >-
   Evaluating policies against the same newest `check` evidence as Rule Set
   compliance keeps one meaning of complete. Counting only stages in force as

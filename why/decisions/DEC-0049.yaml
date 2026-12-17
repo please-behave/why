@@ -1,0 +1,48 @@
+id: DEC-0049
+name: Announced Stages Are the Impact Preview
+context: >-
+  Owners want to know how many repositories would fail if a Rule Set or a new
+  version became binding, including repositories that do not bind the set yet.
+  DEC-0045 already evaluates announced stages as ready or not ready, and
+  DEC-0046 previews waiver expiries the same way and hints 30 days ahead. A
+  repository that does not bind the set is reported as not ready without
+  knowing whether its contents would pass. DEC-0045 and DEC-0046 listed an
+  audit mode as follow-up work (please-behave/why#135).
+decision: |-
+  Preview
+
+  The impact preview of a requirement is its announced stage: the readiness per
+  repository under DEC-0045, the readiness counts per assignment and the hint
+  before a stage or waiver expiry under DEC-0046. No separate audit state
+  exists.
+
+  Repositories that do not bind the set
+
+  Whether their contents would pass is settled by the organization. A team tries
+  the import in a pull request, and the CI of the pull request shows the failing
+  rules before the import is merged. Please Behave runs no Rule Set against a
+  repository that does not bind it.
+
+  Rejected alternatives
+
+  - Runners or containers operated by the platform: acting as a CI platform or
+    sandbox is excluded by DEC-0001, and they would need read access to all code
+    and run foreign rule scripts.
+  - Forks and pushes to a branch: intrusive and noisy, they involve repository
+    secrets, and forks of private repositories depend on code host settings.
+  - An execution point or a non-blocking import of the set: each is a
+    configuration change in every repository, and a non-blocking import
+    overrides the blocking behavior of imported rules, against cli:DEC-0008.
+  - A CLI preview run with its own attestation that never contains `check`,
+    enabled centrally through the code host: the strongest candidate, deferred
+    until real demand appears.
+
+  Out of scope
+
+  Component changes and contracts. Nothing is implemented.
+rationale: >-
+  Announced stages already answer the question for repositories that bind the
+  set, and a pull request trial answers it for the others with the CI the team
+  already runs. Every way of running a set against foreign repositories needs
+  design choices that organizations would answer differently, and demand for it
+  is unproven, so Please Behave builds none of them and stays within DEC-0001.
