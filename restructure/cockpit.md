@@ -255,7 +255,7 @@ The four stages are built on what works today. A block of the second or third ki
 Three facts every implementer needs:
 
 - A release is judged on its own page by joining what applied to its repository at the end of the release day with the CI run of its commit. The page states two limits: a requirement that started later on that day counts as required, and "verified" is judged against the rules as they are registered today.
-- History reads are too slow to run on every page view. The cockpit caches the overview read and closed days of histories (stage 1). Closed days never change.
+- History reads are too slow to run on every page view. The cockpit caches the overview read and histories (stage 2). A history counts the repositories a viewer can see today, so a cached history belongs to one viewer and expires; only the stored intervals behind a closed day never change.
 - Rule numbers are served per organization, and each list ends at its top 100, so lists of several organizations are never added up in the cockpit.
 
 ## 7. Stages
@@ -264,12 +264,12 @@ Each stage leaves a complete, usable cockpit. No stage needs a ledger release.
 
 | Stage | Delivers | After it, a viewer |
 |---|---|---|
-| **1 Foundation** | Header with the five areas, existing views placed under them unchanged (Reports stays reachable as a sixth entry until stage 4) · scope control with organization, mine and class, the default by role, scope in the address · the glossary · the shared blocks, ready for the pages of the later stages: verdict sentence, reason sentence, definition line, trust line, period control, folded chart table, filter bar, sortable columns, age and Refresh, the dialogs · caching of the overview read and of closed history days | reaches every existing page under the new areas, with a scope that carries |
-| **2 Overview and Repository** | The four states of 2.2 · Overview: verdict, four state numbers, "What changed", To fix by age, Not checked by reason, Coming up, trend with the views Requirements and Repositories, organizations, classes, local checks · Repository list with presets, filter bar, sorting, the views State and Delivery, archived · Repository page: verdict, Requirements with the classification line, Checks with variants and latest runs, Delivery, History, as of a day, the monitoring dialog · Local checks · the dashboard map and the activity feed end | gets from "something is wrong" to the reason on two pages |
+| **1 Foundation** | Header with the five areas, existing views placed under them unchanged (Reports stays reachable as a sixth entry until stage 4); the entry Policies opens the organizations of the viewer and goes straight to the policies of the only one · scope control with organization, mine and class, the default by role, scope in the address · the glossary · the folded chart table on the existing charts | reaches every existing page under the new areas, with a scope that carries |
+| **2 Overview and Repository** | The four states of 2.2 · caching of the overview read and of histories · Overview: verdict, four state numbers, "What changed", To fix by age, Not checked by reason, Coming up, trend with the views Requirements and Repositories, organizations, classes, local checks · Repository list with presets, filter bar, sorting, the views State and Delivery, archived · Repository page: verdict, Requirements with the classification line, Checks with variants and latest runs, Delivery, History, as of a day, the monitoring dialog · Local checks · the dashboard map and the activity feed end | gets from "something is wrong" to the reason on two pages |
 | **3 Policies, Rules and Rule Set** | Policies of an organization: required now, coming up with readiness, exemptions, classes, bindings with the two dialogs, history · Rules: Rule Sets with adoption, rules with presets, search, kind, archived · Rule page: effectiveness per checkpoint, where it fails, why the rule exists, definition with versions · Rule Set page: adoption by version, who lags, stages, members, repositories, history | follows an upcoming date to who is not ready, and a rule to its effect |
 | **4 Evidence, statement, removal of Reports** | Evidence with Runs, Releases, Deployments · Run, Commit and Release pages · statement for a period · "Go to" · "Where things moved" · the Reports area and its seven pages end; all redirects of section 5 are in place | finds no page of the previous structure, and every old address still lands |
 
-The vocabulary of section 3 and the four states arrive with each page as its stage rebuilds it; no stage relabels a page that a later stage replaces. Until stage 4 a page that is not rebuilt yet keeps its previous words, and the glossary names both.
+A shared block (verdict sentence, reason sentence, definition line, trust line, period control, the dialogs) is built with the first page that uses it, never ahead of it. The filter bar (cockpit:REQ-0036) and sorting of complete lists (cockpit:REQ-0018) exist and are reused. The vocabulary of section 3 and the four states arrive with each page as its stage rebuilds it; no stage relabels a page that a later stage replaces. Until stage 4 a page that is not rebuilt yet keeps its previous words, and the glossary names both.
 
 Ledger steps run beside the stages and in their own order. A step that is released before the stage of a block is used when the block is built; a step released later switches the block in a small follow-up.
 
@@ -302,14 +302,13 @@ Changed before the stage that relies on them. IDs of new artifacts are assigned 
 | cockpit:REQ-0033, cockpit:REQ-0042, cockpit:REQ-0048 | Rewritten as the repository page |
 | cockpit:REQ-0039, cockpit:REQ-0062 | Repository list: presets, filter bar, sorting, scope |
 | cockpit:DEC-0030 | Superseded: scope is part of the address |
-| cockpit:REQ-0018 | Amended: complete lists sort on every column; the run list stays paged and newest first |
 | cockpit:REQ-0046, cockpit:REQ-0047, cockpit:REQ-0049 | Rewritten as the Policies area with a header entry; the writes stay |
 | cockpit:REQ-0026, cockpit:REQ-0029 | Rules list, rule page, Rule Set page |
 | cockpit:REQ-0010, cockpit:REQ-0021, cockpit:REQ-0030, cockpit:REQ-0032, cockpit:REQ-0034, cockpit:REQ-0037 | Evidence with three lists; run, commit and release pages; breadcrumbs replace return links |
 | cockpit:REQ-0052 to cockpit:REQ-0061 | Replaced by requirements for the history blocks, the day view, Local checks and the statement. cockpit:REQ-0051 (charts), cockpit:REQ-0057 (JSON) and cockpit:REQ-0058 (print) stay and move with their blocks. |
 | cockpit:REQ-0063 | Kept. Extended by the redirect table of section 5. |
-| cockpit:REQ-0016, cockpit:REQ-0017, cockpit:DEC-0014, cockpit:DEC-0019, cockpit:DEC-0024, cockpit:DEC-0029 | Unchanged; the restructure relies on them |
-| New | One requirement each for: the page anatomy and its states; every shared block of stage 1; the vocabulary and glossary; scope and its default; the three writes as dialogs; caching |
+| cockpit:REQ-0016, cockpit:REQ-0017, cockpit:REQ-0018, cockpit:REQ-0036, cockpit:DEC-0014, cockpit:DEC-0019, cockpit:DEC-0024, cockpit:DEC-0029 | Unchanged; the restructure relies on them |
+| New | One requirement each for: the page anatomy and its states; every shared block; the vocabulary and glossary; scope and its default; the three writes as dialogs; caching |
 
 **Ledger**
 
