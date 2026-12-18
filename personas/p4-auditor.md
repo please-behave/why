@@ -80,7 +80,7 @@ An internal auditor, a compliance or quality officer, or an external assessor (c
 | ID | Wish | How often | How fast | Served by | Not served because |
 | --- | --- | --- | --- | --- | --- |
 | P4-W33 | Read-only access limited to my scope and my period, also when I have no account on the code host. ⚑ DEC-0037: access derives from collaborators on the code host. | rare | days |  | Against DEC-0037: access derives from collaborators on the code host. Read access there for the audit, or an exported statement, is the answer. |
-| P4-W34 | A precise definition of every state and term, citable in a report. | rare | session |  |  |
+| P4-W34 | A precise definition of every state and term, citable in a report. | rare | session | cockpit:REQ-0064 |  |
 | P4-W35 | Find my way without training: I come twice a year. | rare | minute |  |  |
 | P4-W36 | How long is evidence kept, and what happens to it afterwards? | rare | minute |  |  |
 | P4-W37 | Nothing moves while I look: the state I examined on Monday is the state I can cite on Friday. | per event | glance |  |  |
