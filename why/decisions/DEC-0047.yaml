@@ -8,16 +8,20 @@ context: >-
   reach the remote and the commit page shows no local runs for the commit that
   was pushed. Verified with Git 2.54, post-rewrite receives old and new pairs
   for amend and rebase. Pairs are 1:1 for picks, rewords and edits, and n:1 for
-  squash and fixup. A dropped commit is absent. A split maps the old commit
-  only to its last part. A pick whose patch is already upstream maps to the
-  upstream commit, which someone else authored. post-commit fires on every
-  rebase pick. A merge commit fires pre-merge-commit, commit-msg and
-  post-merge, but no post-commit. A reword runs pre-commit and commit-msg with
-  amend semantics. Cherry-pick and reset with a new commit give no mapping. Git
-  has no post-push hook. pre-push also runs for a push that the remote rejects,
-  for example with "fetch first" or in its own receive hooks, and its standard
-  input names the ref updates, so the outgoing range is known. The defects of
-  the post-commit linking follow from this. The commit-msg runs of a merge
+  squash and fixup. An explicitly dropped commit is absent. A split maps the
+  old commit only to its last part. By default, git pull --rebase skips a pick
+  with the same patch ID as an upstream commit before replay, so post-rewrite
+  receives no pair for it. If the change is already upstream with a different
+  patch ID and the pick becomes empty during replay, post-rewrite maps it to
+  the current HEAD. That is the upstream tip if no local commit has been
+  replayed yet. post-commit fires for each rebase pick that creates a commit.
+  A merge commit fires pre-merge-commit, commit-msg and post-merge, but no
+  post-commit. A reword runs pre-commit and commit-msg with amend semantics.
+  Cherry-pick and reset with a new commit give no mapping. Git has no post-push
+  hook. pre-push also runs for a push that the remote rejects, for example
+  with "fetch first" or in its own receive hooks, and its standard input names
+  the ref updates, so the outgoing range is known. The defects of the
+  post-commit linking follow from this. The commit-msg runs of a merge
   commit attach to the next commit. Pending runs of a blocked commit attach to
   the first commit that a later rebase creates. post-commit waits up to three
   seconds on the network after every commit.
@@ -44,8 +48,8 @@ decision: |
     lists for n:1 and keeping the 100 newest. It moves the recorded HEAD of the
     remaining pending runs, so the runs of a blocked attempt follow the rewrite.
     It ignores pairs whose new commit is already reachable from a
-    remote-tracking reference, which covers a pick whose patch is already
-    upstream.
+    remote-tracking reference, for example when a pick becomes empty while
+    replaying onto the upstream tip.
 
   CLI, at push. pre-push sends one push record. It contains the normalized
   repository, the pre-push run ID when one exists, the reference updates and the
