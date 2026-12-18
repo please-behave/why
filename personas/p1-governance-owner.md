@@ -12,8 +12,8 @@ A CTO, head of engineering, enterprise architect or security lead who is account
 
 | ID | Wish | How often | How fast | Served by | Not served because |
 | --- | --- | --- | --- | --- | --- |
-| P1-W01 | Is there anything that needs me right now, or can I close the tab? | daily | glance |  |  |
-| P1-W02 | How many of my repositories meet everything that is required of them, how many do not, and how many can I not judge? | daily | glance |  |  |
+| P1-W01 | Is there anything that needs me right now, or can I close the tab? | daily | glance | cockpit:REQ-0019 |  |
+| P1-W02 | How many of my repositories meet everything that is required of them, how many do not, and how many can I not judge? | daily | glance | cockpit:REQ-0019 |  |
 | P1-W03 | What has changed since I last looked: newly failing, newly fixed, newly appeared, newly exempt? | daily | glance |  |  |
 | P1-W04 | Can I trust the picture today: is the data fresh, did every source report, is any part of my organization dark? | daily | glance |  |  |
 | P1-W05 | Where is it worst, by team, business unit, repository class or requirement, so I know where to look first? | weekly | glance |  |  |

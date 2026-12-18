@@ -13,7 +13,7 @@ Someone who builds and ships software in a handful of repositories, alone, in a 
 | ID | Wish | How often | How fast | Served by | Not served because |
 | --- | --- | --- | --- | --- | --- |
 | P2-W01 | Only what is mine: my repositories and my team's, without wading through the organization. | daily | glance |  |  |
-| P2-W02 | Is everything of mine fine? If not, what exactly, in order of urgency? | daily | glance |  |  |
+| P2-W02 | Is everything of mine fine? If not, what exactly, in order of urgency? | daily | glance | cockpit:REQ-0019 |  |
 | P2-W03 | What is new since yesterday? | daily | glance |  |  |
 | P2-W04 | Did the commit I just pushed arrive, and what was the result? | daily | glance |  |  |
 | P2-W05 | What is due soon: a requirement coming into force, an exception running out? | weekly | glance |  |  |
