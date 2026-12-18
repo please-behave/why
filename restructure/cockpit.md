@@ -12,10 +12,10 @@ Updated when a stage or a ledger step completes.
 |---|---|
 | Decisions and requirements (section 8) | DEC-0052 and the interface principles are done (please-behave/why#144, please-behave/why#145); the requirements follow with each stage |
 | Stage 1: foundation | done (please-behave/cockpit#426 to please-behave/cockpit#429) |
-| Stage 2: Overview and Repository | not started |
+| Stage 2: Overview and Repository | issues please-behave/cockpit#431 to please-behave/cockpit#442 |
 | Stage 3: Policies, Rules and Rule Set | not started |
 | Stage 4: Evidence, statement, removal of Reports | not started |
-| Ledger steps 1 to 6 | step 1 done (please-behave/ledger#336 to please-behave/ledger#340), not yet released; steps 2 to 6 not started |
+| Ledger steps 1 to 6 | step 1 done (please-behave/ledger#336 to please-behave/ledger#340), not yet released; step 2: issues please-behave/ledger#342 to please-behave/ledger#345; steps 3 to 6 not started |
 
 ## 1. Why
 
@@ -54,7 +54,7 @@ One state per repository, used in every count, list and history.
 | **In order** | Checked, and nothing that is required is open. Without a policy: the latest check passed. |
 | **To fix** | A requirement in force is not met, or the latest CI run failed. The reason is always named. |
 | **Not checked** | The cockpit cannot say: never set up, no CI run, or the latest commit unchecked for too long. Never counted as in order. |
-| **Exempt** | Monitoring is lenient or ignored. |
+| **Exempt** | Monitoring is ignored, or it is lenient and thereby keeps a finding from counting. A requirement in force that is not met makes a lenient repository To fix. |
 
 The words Pass, Fail, Warn, Error, Not run and No evidence stay the words for a run and for the result of a rule, and are used for nothing else.
 
