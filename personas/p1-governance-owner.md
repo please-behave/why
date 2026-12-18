@@ -34,7 +34,7 @@ A CTO, head of engineering, enterprise architect or security lead who is account
 | P1-W15 | Is someone already on it: seen, acknowledged, a fix under way, an exception requested? | per event | minute |  | Solved outside the product: acknowledgement and remediation are tracked in the issue tracker. The cockpit supplies the address that shows the responsible person the same page. |
 | P1-W16 | Which violations have been open longest, and which repositories keep coming back? | weekly | minute |  |  |
 | P1-W17 | Give me a link to exactly what I am looking at that I can send to the responsible person, and that shows them the same thing. | per event | glance |  |  |
-| P1-W18 | Is it a real violation or could the check simply not run? I chase the first and hand the second to the platform team. | per event | glance |  |  |
+| P1-W18 | Is it a real violation or could the check simply not run? I chase the first and hand the second to the platform team. | per event | glance | cockpit:REQ-0065 |  |
 
 ### Deciding what applies: classification and policy
 
