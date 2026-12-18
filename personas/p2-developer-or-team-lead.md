@@ -106,7 +106,7 @@ Someone who builds and ships software in a handful of repositories, alone, in a 
 
 | ID | Wish | How often | How fast | Served by | Not served because |
 | --- | --- | --- | --- | --- | --- |
-| P2-W50 | I signed in: I see my repositories and nothing confusing from elsewhere. | rare | glance |  |  |
+| P2-W50 | I signed in: I see my repositories and nothing confusing from elsewhere. | rare | glance | cockpit:REQ-0062 |  |
 | P2-W51 | The states and words are explained where they appear; I should not need the manual to read a page. | rare | glance |  |  |
 | P2-W52 | I arrived through a link someone sent me: I land on exactly that thing and understand where I am. | per event | glance |  |  |
 
