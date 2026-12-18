@@ -10,12 +10,12 @@ Updated when a stage or a ledger step completes.
 
 | Part | State |
 |---|---|
-| Decisions and requirements (section 8) | not started |
-| Stage 1: foundation | not started |
+| Decisions and requirements (section 8) | issues please-behave/why#144, please-behave/why#145 |
+| Stage 1: foundation | issues please-behave/cockpit#426 to please-behave/cockpit#429 |
 | Stage 2: Overview and Repository | not started |
 | Stage 3: Policies, Rules and Rule Set | not started |
 | Stage 4: Evidence, statement, removal of Reports | not started |
-| Ledger steps 1 to 6 | not started |
+| Ledger steps 1 to 6 | step 1: issues please-behave/ledger#336 to please-behave/ledger#340 |
 
 ## 1. Why
 
@@ -105,7 +105,7 @@ Scope is a set of repositories chosen by an attribute the code host knows. Each 
 |---|---|---|
 | Organization | `org` | from stage 1 |
 | Mine: repositories the viewer can at least push to | `mine` | from stage 1 |
-| Class of a policy | `class` | from stage 1 within one organization; across organizations with ledger step 2 |
+| Class of a policy | `class` | with ledger step 2: no read serves the repositories of one class before it |
 | A custom property of the code host (business unit, product, audit scope) | `prop` | with ledger step 2 |
 
 Teams of the code host are not collected. A custom property "team" serves as a scope with ledger step 2.
@@ -264,7 +264,7 @@ Each stage leaves a complete, usable cockpit. No stage needs a ledger release.
 
 | Stage | Delivers | After it, a viewer |
 |---|---|---|
-| **1 Foundation** | Header with the five areas, existing views placed under them unchanged (Reports stays reachable as a sixth entry until stage 4); the entry Policies opens the organizations of the viewer and goes straight to the policies of the only one · scope control with organization, mine and class, the default by role, scope in the address · the glossary · the folded chart table on the existing charts | reaches every existing page under the new areas, with a scope that carries |
+| **1 Foundation** | Header with the five areas, existing views placed under them unchanged (Reports stays reachable as a sixth entry until stage 4); the entry Policies opens the organizations of the viewer and goes straight to the policies of the only one · scope control with organization and mine, the default by role, scope in the address · the glossary · the folded chart table on the existing charts | reaches every existing page under the new areas, with a scope that carries |
 | **2 Overview and Repository** | The four states of 2.2 · caching of the overview read and of histories · Overview: verdict, four state numbers, "What changed", To fix by age, Not checked by reason, Coming up, trend with the views Requirements and Repositories, organizations, classes, local checks · Repository list with presets, filter bar, sorting, the views State and Delivery, archived · Repository page: verdict, Requirements with the classification line, Checks with variants and latest runs, Delivery, History, as of a day, the monitoring dialog · Local checks · the dashboard map and the activity feed end | gets from "something is wrong" to the reason on two pages |
 | **3 Policies, Rules and Rule Set** | Policies of an organization: required now, coming up with readiness, exemptions, classes, bindings with the two dialogs, history · Rules: Rule Sets with adoption, rules with presets, search, kind, archived · Rule page: effectiveness per checkpoint, where it fails, why the rule exists, definition with versions · Rule Set page: adoption by version, who lags, stages, members, repositories, history | follows an upcoming date to who is not ready, and a rule to its effect |
 | **4 Evidence, statement, removal of Reports** | Evidence with Runs, Releases, Deployments · Run, Commit and Release pages · statement for a period · "Go to" · "Where things moved" · the Reports area and its seven pages end; all redirects of section 5 are in place | finds no page of the previous structure, and every old address still lands |
@@ -331,7 +331,6 @@ Decided, so that no issue reopens them:
 - A release page states evidence, not permission.
 - Local runs are self-reported and count for no requirement. Only CI runs do.
 - Names of people stay out of the statement unless asked for.
-- A class is scoped to its organization until ledger step 2.
 
 ## 10. What is not built in the stages
 
