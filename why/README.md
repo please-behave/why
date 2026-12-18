@@ -75,7 +75,8 @@ Does this make development expectations easier to define, verify, enforce or und
 - [DEC-0045](decisions/DEC-0045.yaml) Compliance Against Governance Policies (amended by DEC-0046)
 - [DEC-0046](decisions/DEC-0046.yaml) Waivers for Governance Policies
 - [DEC-0047](decisions/DEC-0047.yaml) Commit Links Follow Rewrites and Travel with the Push
-- [DEC-0048](decisions/DEC-0048.yaml) Reports Over Time and Their History
+- [DEC-0048](decisions/DEC-0048.yaml) Reports Over Time and Their History (amended by DEC-0052)
 - [DEC-0049](decisions/DEC-0049.yaml) Announced Stages Are the Impact Preview
 - [DEC-0050](decisions/DEC-0050.yaml) Only a Repository's Own Rules Block
 - [DEC-0051](decisions/DEC-0051.yaml) Complete Rule Sets Need Verified Results
+- [DEC-0052](decisions/DEC-0052.yaml) Reports Are Shown With Their Objects

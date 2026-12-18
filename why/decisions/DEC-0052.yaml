@@ -1,0 +1,65 @@
+id: DEC-0052
+name: Reports Are Shown With Their Objects
+context: >-
+  DEC-0048 makes reports a third mode of the cockpit next to the dashboard and
+  the investigation views: a catalog of predefined reports, each behind its own
+  scope and period. A viewer who looks at a repository, a policy or a rule then
+  has to leave it, choose a report and state the scope again to learn how the
+  object developed, and a number in a report does not lead back to the records
+  it counts. The catalog also knows only an owner, a repository, a policy or a
+  Rule Set as scope, so no report covers everything a viewer can see or only
+  the repositories the viewer works on.
+decision: |-
+  Presentation
+
+  Reports are neither a mode nor an area of the cockpit. The catalog of
+  DEC-0048 stays what it is in the ledger: predefined, testable computations
+  over a scope and a period. Viewers still cannot assemble reports.
+
+  The cockpit presents these computations in three forms:
+
+  - The history of an object on the page of that object.
+  - A page as of the end of one past day.
+  - One statement for a scope and a period that can be printed and exported,
+    built from the same blocks as the pages.
+
+  The term "Reports" no longer names an area. The document for a period is
+  called a statement.
+
+  Scope
+
+  Besides an owner, a repository, a policy or a Rule Set, a scope may be every
+  repository the viewer can see, the repositories the viewer can at least push
+  to, the class of a policy or a custom property of the code host. Visibility
+  under DEC-0037 holds for every scope. The contracts are decided in the
+  ledger.
+
+  Catalog
+
+  Version adoption over time enters the catalog: which version of a Rule Set
+  the repositories it is required of used on each day. Rule durations, agent
+  or model attribution, e-mail and scheduled reports and retention stay out of
+  scope.
+
+  This supersedes only three points of DEC-0048: that reports are a third mode
+  of the cockpit under the term "Reports", the list of scopes, and version
+  adoption being out of scope. The rest of DEC-0048 continues to apply:
+  history, visibility, responsibility, the three chart kinds, the JSON export
+  and the print view.
+
+  Affected artifacts
+
+  - Cockpit report requirements (cockpit:REQ-0052 to cockpit:REQ-0061).
+  - Report contracts of the ledger.
+
+  Both follow in their own issues.
+rationale: >-
+  A question about the past belongs to the object it is asked about, so its
+  answer is shown there and a number can lead to the records it counts. One
+  statement for a period remains for what someone takes away, and building it
+  from the blocks of the pages keeps one meaning for every figure. The
+  computations stay a fixed catalog, which keeps them definable and testable.
+  Scopes that follow what a viewer can see or works on let one page answer for
+  the whole instance without a report per owner.
+supersedes:
+  - DEC-0048
