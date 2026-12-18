@@ -16,7 +16,7 @@ Someone who builds and ships software in a handful of repositories, alone, in a 
 | P2-W02 | Is everything of mine fine? If not, what exactly, in order of urgency? | daily | glance | cockpit:REQ-0019 |  |
 | P2-W03 | What is new since yesterday? | daily | glance |  |  |
 | P2-W04 | Did the commit I just pushed arrive, and what was the result? | daily | glance |  |  |
-| P2-W05 | What is due soon: a requirement coming into force, an exception running out? | weekly | glance |  |  |
+| P2-W05 | What is due soon: a requirement coming into force, an exception running out? | weekly | glance | cockpit:REQ-0019 |  |
 | P2-W06 | Do not make me look: tell me in the channel I already use when something of mine turns red or a deadline nears. | daily | glance |  |  |
 
 ### Something of mine is red
