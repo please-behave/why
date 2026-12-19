@@ -12,10 +12,10 @@ Updated when a stage or a ledger step completes.
 |---|---|
 | Decisions and requirements (section 8) | DEC-0052 and the interface principles are done (please-behave/why#144, please-behave/why#145); the requirements follow with each stage |
 | Stage 1: foundation | done (please-behave/cockpit#426 to please-behave/cockpit#429) |
-| Stage 2: Overview and Repository | issues please-behave/cockpit#431 to please-behave/cockpit#442 |
+| Stage 2: Overview and Repository | done (please-behave/cockpit#431 to please-behave/cockpit#442). Two parts wait for the ledger: the age of an unmet requirement on the Overview (please-behave/ledger#345) and the four repository states in the trend (ledger step 5) |
 | Stage 3: Policies, Rules and Rule Set | not started |
 | Stage 4: Evidence, statement, removal of Reports | not started |
-| Ledger steps 1 to 6 | step 1 done (please-behave/ledger#336 to please-behave/ledger#340), not yet released; step 2: issues please-behave/ledger#342 to please-behave/ledger#346, of which #346 adds an index by migration; step 5 follows step 2; steps 3, 4 and 6 not started |
+| Ledger steps 1 to 6 | steps 1 and 2 done and released (please-behave/ledger#336 to please-behave/ledger#340, please-behave/ledger#342 to please-behave/ledger#344, please-behave/ledger#346), except please-behave/ledger#345, which moves to step 5; step 5 is next; steps 3, 4 and 6 not started |
 
 ## 1. Why
 
