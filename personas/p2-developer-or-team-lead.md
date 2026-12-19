@@ -23,7 +23,7 @@ Someone who builds and ships software in a handful of repositories, alone, in a 
 
 | ID | Wish | How often | How fast | Served by | Not served because |
 | --- | --- | --- | --- | --- | --- |
-| P2-W07 | Which rule, on which commit, in which run? | per event | glance |  |  |
+| P2-W07 | Which rule, on which commit, in which run? | per event | glance | cockpit:REQ-0048 |  |
 | P2-W08 | What does the rule ask for, in plain words, and why does it exist? | per event | minute |  |  |
 | P2-W09 | What exactly did it find: the output, the file, the line, or for an AI review the reasoning and the evidence it was given? | per event | minute |  |  |
 | P2-W10 | How do I fix it, and how do I run the same check locally before pushing again? | per event | minute |  |  |
@@ -34,7 +34,7 @@ Someone who builds and ships software in a handful of repositories, alone, in a 
 | P2-W15 | Who wrote the rule, and how do I reach them or report a false alarm? | per event | minute |  |  |
 | P2-W16 | Where is the rule defined, so I can read what it really does? | per event | minute |  |  |
 | P2-W17 | My fix is pushed: has it arrived, and is the repository green again? | per event | glance |  |  |
-| P2-W18 | Why is my repository shown as failing although my CI is green? What is missing between "my checks pass" and "what is required"? | per event | minute |  |  |
+| P2-W18 | Why is my repository shown as failing although my CI is green? What is missing between "my checks pass" and "what is required"? | per event | minute | cockpit:REQ-0048 |  |
 | P2-W19 | Why is a result of mine marked as not trustworthy, and what do I change so that it counts? | per event | minute |  |  |
 | P2-W20 | Take me from here to the commit, the pull request and the CI run in one click. | per event | glance |  |  |
 
@@ -42,7 +42,7 @@ Someone who builds and ships software in a handful of repositories, alone, in a 
 
 | ID | Wish | How often | How fast | Served by | Not served because |
 | --- | --- | --- | --- | --- | --- |
-| P2-W21 | What will be required of each of my repositories, from which date, and why this repository? | per event | minute |  |  |
+| P2-W21 | What will be required of each of my repositories, from which date, and why this repository? | per event | minute | cockpit:REQ-0048 |  |
 | P2-W22 | Am I ready? If not, what precisely is missing: the Rule Set, a newer version, or particular rules that fail? | per event | minute |  |  |
 | P2-W23 | What changed between the version I run and the version that will be required? | per event | minute |  |  |
 | P2-W24 | How much work is it: how many rules fail today, and how did other teams get there? | per event | session |  |  |

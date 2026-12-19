@@ -40,7 +40,7 @@ A CTO, head of engineering, enterprise architect or security lead who is account
 
 | ID | Wish | How often | How fast | Served by | Not served because |
 | --- | --- | --- | --- | --- | --- |
-| P1-W19 | For any repository, in one sentence: how it is classified, which policy therefore applies, which Rule Sets in which minimum version that requires, and from when. | per event | glance |  |  |
+| P1-W19 | For any repository, in one sentence: how it is classified, which policy therefore applies, which Rule Sets in which minimum version that requires, and from when. | per event | glance | cockpit:REQ-0048 |  |
 | P1-W20 | The same the other way round: for a policy or a requirement, exactly which repositories it catches, and why each one. | per event | minute |  |  |
 | P1-W21 | Which repositories are not classified or carry a classification that looks wrong (for example public but marked internal, or no data protection class at all)? | weekly | minute |  |  |
 | P1-W22 | Which classifications changed recently, who changed them, and did a change move a repository out of a requirement? | monthly | minute |  | Solved by the code host: its audit log records who changed a classification. The product records no classification change and no actor. |
