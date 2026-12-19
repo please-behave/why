@@ -56,7 +56,7 @@ Someone who builds and ships software in a handful of repositories, alone, in a 
 | P2-W27 | Which exceptions hold for my repositories, why, until when? | monthly | glance |  |  |
 | P2-W28 | What must be true on the day an exception ends, and am I there? | per event | minute |  |  |
 | P2-W29 | How do I ask for an exception, and where is my request? ⚑ DEC-0046: waivers are declared in the policy repository. | rare | minute |  | Against DEC-0046: waivers are declared and reviewed in the policy repository. The cockpit can say how to ask and where; it tracks no request. |
-| P2-W30 | Why is my repository treated more leniently or left out, who decided that, and may I change it? | rare | minute |  |  |
+| P2-W30 | Why is my repository treated more leniently or left out, who decided that, and may I change it? | rare | minute | cockpit:REQ-0042 |  |
 
 ### A new repository, or joining a team
 
