@@ -15,7 +15,7 @@ Updated when a stage or a ledger step completes.
 | Stage 2: Overview and Repository | issues please-behave/cockpit#431 to please-behave/cockpit#442 |
 | Stage 3: Policies, Rules and Rule Set | not started |
 | Stage 4: Evidence, statement, removal of Reports | not started |
-| Ledger steps 1 to 6 | step 1 done (please-behave/ledger#336 to please-behave/ledger#340), not yet released; step 2: issues please-behave/ledger#342 to please-behave/ledger#345; steps 3 to 6 not started |
+| Ledger steps 1 to 6 | step 1 done (please-behave/ledger#336 to please-behave/ledger#340), not yet released; step 2: issues please-behave/ledger#342 to please-behave/ledger#346, of which #346 adds an index by migration; step 5 follows step 2; steps 3, 4 and 6 not started |
 
 ## 1. Why
 
@@ -246,7 +246,7 @@ The four stages are built on what works today. A block of the second or third ki
 | **2** Bounded history scan, then scope on the reads (all visible, mine, class, custom property) | | one trend, one "What changed", one Rules list, one Local checks page and one statement for any scope · custom property as scope · class across organizations | per organization: one line per organization on the Overview, the Rules list and Local checks of one chosen organization, a statement per organization |
 | **3** Where a rule failed | | Rule page "Where it fails" with the latest failing run per repository · the run list filtered by rule | failures by organization |
 | **4** History, second set | what changed with names · point in time for a scope · the run in force on a past day · adoption over time · release verdicts in a batch | "What changed" naming repositories · Policies as of a day · "the run in force then" · Rule Set "Adoption over time" · "Evidenced in full" in the release and deployment lists and in the statement | how each count moved (one organization) · no date field on Policies · none · adoption as it is today · the check verdict of each release commit; the full verdict on each release page |
-| **5** Measure | none | decides whether daily counts are kept | |
+| **5** Kept daily counts. Measured with step 2: the compliance, violation and exemption reports over every visible repository take 11 to 13 seconds for 10,000 repositories, whatever the period, so the ledger keeps counts per day. It follows step 2 directly | none new for the cockpit | the trend and the statement for every visible repository within the report budget | the same reads within an interim budget of 15 seconds, softened by the cockpit's cache |
 | **6** Across components | the address of the CI run, sent by the action and passed through the gateway | "CI log" on a CI run (new data) | a link to the checks of the commit on the code host |
 | later | durations · counts by agent | duration on a rule page · Local checks by agent | left out |
 
