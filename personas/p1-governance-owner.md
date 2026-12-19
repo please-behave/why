@@ -17,7 +17,7 @@ A CTO, head of engineering, enterprise architect or security lead who is account
 | P1-W03 | What has changed since I last looked: newly failing, newly fixed, newly appeared, newly exempt? | daily | glance |  |  |
 | P1-W04 | Can I trust the picture today: is the data fresh, did every source report, is any part of my organization dark? | daily | glance |  |  |
 | P1-W05 | Where is it worst, by team, business unit, repository class or requirement, so I know where to look first? | weekly | glance |  |  |
-| P1-W06 | Is it getting better or worse over the last weeks and months, overall and per unit? | weekly | glance |  |  |
+| P1-W06 | Is it getting better or worse over the last weeks and months, overall and per unit? | weekly | glance | cockpit:REQ-0019 |  |
 | P1-W07 | Which repositories are outside governance entirely: never reported anything, not classified, not covered by any policy? | weekly | minute |  |  |
 | P1-W08 | Which repositories appeared recently, and did they start out compliant? | weekly | minute |  |  |
 | P1-W09 | Tell me instead of making me look: a digest of what changed, and an alert when something important turns red or a deadline is at risk. | weekly | glance |  |  |
@@ -102,7 +102,7 @@ A CTO, head of engineering, enterprise architect or security lead who is account
 | P1-W53 | Put a policy into effect for my organization, or take it out, and see who did so before me and when. | rare | minute |  |  |
 | P1-W54 | Who can see what, who may administer, and where does that authority come from? | rare | minute |  |  |
 | P1-W55 | Let someone else act for me (a governance office, a deputy) without making them an owner of the organization. | rare | minute |  | Solved by the code host: access derives from it (DEC-0037), so a team or role there delegates. |
-| P1-W56 | Several organizations or subsidiaries at once, each on its own and all together. | weekly | glance |  |  |
+| P1-W56 | Several organizations or subsidiaries at once, each on its own and all together. | weekly | glance | cockpit:REQ-0019 |  |
 
 ### A question out of the blue
 
