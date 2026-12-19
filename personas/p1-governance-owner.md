@@ -27,7 +27,7 @@ A CTO, head of engineering, enterprise architect or security lead who is account
 | ID | Wish | How often | How fast | Served by | Not served because |
 | --- | --- | --- | --- | --- | --- |
 | P1-W10 | Who answers for this repository (team, lead, a name I can write to), without my leaving the page to find out? | per event | glance |  |  |
-| P1-W11 | Since when is it failing, and was it ever fine? | per event | glance |  |  |
+| P1-W11 | Since when is it failing, and was it ever fine? | per event | glance | cockpit:REQ-0070 |  |
 | P1-W12 | What made it red: a change in the code, a new version of a rule, a requirement that came into force, an exception that ran out, or evidence that stopped arriving? | per event | minute |  |  |
 | P1-W13 | How serious is it: what does the unmet requirement protect, and how many others meet it? | per event | minute |  |  |
 | P1-W14 | Is this one repository's problem or a pattern: the same rule failing across many repositories, or one team failing many rules? | per event | minute |  |  |

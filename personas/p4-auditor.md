@@ -12,7 +12,7 @@ An internal auditor, a compliance or quality officer, or an external assessor (c
 
 | ID | Wish | How often | How fast | Served by | Not served because |
 | --- | --- | --- | --- | --- | --- |
-| P4-W01 | What applied to this repository on that date: classification, policy and its version, required Rule Sets and versions? | per event | minute |  |  |
+| P4-W01 | What applied to this repository on that date: classification, policy and its version, required Rule Sets and versions? | per event | minute | cockpit:REQ-0071 |  |
 | P4-W02 | What was the outcome on that date, and on what was it based? | per event | minute |  |  |
 | P4-W03 | For this release: which commit, which rules in which version were checked, with which result? | per event | minute |  |  |
 | P4-W04 | The unbroken chain in one place: requirement, policy version, Rule Set version, rule definition, result, commit, release, deployment. | per event | minute |  |  |
