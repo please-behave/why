@@ -14,8 +14,8 @@ Updated when a stage or a ledger step completes.
 | Stage 1: foundation | done (please-behave/cockpit#426 to please-behave/cockpit#429) |
 | Stage 2: Overview and Repository | done (please-behave/cockpit#431 to please-behave/cockpit#442, please-behave/cockpit#450, please-behave/cockpit#451) |
 | Stage 3: Policies, Rules and Rule Set | done (please-behave/cockpit#453 to please-behave/cockpit#461). Fallbacks that remain: readiness counts on the policies page carry no link; "Who lags" on a Rule Set names no date; the reports with a policy, class or custom property scope stay until stage 4 |
-| Stage 4: Evidence, statement, removal of Reports | issues written (please-behave/cockpit#464 to please-behave/cockpit#476), not started |
-| Ledger steps 1 to 6 | steps 1, 2, 3 and 5 done and released (please-behave/ledger#336 to please-behave/ledger#340, please-behave/ledger#342 to please-behave/ledger#349, please-behave/ledger#354, please-behave/ledger#355); step 6 and the release verdicts of step 4 have issues (please-behave/ledger#358 to please-behave/ledger#361, please-behave/gateway#242, please-behave/gateway#243); the other reads of step 4 follow after stage 4 |
+| Stage 4: Evidence, statement, removal of Reports | done (please-behave/cockpit#464 to please-behave/cockpit#476) |
+| Ledger steps 1 to 6 | steps 1, 2, 3 and 5 done and released (please-behave/ledger#336 to please-behave/ledger#340, please-behave/ledger#342 to please-behave/ledger#349, please-behave/ledger#354, please-behave/ledger#355); step 6 and the release verdicts of step 4 done and released (please-behave/ledger#358 to please-behave/ledger#361, please-behave/gateway#242, please-behave/gateway#243); the other reads of step 4 are open |
 
 ## 1. Why
 
