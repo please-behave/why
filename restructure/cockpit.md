@@ -14,8 +14,8 @@ Updated when a stage or a ledger step completes.
 | Stage 1: foundation | done (please-behave/cockpit#426 to please-behave/cockpit#429) |
 | Stage 2: Overview and Repository | done (please-behave/cockpit#431 to please-behave/cockpit#442, please-behave/cockpit#450, please-behave/cockpit#451) |
 | Stage 3: Policies, Rules and Rule Set | done (please-behave/cockpit#453 to please-behave/cockpit#461). Fallbacks that remain: readiness counts on the policies page carry no link; "Who lags" on a Rule Set names no date; the reports with a policy, class or custom property scope stay until stage 4 |
-| Stage 4: Evidence, statement, removal of Reports | not started |
-| Ledger steps 1 to 6 | steps 1, 2, 3 and 5 done and released (please-behave/ledger#336 to please-behave/ledger#340, please-behave/ledger#342 to please-behave/ledger#349, please-behave/ledger#354, please-behave/ledger#355); steps 4 and 6 not started |
+| Stage 4: Evidence, statement, removal of Reports | issues written (please-behave/cockpit#464 to please-behave/cockpit#476), not started |
+| Ledger steps 1 to 6 | steps 1, 2, 3 and 5 done and released (please-behave/ledger#336 to please-behave/ledger#340, please-behave/ledger#342 to please-behave/ledger#349, please-behave/ledger#354, please-behave/ledger#355); step 6 and the release verdicts of step 4 have issues (please-behave/ledger#358 to please-behave/ledger#361, please-behave/gateway#242, please-behave/gateway#243); the other reads of step 4 follow after stage 4 |
 
 ## 1. Why
 
@@ -247,7 +247,7 @@ The four stages are built on what works today. A block of the second or third ki
 | **3** Where a rule failed | | Rule page "Where it fails" with the latest failing run per repository · the run list filtered by rule | failures by organization |
 | **4** History, second set | what changed with names · point in time for a scope · the run in force on a past day · adoption over time · release verdicts in a batch | "What changed" naming repositories · Policies as of a day · "the run in force then" · Rule Set "Adoption over time" · "Evidenced in full" in the release and deployment lists and in the statement | how each count moved (one organization) · no date field on Policies · none · adoption as it is today · the check verdict of each release commit; the full verdict on each release page |
 | **5** Kept daily counts. Measured with step 2: the compliance, violation and exemption reports over every visible repository take 11 to 13 seconds for 10,000 repositories, whatever the period, so the ledger keeps counts per day. It follows step 2 directly | none new for the cockpit | the trend and the statement for every visible repository within the report budget | the same reads within an interim budget of 15 seconds, softened by the cockpit's cache |
-| **6** Across components | the address of the CI run, sent by the action and passed through the gateway | "CI log" on a CI run (new data) | a link to the checks of the commit on the code host |
+| **6** Across components | the address of the CI run, derived by the gateway from the token it validates; how the sender of a run was authenticated, sent by the gateway | "CI log" on a CI run (new data) | a link to the checks of the commit on the code host |
 | later | durations · counts by agent | duration on a rule page · Local checks by agent | left out |
 
 **The output of a failed rule** is new data and needs a product decision first (size, secrets in output, retention, who may read it). Until then a run page states that the cockpit holds the result and not the output.
@@ -318,7 +318,7 @@ Changed before the stage that relies on them. IDs of new artifacts are assigned 
 | New requirements | One per read of steps 1 to 4; the bounded history scan with result equality and a benchmark |
 | Unchanged | Everything that governs what is stored. No migration and no backfill for steps 1 to 5. Step 6 adds one nullable column. |
 
-**Action and gateway:** the address of the CI run in a report (step 6). **Command line:** nothing, unless the output of a failed rule is decided.
+**Gateway:** the address of the CI run and the authentication of the sender of a run, both derived by the gateway (step 6). **Action and command line:** nothing, unless the output of a failed rule is decided.
 
 ## 9. Fixed points of design
 
@@ -383,7 +383,6 @@ Three further roles are later extension stages and are not considered now: the o
 | **Product-wide terms.** "Run" and "Checkpoint" are display terms of the cockpit. Whether the command line, the ledger and the documentation follow is a separate, later decision. | The glossary carries both until then. |
 | **The output of a failed rule** in the ledger | The developer's first question on a failed run; three components; who may read output of a repository they cannot access. The CI log link (step 6) comes first. |
 | **Measurements in production**: how often states and outcomes change, how many intervals a year holds, concurrent page views, size and transfer time of the overview read at scale, timings of repository-scope and fleet-scope history reads | Whether daily counts are kept (ledger step 5), and how the caches are sized |
-| **Whether the gateway can read the run of the CI job** from the token it validates | The cost of step 6 |
 | **The values of the old `health` parameter** mapped to the four states | The redirect of the repository list (section 5); to be taken from the code in stage 2 |
 | **Which custom properties are offered as a scope** | The scope control after ledger step 2 |
 | **One real auditor reading the statement** before stage 4 | Its sections and their order |
