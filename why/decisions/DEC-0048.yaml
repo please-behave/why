@@ -69,7 +69,9 @@ decision: |-
 
   The interface principles define the display forms for the three chart kinds:
   time series, ranked horizontal bars and interval timeline. Every chart comes
-  with a table of the same data.
+  with a table of the same data. A sparkline and a share bar accompany a
+  visible number and are not charts in that sense
+  (../../brand/interface-principles.md).
 
   Out of scope
 

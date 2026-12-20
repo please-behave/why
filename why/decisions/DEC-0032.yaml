@@ -20,7 +20,9 @@ decision: |-
   - `ignored` excludes the repository from the dashboard and health aggregation.
     The repository remains in the repository list and accessible on its own
     page. Collection continues under the existing rules, attestation intake
-    continues and all evidence remains visible in evidence views.
+    continues and all evidence remains visible in evidence views. The cockpit's
+    repository state `Exempt` is this exclusion from the dashboard and health
+    aggregation; `lenient` gives a repository no state of its own.
 
   `lenient` and `ignored` require a nonempty plain-text note explaining the
   setting. The setting contract defines and enforces a maximum note length.
