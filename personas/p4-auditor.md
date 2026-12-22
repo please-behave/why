@@ -28,7 +28,7 @@ An internal auditor, a compliance or quality officer, or an external assessor (c
 | P4-W09 | Was it a reproducible check or an AI judgement? I weigh them differently. | per event | glance |  |  |
 | P4-W10 | When was each fact recorded, by the system and not by the sender, and can it have been changed or removed afterwards? | per event | minute |  |  |
 | P4-W11 | What the system guarantees and what it does not, stated plainly: what can be bypassed, what is a sample, what is self-reported. | rare | session |  |  |
-| P4-W12 | Who was able to change policies, exceptions and settings in the period, and who actually did? | per event | minute |  | In part. Who was able to change something is decided and recorded by the code host (DEC-0037). Who actually did is the part of the wish the cockpit can serve. |
+| P4-W12 | Who was able to change policies, exceptions and settings in the period, and who actually did? | per event | minute |  | In part. Who was able to change something is decided and recorded by the code host (DEC-0069). Who actually did is the part of the wish the cockpit can serve. |
 | P4-W13 | Is the population complete: how do I know every repository of the organization is in here? | per event | minute |  |  |
 | P4-W14 | For which periods and which repositories is there no history, said outright and not shown as zero? | per event | glance |  |  |
 
@@ -79,7 +79,7 @@ An internal auditor, a compliance or quality officer, or an external assessor (c
 
 | ID | Wish | How often | How fast | Served by | Not served because |
 | --- | --- | --- | --- | --- | --- |
-| P4-W33 | Read-only access limited to my scope and my period, also when I have no account on the code host. ⚑ DEC-0037: access derives from collaborators on the code host. | rare | days |  | Against DEC-0037: access derives from collaborators on the code host. Read access there for the audit, or an exported statement, is the answer. |
+| P4-W33 | Read-only access limited to my scope and my period, also when I have no account on the code host. ⚑ DEC-0069: access derives from collaborators on the code host. | rare | days |  | Against DEC-0069: access derives from collaborators on the code host. Read access there for the audit, or an exported statement, is the answer. |
 | P4-W34 | A precise definition of every state and term, citable in a report. | rare | session | cockpit:REQ-0064 |  |
 | P4-W35 | Find my way without training: I come twice a year. | rare | minute |  |  |
 | P4-W36 | How long is evidence kept, and what happens to it afterwards? | rare | minute |  |  |

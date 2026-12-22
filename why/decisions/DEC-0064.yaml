@@ -33,7 +33,7 @@ decision: |-
   `full` removes the current setting, including its mode and note. Every change
   is also kept as an appended event for reports (DEC-0067).
 
-  Only an administrator of the repository may change the setting (DEC-0037).
+  Only an administrator of the repository may change the setting (DEC-0069).
 rationale: >-
   Recording exceptions per repository keeps findings actionable and gives
   viewers a reason for each exception. Using the same derived status and

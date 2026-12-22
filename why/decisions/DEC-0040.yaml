@@ -50,8 +50,7 @@ decision: |-
   a new version. Recommend this layout in the documentation only for a
   repository that consists of that one rule.
 
-  This supersedes DEC-0012. Its CI provenance and separation of
-  registration from runs and execution points continue to apply.
+  This supersedes DEC-0012.
 
   Rejected alternatives
 

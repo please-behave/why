@@ -101,7 +101,7 @@ A CTO, head of engineering, enterprise architect or security lead who is account
 | --- | --- | --- | --- | --- | --- |
 | P1-W53 | Put a policy into effect for my organization, or take it out, and see who did so before me and when. | rare | minute |  |  |
 | P1-W54 | Who can see what, who may administer, and where does that authority come from? | rare | minute |  |  |
-| P1-W55 | Let someone else act for me (a governance office, a deputy) without making them an owner of the organization. | rare | minute |  | Solved by the code host: access derives from it (DEC-0037), so a team or role there delegates. |
+| P1-W55 | Let someone else act for me (a governance office, a deputy) without making them an owner of the organization. | rare | minute |  | Solved by the code host: access derives from it (DEC-0069), so a team or role there delegates. |
 | P1-W56 | Several organizations or subsidiaries at once, each on its own and all together. | weekly | glance | cockpit:REQ-0019 |  |
 
 ### A question out of the blue

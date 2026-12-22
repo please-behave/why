@@ -36,7 +36,7 @@ Does this make development expectations easier to define, verify, enforce or und
 - [DEC-0006](decisions/DEC-0006.yaml) Component-Owned Versioned HTTP Contracts
 - [DEC-0007](decisions/DEC-0007.yaml) Public Access Through a Proxy
 - [DEC-0008](decisions/DEC-0008.yaml) Attestations Carry Reported Evidence
-- [DEC-0009](decisions/DEC-0009.yaml) Shared Visual Identity (superseded)
+- [DEC-0009](decisions/DEC-0009.yaml) Shared Visual Identity (superseded by DEC-0028)
 - [DEC-0010](decisions/DEC-0010.yaml) Stable Rule Identity
 - [DEC-0011](decisions/DEC-0011.yaml) Owner-Assigned Rule Versions (superseded by DEC-0039)
 - [DEC-0012](decisions/DEC-0012.yaml) Rule Version Registration (superseded by DEC-0040)
@@ -58,13 +58,13 @@ Does this make development expectations easier to define, verify, enforce or und
 - [DEC-0028](decisions/DEC-0028.yaml) Shared Visual Identity and Interface Palette
 - [DEC-0029](decisions/DEC-0029.yaml) Hook-Bound Execution Points Report Like Any Attestation
 - [DEC-0030](decisions/DEC-0030.yaml) API Keys Serve Agent Environments (superseded by DEC-0062)
-- [DEC-0031](decisions/DEC-0031.yaml) Git-Hook Run Identifiers and Commit Links (superseded by DEC-0047)
+- [DEC-0031](decisions/DEC-0031.yaml) Git-Hook Run Identifiers and Commit Links (superseded by DEC-0068)
 - [DEC-0032](decisions/DEC-0032.yaml) Repository Monitoring Modes (superseded by DEC-0064)
 - [DEC-0033](decisions/DEC-0033.yaml) List Archived Repositories on Request (superseded by DEC-0063)
 - [DEC-0034](decisions/DEC-0034.yaml) Attestation Context and Release-Point Reporting
 - [DEC-0035](decisions/DEC-0035.yaml) Rule Set Members That Do Not Apply Do Not Count (superseded by DEC-0055)
-- [DEC-0036](decisions/DEC-0036.yaml) Viewer Access Derived from GitHub Collaborators (superseded by DEC-0037)
-- [DEC-0037](decisions/DEC-0037.yaml) Visibility by Relationship to the Owner
+- [DEC-0036](decisions/DEC-0036.yaml) Viewer Access Derived from GitHub Collaborators (superseded by DEC-0069)
+- [DEC-0037](decisions/DEC-0037.yaml) Visibility by Relationship to the Owner (superseded by DEC-0069)
 - [DEC-0038](decisions/DEC-0038.yaml) One Logging Model for All Components
 - [DEC-0039](decisions/DEC-0039.yaml) Owner-Assigned Rule and Rule Set Versions
 - [DEC-0040](decisions/DEC-0040.yaml) Register Rule Definitions and Tracked File Digests
@@ -74,7 +74,7 @@ Does this make development expectations easier to define, verify, enforce or und
 - [DEC-0044](decisions/DEC-0044.yaml) Governance Policies Declared in Code, Registered and Bound (superseded by DEC-0065)
 - [DEC-0045](decisions/DEC-0045.yaml) Compliance Against Governance Policies (superseded by DEC-0066)
 - [DEC-0046](decisions/DEC-0046.yaml) Waivers for Governance Policies
-- [DEC-0047](decisions/DEC-0047.yaml) Commit Links Follow Rewrites and Travel with the Push
+- [DEC-0047](decisions/DEC-0047.yaml) Commit Links Follow Rewrites and Travel with the Push (superseded by DEC-0068)
 - [DEC-0048](decisions/DEC-0048.yaml) Reports Over Time and Their History (superseded by DEC-0067)
 - [DEC-0049](decisions/DEC-0049.yaml) Announced Stages Are the Impact Preview
 - [DEC-0050](decisions/DEC-0050.yaml) Only a Repository's Own Rules Block
@@ -95,3 +95,5 @@ Does this make development expectations easier to define, verify, enforce or und
 - [DEC-0065](decisions/DEC-0065.yaml) Governance Policies Are Declared, Registered and Bound
 - [DEC-0066](decisions/DEC-0066.yaml) Evaluating Repositories Against Governance Policies
 - [DEC-0067](decisions/DEC-0067.yaml) Reports on Objects and Their History
+- [DEC-0068](decisions/DEC-0068.yaml) Commit Links and Push Records
+- [DEC-0069](decisions/DEC-0069.yaml) Viewer Access Follows the Code Host

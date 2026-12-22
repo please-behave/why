@@ -11,7 +11,7 @@ decision: |-
 
   - an attestation with at least one execution point, each of which must be
     pre-commit, commit-msg or pre-push.
-  - commit links and push records under DEC-0047.
+  - commit links and push records under DEC-0068.
 
   It returns a permission error for every other API-key submission, including
   attestations with no execution points or with any other point, registrations

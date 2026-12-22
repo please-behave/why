@@ -19,7 +19,7 @@ decision: |-
 
   There is no read path for pipelines. The gateway stays an ingest entry point
   (gateway:DEC-0001) and the ledger read API stays internal to the cockpit
-  (DEC-0007, DEC-0036). Policy findings stay health findings, and their rollout
+  (DEC-0007, DEC-0069). Policy findings stay health findings, and their rollout
   stays with announced stages (DEC-0066).
 
   Rejected alternatives

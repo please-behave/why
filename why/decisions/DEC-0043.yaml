@@ -2,7 +2,7 @@ id: DEC-0043
 name: Organization Administrators Derived from the Code Host
 context: >-
   An owner needs someone who can administer governance across its repositories.
-  Viewer access (DEC-0037) and repository monitoring rights (DEC-0064) do not
+  Viewer access (DEC-0069) and repository monitoring rights (DEC-0064) do not
   establish that authority.
 decision: |-
   For an organization, its administrators are its owners on the code host
@@ -11,10 +11,10 @@ decision: |-
 
   A collector reads the administrators, and the ledger stores the list per
   owner with the time it was read. The list has the same maximum age as viewer
-  access under DEC-0037. A stale list grants nobody administration. When the
+  access under DEC-0069. A stale list grants nobody administration. When the
   collector cannot read the administrators, administration for the owner is
   unknown and nobody may administer it. Repository administrators retain only
-  their repository rights under DEC-0064 and DEC-0037.
+  their repository rights under DEC-0064 and DEC-0069.
 
   The platform has no platform administrator or user management of its own.
   The operator configures infrastructure, secrets and tenancy, including which

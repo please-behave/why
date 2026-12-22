@@ -13,7 +13,7 @@ decision: |-
   digest (DEC-0040), enabled state in the set, effective execution points
   and flag indicating whether it declares file-change triggers (DEC-0055).
 
-  This supersedes DEC-0017. Its remaining provisions continue to apply. Register
+  This supersedes DEC-0017. Register
   each version once from the CI of the repository that holds the set under
   DEC-0057. The ledger computes the digest and owns its format. Every member
   version must already be registered with the matching digest. A mismatch fails

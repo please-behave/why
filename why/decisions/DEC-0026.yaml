@@ -1,7 +1,7 @@
 id: DEC-0026
 name: Shared Web Interface Principles
 context: >-
-  DEC-0009 establishes the shared visual identity. The cockpit and the
+  DEC-0028 establishes the shared visual identity. The cockpit and the
   documentation site also need shared rules for how their web views are
   organized, behave and are reviewed.
 decision: >-

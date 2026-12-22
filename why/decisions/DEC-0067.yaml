@@ -22,9 +22,9 @@ decision: |-
   - Rule effectiveness: runs, failures and last failure per rule, rule version
     and execution point, including rules that never failed.
   - Hook friction: runs and runs not passed per pushed commit and execution
-    point (DEC-0047).
+    point (DEC-0068).
   - Hook coverage: the share of checked commits with and without linked local
-    hook runs (DEC-0047). It measures missing local evidence and never intent.
+    hook runs (DEC-0068). It measures missing local evidence and never intent.
     Reports do not call it bypass.
   - Point in time: what applied to a repository at a date and its outcome then.
   - Version adoption over time: which version of a Rule Set the repositories it
@@ -39,7 +39,7 @@ decision: |-
   Set, a custom property of the code host, every repository the viewer can see
   or the repositories the viewer can at least push to. The period is a range of
   calendar dates in UTC (DEC-0027). A report sums only over the repositories the
-  viewer can see under DEC-0037, for every scope, and states how many
+  viewer can see under DEC-0069, for every scope, and states how many
   repositories in scope are visible.
 
   Presentation
