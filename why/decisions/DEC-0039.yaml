@@ -1,9 +1,9 @@
 id: DEC-0039
 name: Owner-Assigned Rule and Rule Set Versions
 context: >-
-  DEC-0011 gives rules two-part versions, which DEC-0016 also uses for Rule
-  Sets. When the digest covers every file of a rule, owners need a way to
-  distinguish changes such as tests or refactoring from changes in behavior.
+  DEC-0011 gives rules two-part versions, which Rule Sets (DEC-0058) also used.
+  When the digest covers every file of a rule, owners need a way to distinguish
+  changes such as tests or refactoring from changes in behavior.
 decision: |-
   The owner of a rule or Rule Set assigns its version in its definition and
   chooses between A.B and A.B.C. Each part is a non-negative decimal integer
@@ -36,10 +36,8 @@ decision: |-
   A version conveys the owner's judgment and makes no claim of
   reproducible behavior.
 
-  This supersedes DEC-0011 and replaces the version form, comparison and
-  meaning inherited by DEC-0016. The rest of DEC-0016 continues to apply,
-  including Rule Set identity and the requirement to version a set before
-  registering it.
+  This supersedes DEC-0011. DEC-0058 defines the identity of a Rule Set and
+  requires a version to register it.
 
   Affected artifacts
 
@@ -57,4 +55,3 @@ rationale: >-
   newest version.
 supersedes:
   - DEC-0011
-  - DEC-0016

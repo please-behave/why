@@ -1,0 +1,33 @@
+id: DEC-0059
+name: Reported Release Facts
+context: >-
+  Teams need to find the reported governance evidence for a release commit.
+  A release workflow can report the release independently of source-control
+  inventory collection under DEC-0024.
+decision: |-
+  A sender authenticated by OIDC (DEC-0062) reports a release fact with a
+  repository, a version and a commit. With GitHub OIDC, the reported repository
+  must equal the normalized authenticated repository. The version is an opaque
+  string unique within the repository. A Git tag is optional. The commit is a
+  full Git object ID supplied in the request. The ledger stores the
+  authenticated sender and method.
+
+  The submission contract names the fact kind in its path (facts/releases). The
+  gateway's public ingest and the ledger's internal ingest each define a
+  release fact contract.
+
+  The first fact for a repository and version wins. Repeating that version and
+  commit leaves the record untouched. Repeating the version with a different
+  commit is a conflict and preserves the first record. The recorded time is the
+  ledger's receipt time. Publication time is outside the fact's claim.
+
+  The ledger relates a release fact to attestations by repository and commit in
+  either delivery order. Recording the fact creates no evidence. DEC-0021
+  defines the evidence viewers see for that commit.
+rationale: >-
+  Explicit reporting works with any release workflow and supports version
+  schemes independent of Git tags. Keeping the first record preserves its
+  commit and provenance across retries. The link to attestations answers what
+  was reported for that commit within the governance boundary of DEC-0001.
+supersedes:
+  - DEC-0020

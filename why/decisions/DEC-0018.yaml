@@ -5,7 +5,7 @@ context: >-
   execution points, in addition to the rule results (DEC-0008).
 decision: >-
   An attestation records each Rule Set bound in the run with its identity
-  (DEC-0016), its version and the execution points at which the set was
+  (DEC-0058), its version and the execution points at which the set was
   bound. Like all attestation content, this is reported evidence under
   DEC-0008. The ledger stores the binding and resolves it against the
   registration of the version, also if the registration arrives later. This

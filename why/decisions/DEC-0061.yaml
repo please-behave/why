@@ -1,0 +1,45 @@
+id: DEC-0061
+name: Reported Deployment Facts
+context: >-
+  A release fact records which commit a version names (DEC-0059). Teams also
+  need to know what is running and where, including when a separate repository
+  configures and deploys the software.
+decision: |-
+  The reporter is the sender authenticated by OIDC (DEC-0062) and owns the
+  target registered under DEC-0060. The subject is the deployed software,
+  identified by its normalized repository identity under DEC-0010 and exactly
+  one of a release version or a full Git commit object ID. The target is where
+  the subject runs, identified by the reporter's authenticated owner identity
+  and the registered name. A reporter may report a deployment of any subject
+  repository to its own registered targets: ingest checks the ownership of the
+  target, not of the subject. A restriction on the subjects a sender may report
+  would be a configurable ledger rejection rule.
+
+  The ledger records deployments as events and keeps their history. For each
+  target and subject repository, the latest event by ledger receipt time is the
+  current deployment. A report with the same version or the same explicit
+  commit as the current deployment is unchanged and adds no event. Reporting
+  an earlier deployment again after a different one records a new event. The
+  event conveys the sender's account of the deployment and makes no claim about
+  when the software started or how it was deployed, within the boundary of
+  DEC-0001.
+
+  The ledger resolves a reported version through the release fact for that
+  repository and version. A deployment reported before that release is recorded
+  remains valid, and viewers see "release not recorded" until then. For a known
+  commit, DEC-0021 applies to the subject repository and commit, and the result
+  is presented as reported evidence under DEC-0008. "No evidence" means the
+  commit is known and has no qualifying attestation.
+
+  The submission contract names the fact kind in its path (facts/deployments),
+  in both the gateway's public ingest and the ledger's internal ingest.
+  Cockpit deployment views show receipt time, attribution and reported evidence
+  as the release views do.
+rationale: >-
+  Separating the reporter from the subject allows an infrastructure repository
+  to report what it deploys. Keeping changes in receipt order preserves
+  rollbacks and leaves retries of the current report without a duplicate
+  event. Resolving evidence for the exact commit gives it the same meaning
+  in deployment and release views.
+supersedes:
+  - DEC-0023

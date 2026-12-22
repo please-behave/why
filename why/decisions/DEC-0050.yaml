@@ -3,14 +3,13 @@ name: Only a Repository's Own Rules Block
 context: >-
   A release gate for pipelines was considered: a check that a pipeline asks
   before it releases or deploys. A pipeline already blocks where it should,
-  because the rules a repository runs fail its run at their execution point,
-  for example check in CI or pre-push before secrets leave the machine. A gate
-  would add only governance policies (DEC-0044 to DEC-0046) and the
-  verification of results (DEC-0013, DEC-0042). Both describe the intended
-  state of an organization and are information for people. A team that does
-  not meet a policy has an organizational problem, and blocking its releases
-  or deployments over it would stop critical delivery without anything being
-  broken.
+  because the rules a repository runs fail its run at their execution point, for
+  example check in CI or pre-push before secrets leave the machine. A gate would
+  add only governance policies (DEC-0044 to DEC-0046) and the verification of
+  results (DEC-0056). Both describe the intended state of an organization and
+  are information for people. A team that does not meet a policy has an
+  organizational problem, and blocking its releases or deployments over it would
+  stop critical delivery without anything being broken.
 decision: |-
   Please Behave blocks only through the rules a repository runs at its
   execution points, as DEC-0001 describes governance through feedback and

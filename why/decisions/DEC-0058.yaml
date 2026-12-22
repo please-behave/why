@@ -1,0 +1,22 @@
+id: DEC-0058
+name: Rule Set Identity and Versioning
+context: >-
+  Rule Sets bundle and share rules. Owners and the cockpit need them as
+  versioned entities to show which repositories comply with a set.
+decision: >-
+  A Rule Set is a platform entity. Its identity consists of the set source,
+  the repository-relative path of the set directory and the set ID. The set
+  source uses the normalized Git repository identity defined by DEC-0010.
+  Identity is independent of the ref, commit and parameters. The owner assigns
+  the set version, whose form, comparison and meaning DEC-0039 defines. The
+  version is required to register the set. A Rule Set may have a display name.
+  Without it, the cockpit shows the set ID. Owners choose short names. Rules
+  defined in a repository without a Rule Set are not a Rule Set and have no
+  counterpart on the platform.
+rationale: >-
+  Identifying a set like a rule lets the platform follow it across imports and
+  revisions. Owner-assigned versions give a set the same signal of change
+  significance as a rule. Leaving local rules out keeps the platform focused
+  on shared bundles.
+supersedes:
+  - DEC-0016

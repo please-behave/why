@@ -11,17 +11,16 @@ decision: |-
   It also covers the complete parsed knowledge document and the list of
   members with each member's rule identity (DEC-0010), version (DEC-0039),
   digest (DEC-0040), enabled state in the set, effective execution points
-  and flag indicating whether it declares file-change triggers (DEC-0035).
+  and flag indicating whether it declares file-change triggers (DEC-0055).
 
-  This supersedes DEC-0017. Its remaining provisions continue to apply.
-  Register each version once from the CI of the repository that holds the
-  set under DEC-0015 as amended by DEC-0030. The ledger computes the digest
-  and owns its format. Every member version must already be registered with
-  the matching digest. A mismatch fails the registration of the entire set
-  version. Members may come from other sources and their registrations are
-  independent of the set's sender. Registering the same set identity and
-  version with a different digest is a conflict. Register a changed set as
-  a new version.
+  This supersedes DEC-0017. Its remaining provisions continue to apply. Register
+  each version once from the CI of the repository that holds the set under
+  DEC-0057. The ledger computes the digest and owns its format. Every member
+  version must already be registered with the matching digest. A mismatch fails
+  the registration of the entire set version. Members may come from other
+  sources and their registrations are independent of the set's sender.
+  Registering the same set identity and version with a different digest is a
+  conflict. Register a changed set as a new version.
 
   Affected artifacts
 

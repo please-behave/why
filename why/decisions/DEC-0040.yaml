@@ -5,9 +5,9 @@ context: >-
   version. A different check script, reference file or review model can
   produce a result under the same version and digest.
 decision: |-
-  Register each rule version once from the CI of the repository that holds
-  the rule, separately from runs and execution points. Registration ownership
-  continues to follow DEC-0015 as amended by DEC-0030.
+  Register each rule version once from the CI of the repository that holds the
+  rule, separately from runs and execution points. Registration ownership
+  continues to follow DEC-0057.
 
   The registration and digest cover the rule identity (DEC-0010) and
   version (DEC-0039), the complete parsed rule.toml, the review prompt and the

@@ -61,20 +61,22 @@ decision: |
   Gateway. API keys and GitHub OIDC may submit push records, like commit links.
   The gateway validates structure, format and bounds, forwards the record with
   the authenticated sender and uses the repository normalization of DEC-0029.
-  This extends DEC-0030 only for commit-link and push-record submissions.
+  DEC-0062 permits API keys only these submissions besides Git-hook
+  attestations.
 
   Ledger. The ledger stores push records append-only. Each run of a record
   becomes a commit link. A link resolves a run only when its run ID, repository
   and authenticated sender label match the attestation. The newest matching link
   received by the ledger wins, no longer the earliest, so a commit that was
   rewritten after a rejected push and pushed again replaces the earlier link.
-  This replaces the first-write resolution that DEC-0031 took from DEC-0020 for
-  links only; attestations keep first-write. Resolution works whether the link
-  or the attestation arrives first. Attestation history and detail expose the
-  resolved commit in their own optional field alongside the reported commit.
-  Evidence, repository status and Rule Set completeness continue to use only
-  check attestations under DEC-0021, DEC-0024 and DEC-0019 and do not read
-  links. The ledger serves the push records that contain a commit.
+  This replaces the first-write resolution that DEC-0031 took from release facts
+  (DEC-0059) for links only; attestations keep first-write. Resolution works
+  whether the link or the attestation arrives first. Attestation history and
+  detail expose the resolved commit in their own optional field alongside the
+  reported commit. Evidence, repository status and Rule Set completeness
+  continue to use only check attestations under DEC-0021, DEC-0024 and DEC-0055
+  and do not read links. The ledger serves the push records that contain a
+  commit.
 
   Cockpit. The commit page shows the outgoing commits of the pre-push runs that
   contained the commit, with the check at the pushed tip.

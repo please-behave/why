@@ -1,0 +1,34 @@
+id: DEC-0056
+name: Verification of Results Against Registrations
+context: >-
+  Attestations carry reported evidence (DEC-0008). A result may arrive before
+  its rule version is registered, or report details that differ from the
+  registration. The inputs a digest covers have grown (DEC-0040, DEC-0041), so
+  digests of different schemes cannot be compared.
+decision: |-
+  A registration counts for a result when rule identity, version and digest
+  scheme match. The result is
+
+  - verified when the digests are equal.
+  - unverified with reason mismatch when the digests differ.
+  - unverified with reason unregistered when it carries no version or no
+    registration counts for it.
+
+  Unverified results are stored like other results, and their verification
+  status is resolved against later registrations.
+
+  The ledger accepts registrations only in the scheme of DEC-0040 and DEC-0041.
+  Registrations and results of the earlier scheme remain readable, and those
+  results continue to verify against registrations of that scheme.
+
+  Registering an existing identity and version with a different digest is
+  rejected.
+rationale: >-
+  Keeping the result preserves the reported evidence regardless of delivery
+  order. A stable registration shows whether the reported rule details agree
+  with the registered version. Comparing within a scheme preserves the meaning
+  of historical evidence and distinguishes an absent registration from
+  disagreement about registered inputs.
+supersedes:
+  - DEC-0013
+  - DEC-0042

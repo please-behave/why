@@ -1,0 +1,55 @@
+id: DEC-0055
+name: When a Rule Set Is Complete
+context: >-
+  The cockpit shows which repositories fully comply with a Rule Set. Rules,
+  execution points and statuses vary between runs. A member may be unable to
+  run at check or may legitimately not be selected, and a PASS may come from a
+  rule that differs from the registered one.
+decision: |-
+  A Rule Set is complete for a repository when the repository's newest
+  attestation whose execution points contain check binds the set with the
+  check execution point and every member of the bound version that counts is
+  satisfied in that attestation. A bound version without a registration cannot
+  be evaluated and is not complete. Other execution points are stored but do
+  not decide completeness.
+
+  A member counts only if its effective execution points contain check: its own
+  where it declares any, and otherwise those of its Rule Set. The registration
+  of the bound version carries what the ledger needs to decide this and whether
+  a member declares file-change triggers.
+
+  A member that counts is satisfied by a PASS result that is verified under
+  DEC-0056. Members are matched to results by rule identity, never by
+  run-scoped ID.
+
+  - A review that declares file-change triggers and has no result is satisfied,
+    because it was not selected.
+  - Any other missing result is reported as NOT_RUN and is not satisfied.
+  - WARN, FAIL, ERROR and an explicitly reported NOT_RUN, as with fail-fast,
+    checks-only or gating, are not satisfied.
+  - An unverified PASS is not satisfied and is reported among the non-passing
+    members with its verification reason.
+
+  Completeness follows later registrations, as verification does: a
+  registration that verifies a result can complete a set. Attestations and
+  their per-result verification stay as reported.
+
+  The ledger computes completeness and the cockpit displays it without
+  computing it. Commit evidence (DEC-0021), release and deployment evidence
+  (DEC-0059, DEC-0061) and the policy outcome met (DEC-0045) use the same
+  meaning. Completeness is information for people and blocks nothing
+  (DEC-0050).
+
+  Rejected alternative: a result status of its own for members that were not
+  selected. It would spread over all components and the format versioning and
+  repeat what the registration already states.
+rationale: >-
+  The check execution point is the recommended point for CI evidence.
+  Completeness is the statement that every expected rule passed in the version
+  its owner registered. Counting only members that apply avoids false
+  incompleteness, and counting only verified results keeps the statement
+  strict. A late registration repairs a set without a new run.
+supersedes:
+  - DEC-0019
+  - DEC-0035
+  - DEC-0051

@@ -1,0 +1,36 @@
+id: DEC-0062
+name: What API Keys May Submit
+context: >-
+  Git-hook runs are reported from developer and agent environments (DEC-0029),
+  where an API key is the available credential. A key identifies its configured
+  label and is not bound to a repository. With the permissions of CI, any key
+  holder could forge check evidence, registrations and release or deployment
+  facts for other repositories.
+decision: |-
+  The gateway authorizes an API key only for
+
+  - an attestation with at least one execution point, each of which must be
+    pre-commit, commit-msg or pre-push.
+  - commit links and push records under DEC-0047.
+
+  It returns a permission error for every other API-key submission, including
+  attestations with no execution points or with any other point, registrations
+  of any kind, release facts and deployment facts. Trusted CI authenticates
+  with OIDC to make these submissions, subject to the applicable ownership
+  checks (DEC-0057, DEC-0059, DEC-0060, DEC-0061).
+
+  Authentication methods remain adapters. Other CI platforms can report
+  evidence, release and deployment facts and registrations once they have an
+  OIDC adapter. Until then their CI cannot make those submissions.
+
+  An API-key attestation is information from the environment identified by the
+  key label. The repository is self-asserted and normalized as specified in
+  DEC-0029. Commit evidence and repository status use only check attestations
+  under DEC-0021 and DEC-0024. OIDC attributes the report to its sender under
+  DEC-0008.
+rationale: >-
+  A key available to a developer or agent can report local feedback without
+  granting its holder the authority of trusted CI. OIDC ties CI reports to
+  a verified identity without distributing shared secrets to workstations.
+supersedes:
+  - DEC-0030

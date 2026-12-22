@@ -1,12 +1,12 @@
 id: DEC-0045
 name: Compliance Against Governance Policies
 context: >-
-  DEC-0044 lets an owner bind governance policies that assign Rule Set
-  versions to classes of repositories from dated stages. Rule Set compliance
-  under DEC-0019 as amended by DEC-0035 covers only the sets a repository binds
-  itself, and repository health under DEC-0024 and DEC-0032 covers only the
-  presence of evidence and reported verdicts. Evaluating a repository against
-  the bound policies is not yet decided (please-behave/why#106).
+  DEC-0044 lets an owner bind governance policies that assign Rule Set versions
+  to classes of repositories from dated stages. Rule Set compliance under
+  DEC-0055 covers only the sets a repository binds itself, and repository health
+  under DEC-0024 and DEC-0032 covers only the presence of evidence and reported
+  verdicts. Evaluating a repository against the bound policies is not yet
+  decided (please-behave/why#106).
 decision: |-
   What applies
 
@@ -35,13 +35,13 @@ decision: |-
 
   Each Rule Set required by a stage in force is evaluated against the
   repository's newest attestation whose execution points contain `check`, as in
-  DEC-0019:
+  DEC-0055:
 
   - `no evidence` when the repository has no such attestation.
   - `missing` when the attestation does not bind the set at `check`.
   - `outdated` when it binds the set in a version lower than required.
   - `failing` when the bound version is sufficient but not complete under
-    DEC-0019 and DEC-0035, including a version that is not registered.
+    DEC-0055, including a version that is not registered.
   - `met` when the bound version is sufficient and complete.
 
   Each announced stage is evaluated the same way and is reported as ready or
@@ -66,7 +66,7 @@ decision: |-
   Responsibility
 
   The ledger computes the outcomes and the cockpit displays them without
-  computing them, as for DEC-0019.
+  computing them, as for DEC-0055.
 
   Rollout
 
