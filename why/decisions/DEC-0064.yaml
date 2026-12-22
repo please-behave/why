@@ -1,0 +1,42 @@
+id: DEC-0064
+name: Monitoring Modes of a Repository
+context: >-
+  DEC-0024 applies the same status derivation to every inventoried repository.
+  A repository that only holds a profile README can appear as never integrated.
+  A repository governed through another repository's pipeline can show overdue
+  when its own head has no direct evidence. The cockpit needs a recorded reason
+  for treating either differently.
+decision: |-
+  Every repository has a monitoring mode. The modes apply independently of the
+  archive flag (DEC-0063). The ledger continues to derive repository status on
+  read under DEC-0024.
+
+  - `full` is the default. The rules of the Overview and of repository health
+    apply unchanged.
+  - `lenient` keeps the repository on the Overview. A pending or overdue head
+    does not count as a finding in health aggregation solely because it lacks
+    direct evidence. A reported failing check, `never_integrated` and policy
+    findings (DEC-0066) still count. The repository's own views still show its
+    derived status, including pending and overdue. The mode gives a repository
+    no state of its own.
+  - `ignored` excludes the repository from the Overview and health aggregation.
+    This exclusion is the cockpit's repository state `Exempt`. The repository
+    remains in the repository list and accessible on its own page, which still
+    shows its policy state. Collection and attestation intake continue, and all
+    evidence remains visible in evidence views.
+
+  `lenient` and `ignored` require a nonempty plain-text note explaining the
+  setting. The setting contract defines and enforces a maximum note length.
+  `full` carries no note. The ledger stores the mode, note, the actor's
+  immutable provider ID and display name, and the time of the change as the
+  current setting and exposes it with the repository overview. Returning to
+  `full` removes the current setting, including its mode and note. Every change
+  is also kept as an appended event for reports (DEC-0067).
+
+  Only an administrator of the repository may change the setting (DEC-0037).
+rationale: >-
+  Recording exceptions per repository keeps findings actionable and gives
+  viewers a reason for each exception. Using the same derived status and
+  retaining evidence makes these repositories inspectable on their own pages.
+supersedes:
+  - DEC-0032

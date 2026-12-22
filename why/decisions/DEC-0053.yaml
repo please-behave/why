@@ -5,7 +5,7 @@ context: >-
   version is current. Nobody selects a policy version, because a binding
   follows the branch. The version only orders registrations, and every change
   has to raise it in the one `policy.toml`, which several people have to edit
-  when they own different requirements (please-behave/why#154).
+  when they own different requirements.
 decision: |-
   States
 

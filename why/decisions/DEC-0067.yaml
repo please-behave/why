@@ -1,0 +1,93 @@
+id: DEC-0067
+name: Reports on Objects and Their History
+context: >-
+  Viewers ask how compliance develops, since when a repository fails, which
+  repositories were exempt, whether a rule ever fails, how much friction Git
+  hooks cause and what applied at a past date. Such a question belongs to the
+  object it is asked about, and a number should lead back to the records it
+  counts. The current monitoring mode (DEC-0064) and the status derived on read
+  (DEC-0024) alone cannot date exemptions or violations.
+decision: |-
+  Catalog
+
+  Reports are a fixed catalog of predefined, testable computations of the ledger
+  over a scope and a period. Viewers cannot assemble reports.
+
+  - Compliance over time: per day, the repositories and required Rule Sets that
+    are met, failing, exempt or without evidence.
+  - Violation duration: since when a repository or a required Rule Set fails,
+    and the failing intervals within the period.
+  - Exemptions: the lenient, ignored and waived intervals with note, actor and
+    time.
+  - Rule effectiveness: runs, failures and last failure per rule, rule version
+    and execution point, including rules that never failed.
+  - Hook friction: runs and runs not passed per pushed commit and execution
+    point (DEC-0047).
+  - Hook coverage: the share of checked commits with and without linked local
+    hook runs (DEC-0047). It measures missing local evidence and never intent.
+    Reports do not call it bypass.
+  - Point in time: what applied to a repository at a date and its outcome then.
+  - Version adoption over time: which version of a Rule Set the repositories it
+    is required of used on each day.
+
+  Rule durations, agent or model attribution, e-mail and scheduled reports and
+  retention are out of scope.
+
+  Scope, period and visibility
+
+  A scope is an owner, a repository, a policy, the class of a policy, a Rule
+  Set, a custom property of the code host, every repository the viewer can see
+  or the repositories the viewer can at least push to. The period is a range of
+  calendar dates in UTC (DEC-0027). A report sums only over the repositories the
+  viewer can see under DEC-0037, for every scope, and states how many
+  repositories in scope are visible.
+
+  Presentation
+
+  Reports are neither a mode nor an area of the cockpit, and the term "Reports"
+  names no area. The cockpit presents the computations in three forms:
+
+  - The history of an object on the page of that object.
+  - A page as of the end of one past day.
+  - One statement for a scope and a period, built from the same blocks as the
+    pages, with a JSON export and a print view.
+
+  The [interface principles](../../brand/interface-principles.md) define the
+  display forms for the three chart kinds: time series, ranked horizontal bars
+  and interval timeline. Every chart comes with a table of the same data. A
+  sparkline and a share bar accompany a visible number and are not charts in
+  that sense.
+
+  History
+
+  - Every change of the monitoring mode is kept as an appended event with mode,
+    note, the actor's provider ID and display name, and time.
+  - Every change of a repository's derived status under DEC-0024 and of the
+    policy outcome under DEC-0066 and DEC-0046 of each Rule Set that is required
+    of it is kept as a dated interval. The current status stays derived on read.
+    The history records changes for reports only.
+  - A change that follows from a date alone, such as a stage coming into force,
+    a waiver expiring or a pending head turning overdue, is recorded with its
+    future date as a forecast row. A later change that makes the forecast wrong
+    replaces it. The past is never rewritten.
+  - History starts when it is introduced. Earlier periods are reported as
+    without history and never reconstructed.
+
+  Responsibility
+
+  The ledger keeps the history and the aggregates and computes the results. The
+  cockpit displays them. Contracts and storage are decided in the component
+  repositories.
+rationale: >-
+  A fixed catalog keeps each report definable, testable and comparable over
+  time, while assembling reports would turn the cockpit into an analytics tool.
+  Showing answers with their objects lets a number lead to its records, and
+  building the statement from the blocks of the pages keeps one meaning for
+  every figure. Scopes that follow what a viewer can see or works on let one
+  page answer for the whole instance. Recording changes as intervals answers
+  questions about the past without storing every derived value for every day,
+  and forecast rows make future states visible without rewriting history.
+  Deriving the current status on read keeps one source for the present.
+supersedes:
+  - DEC-0048
+  - DEC-0052

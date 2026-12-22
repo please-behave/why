@@ -6,7 +6,7 @@ context: >-
   several unrelated owners: every signed-in viewer sees every public
   repository of every owner, and the explicit list of user IDs in
   cockpit:DEC-0004 adds a second path to sign in that needs maintenance.
-  DEC-0024 defines the repository inventory, DEC-0032 the monitoring modes and
+  DEC-0024 defines the repository inventory, DEC-0064 the monitoring modes and
   DEC-0006 the component-owned contracts.
 decision: |-
   Viewer access is derived from the collaborators of each repository at
@@ -37,12 +37,12 @@ decision: |-
     the same owner.
   - A viewer without a relationship to an owner sees nothing of it.
   - An administrator of a repository may change its monitoring mode and note
-    (DEC-0032).
+    (DEC-0064).
 
   Unchanged from DEC-0036
 
   - Refresh interval, spreading and immediate refresh of a new or unarchived
-    repository (DEC-0025), the rule that a sync which does not carry access
+    repository (DEC-0063), the rule that a sync which does not carry access
     leaves it unchanged, the maximum age of access data, the revocation delay,
     failing closed for a viewer without access data, the viewer identity
     coming only from the authenticated session (DEC-0007) and the visibility

@@ -36,7 +36,7 @@ decision: |-
 
   The ledger computes completeness and the cockpit displays it without
   computing it. Commit evidence (DEC-0021), release and deployment evidence
-  (DEC-0059, DEC-0061) and the policy outcome met (DEC-0045) use the same
+  (DEC-0059, DEC-0061) and the policy outcome met (DEC-0066) use the same
   meaning. Completeness is information for people and blocks nothing
   (DEC-0050).
 

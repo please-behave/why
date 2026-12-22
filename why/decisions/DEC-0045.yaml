@@ -6,7 +6,7 @@ context: >-
   DEC-0055 covers only the sets a repository binds itself, and repository health
   under DEC-0024 and DEC-0032 covers only the presence of evidence and reported
   verdicts. Evaluating a repository against the bound policies is not yet
-  decided (please-behave/why#106).
+  decided.
 decision: |-
   What applies
 

@@ -3,16 +3,16 @@ name: Announced Stages Are the Impact Preview
 context: >-
   Owners want to know how many repositories would fail if a Rule Set or a new
   version became binding, including repositories that do not bind the set yet.
-  DEC-0045 already evaluates announced stages as ready or not ready, and
+  DEC-0066 already evaluates announced stages as ready or not ready, and
   DEC-0046 previews waiver expiries the same way and hints 30 days ahead. A
   repository that does not bind the set is reported as not ready without
-  knowing whether its contents would pass. DEC-0045 and DEC-0046 listed an
-  audit mode as follow-up work (please-behave/why#135).
+  knowing whether its contents would pass. An audit mode had been
+  listed as follow-up work.
 decision: |-
   Preview
 
   The impact preview of a requirement is its announced stage: the readiness per
-  repository under DEC-0045, the readiness counts per assignment and the hint
+  repository under DEC-0066, the readiness counts per assignment and the hint
   before a stage or waiver expiry under DEC-0046. No separate audit state
   exists.
 

@@ -81,7 +81,7 @@ A CTO, head of engineering, enterprise architect or security lead who is account
 | P1-W42 | A fair comparison of teams or business units, normalized by size and by what is required of each. | monthly | minute |  |  |
 | P1-W43 | How long does it take from a violation appearing to it being fixed, and is that getting shorter? | monthly | minute |  |  |
 | P1-W44 | Set a target ("95 percent of class A by end of quarter") and see the distance to it. | monthly | glance |  |  |
-| P1-W45 | My own question, cut my own way (by any attribute, period, team), when the prepared answers do not fit. ⚑ DEC-0048: a fixed catalog of reports; viewers do not assemble reports. | monthly | session |  | Against DEC-0048: reports are a fixed catalog of computations; viewers do not assemble their own. |
+| P1-W45 | My own question, cut my own way (by any attribute, period, team), when the prepared answers do not fit. ⚑ DEC-0067: a fixed catalog of reports; viewers do not assemble reports. | monthly | session |  | Against DEC-0067: reports are a fixed catalog of computations; viewers do not assemble their own. |
 | P1-W46 | Get the numbers out for my own slides or BI tool, and get the same report every month without asking. | monthly | minute |  |  |
 | P1-W47 | The number I reported last month is still the number the system shows for last month. | monthly | glance |  |  |
 

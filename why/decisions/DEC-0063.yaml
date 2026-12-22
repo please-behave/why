@@ -1,0 +1,33 @@
+id: DEC-0063
+name: Archived Repositories Stay in the Inventory
+context: >-
+  Archived repositories receive no new commits. The platform sync contract
+  (ledger:CON-0023) reports whether each repository is archived. Operators need
+  to find archived repositories without having them among the active ones.
+decision: |-
+  Archived repositories stay in the inventory of DEC-0024 with their archive
+  flag. Archiving a repository never deletes its stored data. An archived
+  inventory entry prevents the repository from appearing or being counted as
+  unmanaged, even if it has attestations.
+
+  Collectors skip default-branch head fetches for archived repositories. When a
+  repository is unarchived, it is treated as newly discovered for head
+  collection, and its head is fetched even if its last-activity timestamp is
+  unchanged.
+
+  The ledger includes archived repositories in the repository overview only when
+  explicitly requested, each with an archive flag. The heartbeat summary covers
+  only the entries that are not archived, with or without that request.
+
+  The cockpit shows archived repositories only in the repository list and on
+  their own repository pages, which identify them as archived. The Overview
+  excludes them from its views and aggregates.
+rationale: >-
+  Skipping head fetches avoids unnecessary platform requests. Explicit inclusion
+  lets operators find archived repositories and inspect their history while the
+  Overview stays focused on active ones. Retaining entries and history prevents
+  existing attestations from making them appear unmanaged and preserves evidence
+  when work resumes.
+supersedes:
+  - DEC-0025
+  - DEC-0033

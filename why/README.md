@@ -52,15 +52,15 @@ Does this make development expectations easier to define, verify, enforce or und
 - [DEC-0022](decisions/DEC-0022.yaml) Deployment Targets (superseded by DEC-0060)
 - [DEC-0023](decisions/DEC-0023.yaml) Deployment Facts (superseded by DEC-0061)
 - [DEC-0024](decisions/DEC-0024.yaml) Repository Inventory and Status
-- [DEC-0025](decisions/DEC-0025.yaml) Archived Repositories (amended by DEC-0033)
+- [DEC-0025](decisions/DEC-0025.yaml) Archived Repositories (superseded by DEC-0063)
 - [DEC-0026](decisions/DEC-0026.yaml) Shared Web Interface Principles
 - [DEC-0027](decisions/DEC-0027.yaml) UTC Timestamps and Local Display
 - [DEC-0028](decisions/DEC-0028.yaml) Shared Visual Identity and Interface Palette
 - [DEC-0029](decisions/DEC-0029.yaml) Hook-Bound Execution Points Report Like Any Attestation
 - [DEC-0030](decisions/DEC-0030.yaml) API Keys Serve Agent Environments (superseded by DEC-0062)
 - [DEC-0031](decisions/DEC-0031.yaml) Git-Hook Run Identifiers and Commit Links (superseded by DEC-0047)
-- [DEC-0032](decisions/DEC-0032.yaml) Repository Monitoring Modes (amended by DEC-0045 and DEC-0048)
-- [DEC-0033](decisions/DEC-0033.yaml) List Archived Repositories on Request
+- [DEC-0032](decisions/DEC-0032.yaml) Repository Monitoring Modes (superseded by DEC-0064)
+- [DEC-0033](decisions/DEC-0033.yaml) List Archived Repositories on Request (superseded by DEC-0063)
 - [DEC-0034](decisions/DEC-0034.yaml) Attestation Context and Release-Point Reporting
 - [DEC-0035](decisions/DEC-0035.yaml) Rule Set Members That Do Not Apply Do Not Count (superseded by DEC-0055)
 - [DEC-0036](decisions/DEC-0036.yaml) Viewer Access Derived from GitHub Collaborators (superseded by DEC-0037)
@@ -71,17 +71,17 @@ Does this make development expectations easier to define, verify, enforce or und
 - [DEC-0041](decisions/DEC-0041.yaml) Register Rule Set Definitions and Member Digests
 - [DEC-0042](decisions/DEC-0042.yaml) Verify Results Within Their Digest Scheme (superseded by DEC-0056)
 - [DEC-0043](decisions/DEC-0043.yaml) Organization Administrators Derived from the Code Host
-- [DEC-0044](decisions/DEC-0044.yaml) Governance Policies Declared in Code, Registered and Bound (amended by DEC-0053 and DEC-0054)
-- [DEC-0045](decisions/DEC-0045.yaml) Compliance Against Governance Policies (amended by DEC-0046)
+- [DEC-0044](decisions/DEC-0044.yaml) Governance Policies Declared in Code, Registered and Bound (superseded by DEC-0065)
+- [DEC-0045](decisions/DEC-0045.yaml) Compliance Against Governance Policies (superseded by DEC-0066)
 - [DEC-0046](decisions/DEC-0046.yaml) Waivers for Governance Policies
 - [DEC-0047](decisions/DEC-0047.yaml) Commit Links Follow Rewrites and Travel with the Push
-- [DEC-0048](decisions/DEC-0048.yaml) Reports Over Time and Their History (amended by DEC-0052)
+- [DEC-0048](decisions/DEC-0048.yaml) Reports Over Time and Their History (superseded by DEC-0067)
 - [DEC-0049](decisions/DEC-0049.yaml) Announced Stages Are the Impact Preview
 - [DEC-0050](decisions/DEC-0050.yaml) Only a Repository's Own Rules Block
 - [DEC-0051](decisions/DEC-0051.yaml) Complete Rule Sets Need Verified Results (superseded by DEC-0055)
-- [DEC-0052](decisions/DEC-0052.yaml) Reports Are Shown With Their Objects
-- [DEC-0053](decisions/DEC-0053.yaml) The Latest Registered State of a Policy Applies
-- [DEC-0054](decisions/DEC-0054.yaml) Policy Assignments in One File per Rule Set
+- [DEC-0052](decisions/DEC-0052.yaml) Reports Are Shown With Their Objects (superseded by DEC-0067)
+- [DEC-0053](decisions/DEC-0053.yaml) The Latest Registered State of a Policy Applies (superseded by DEC-0065)
+- [DEC-0054](decisions/DEC-0054.yaml) Policy Assignments in One File per Rule Set (superseded by DEC-0065)
 - [DEC-0055](decisions/DEC-0055.yaml) When a Rule Set Is Complete
 - [DEC-0056](decisions/DEC-0056.yaml) Verification of Results Against Registrations
 - [DEC-0057](decisions/DEC-0057.yaml) Ownership of Registrations
@@ -90,3 +90,8 @@ Does this make development expectations easier to define, verify, enforce or und
 - [DEC-0060](decisions/DEC-0060.yaml) Registered Deployment Targets
 - [DEC-0061](decisions/DEC-0061.yaml) Reported Deployment Facts
 - [DEC-0062](decisions/DEC-0062.yaml) What API Keys May Submit
+- [DEC-0063](decisions/DEC-0063.yaml) Archived Repositories Stay in the Inventory
+- [DEC-0064](decisions/DEC-0064.yaml) Monitoring Modes of a Repository
+- [DEC-0065](decisions/DEC-0065.yaml) Governance Policies Are Declared, Registered and Bound
+- [DEC-0066](decisions/DEC-0066.yaml) Evaluating Repositories Against Governance Policies
+- [DEC-0067](decisions/DEC-0067.yaml) Reports on Objects and Their History

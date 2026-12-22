@@ -1,0 +1,106 @@
+id: DEC-0065
+name: Governance Policies Are Declared, Registered and Bound
+context: >-
+  Repositories choose which Rule Sets they import, and Rule Set completeness
+  (DEC-0055) measures those choices. An owner needs to declare which Rule Set
+  versions its repositories must run and from when, including for repositories
+  that have imported no Rule Sets. Several people may own different
+  requirements of one policy.
+decision: |-
+  Document
+
+  A policy is a `policy.toml` file in any directory of any repository outside
+  Rule and Rule Set directories, together with the optional files
+  `assignments/<id>/assignment.toml` next to it. The `policy.toml` declares
+  `kind = "please-behave/policy"` and `format`. The files follow the fixed-name
+  document convention of cli:DEC-0040.
+
+  A policy declares repository classes, assignments and waivers (DEC-0046). A
+  class selects all repositories, repositories by attribute values (custom
+  properties on GitHub), or an explicit list of repositories. An assignment
+  names a Rule Set by its identity under DEC-0058, the classes to which it
+  applies, and stages. Each stage gives a minimum version and the UTC date on
+  which it takes effect. Assignments and stages are unordered. Within an
+  assignment, dates are unique and minimum versions must stay the same or
+  increase in date order. The latest stage whose date has been reached is in
+  force. Future stages are announced.
+
+  Assignment files
+
+  An `assignment.toml` holds the assignments and waivers of one Rule Set. A Rule
+  Set is declared, with its assignments and waivers, in one place only: in one
+  assignment file or in `policy.toml`. This keeps the owner of one file from
+  changing or waiving a Rule Set that has its own file. Classes are declared
+  only in `policy.toml`, because several Rule Sets share them. Who may change
+  which file is left to the code host, for example code owners with a protected
+  branch.
+
+  All files are read from the same commit and registered as one document. Only
+  the CLI knows the separate files, and a change in any of them leads to one new
+  state of the whole policy.
+
+  Registration
+
+  Any repository authenticated by OIDC may register its policies from CI. A
+  policy source consists of the repository identity normalized as in DEC-0010,
+  the repository-relative directory and the branch from the verified OIDC `ref`.
+  Registration alone does not put a policy into effect. Registrations are facts
+  and are never deleted.
+
+  The registration digest covers the parsed document without the `kind` and
+  `format` header, with unordered collections in canonical order. A registration
+  whose digest equals that of the current state changes nothing. Any other
+  registration appends a new state, also when its content or commit was
+  registered before. There is no conflict.
+
+  The current state of a source is the one registered last. It is named by its
+  registration time and the commit that first registered the content now in
+  force: a later commit that leaves the content unchanged does not replace it.
+  Running an old pipeline again puts the old state back in force, as with a
+  deployment pipeline. Protecting the repository and running registrations one
+  after another is the responsibility of the policy repository.
+
+  A policy has no version of its own. `version` is an optional field of format 2
+  without effect on what applies. For the time when policies were ordered by
+  version, what applied is the highest version registered by then.
+
+  Binding and withdrawal
+
+  An organization administrator under DEC-0043 binds a policy to the owner by
+  naming its repository, branch and directory. An owner may bind several
+  policies, and several owners may bind the same policy. A binding follows the
+  branch and applies new states without a binding change. Binding and unbinding
+  are appended with the actor and time. What applied at time T is the state that
+  was current at T for each source whose binding was active at T.
+
+  An owner can withdraw a policy by unbinding it. The source can withdraw its
+  assignments by registering a new state without assignments. Deleting or moving
+  the file has no effect on existing bindings or registrations. A moved file is
+  a new source and requires a new binding.
+
+  Bounds
+
+  Limits on documents, classes, assignments, stages, repositories per list,
+  effective assignments per owner and bindings per owner have defaults. The
+  operator can override them.
+
+  Rejected alternatives
+
+  - Ordering registrations by a run number of the CI provider. It ties the
+    platform to one provider and breaks when the provider changes.
+  - Deriving a version from the Git history. It needs a full clone.
+  - One policy per owner of a requirement. It is possible, but needs a binding
+    each, repeats the classes, and a waiver in any of them applies to all.
+rationale: >-
+  Version control makes policy changes reviewable, and binding lets owners
+  choose which registered policies govern their repositories. The branch already
+  decides which policy applies, so a version that someone has to raise would add
+  work and conflicts without adding a choice. The ledger knows the order of
+  registration without help from the source or its CI provider, and the history
+  of registrations and bindings shows what applied at a given time. One file per
+  Rule Set lets each owner change and review their requirement alone, while the
+  policy stays one unit to register, bind and evaluate.
+supersedes:
+  - DEC-0044
+  - DEC-0053
+  - DEC-0054

@@ -3,8 +3,7 @@ name: Policy Assignments in One File per Rule Set
 context: >-
   A policy under DEC-0044 is one `policy.toml`, which also holds the waivers of
   DEC-0046. Where several people own different requirements, they all have to
-  edit the same file, and a policy with many Rule Sets becomes long
-  (please-behave/why#154).
+  edit the same file, and a policy with many Rule Sets becomes long.
 decision: |-
   Layout
 

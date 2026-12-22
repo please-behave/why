@@ -9,7 +9,7 @@ context: >-
   state and deletes it when the mode returns to `full`, and DEC-0024 derives the
   repository status on read and never stores it, so neither exemptions nor
   violations can be dated. DEC-0045 and DEC-0046 left evaluation at a point in
-  time for reports out of scope (please-behave/why#132).
+  time for reports out of scope.
 decision: |-
   Reports
 

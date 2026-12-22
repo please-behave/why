@@ -5,22 +5,22 @@ context: >-
   before it releases or deploys. A pipeline already blocks where it should,
   because the rules a repository runs fail its run at their execution point, for
   example check in CI or pre-push before secrets leave the machine. A gate would
-  add only governance policies (DEC-0044 to DEC-0046) and the verification of
-  results (DEC-0056). Both describe the intended state of an organization and
-  are information for people. A team that does not meet a policy has an
-  organizational problem, and blocking its releases or deployments over it would
-  stop critical delivery without anything being broken.
+  add only governance policies (DEC-0065, DEC-0066, DEC-0046) and the
+  verification of results (DEC-0056). Both describe the intended state of an
+  organization and are information for people. A team that does not meet a
+  policy has an organizational problem, and blocking its releases or deployments
+  over it would stop critical delivery without anything being broken.
 decision: |-
   Please Behave blocks only through the rules a repository runs at its
   execution points, as DEC-0001 describes governance through feedback and
-  blockade. Governance policy outcomes (DEC-0045), the verification of results
+  blockade. Governance policy outcomes (DEC-0066), the verification of results
   and Rule Set completeness are information for people in the cockpit. They
   never block a run, a release or a deployment.
 
   There is no read path for pipelines. The gateway stays an ingest entry point
   (gateway:DEC-0001) and the ledger read API stays internal to the cockpit
   (DEC-0007, DEC-0036). Policy findings stay health findings, and their rollout
-  stays with announced stages (DEC-0045).
+  stays with announced stages (DEC-0066).
 
   Rejected alternatives
 
