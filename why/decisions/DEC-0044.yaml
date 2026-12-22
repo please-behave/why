@@ -11,6 +11,7 @@ decision: |-
   A policy is a `policy.toml` file in any directory of any repository outside
   Rule and Rule Set directories. It declares `kind = "please-behave/policy"`
   and `format`, following the fixed-name document convention of cli:DEC-0040.
+  Superseded by DEC-0054: that this one file holds the whole policy.
 
   A policy declares repository classes and assignments. A class selects all
   repositories, repositories by attribute values (custom properties on GitHub),
@@ -23,6 +24,10 @@ decision: |-
   announced.
 
   Versions and registration
+
+  Superseded by DEC-0053: the version of a policy, that the highest registered
+  version is current, and conflicts between registrations of a version. The
+  last registered state is current.
 
   The policy carries its own version in `A.B` or `A.B.C` form. Versions are
   compared as in DEC-0039. The highest registered version is current. The
@@ -42,13 +47,13 @@ decision: |-
   An organization administrator under DEC-0043 binds a policy to the owner by
   naming its repository, branch and directory. An owner may bind several
   policies, and several owners may bind the same policy. A binding follows the
-  branch and applies new versions without a binding change. Binding and
+  branch and applies new states without a binding change. Binding and
   unbinding are appended with the actor and time. To determine what applied at
-  time T, take the highest version registered by T for each source whose
-  binding was active at T.
+  time T, take the state under DEC-0053 that was current at T for each source
+  whose binding was active at T.
 
   An owner can withdraw a policy by unbinding it. The source can withdraw its
-  assignments by registering a new current version without assignments.
+  assignments by registering a new state without assignments.
   Deleting or moving the file has no effect on existing bindings or
   registrations. A moved file is a new source and requires a new binding.
 

@@ -1,0 +1,55 @@
+id: DEC-0054
+name: Policy Assignments in One File per Rule Set
+context: >-
+  A policy under DEC-0044 is one `policy.toml`, which also holds the waivers of
+  DEC-0046. Where several people own different requirements, they all have to
+  edit the same file, and a policy with many Rule Sets becomes long
+  (please-behave/why#154).
+decision: |-
+  Layout
+
+  Next to a `policy.toml`, `assignments/<id>/assignment.toml` holds the
+  assignments and waivers of one Rule Set, following the layout of
+  cli:DEC-0040. The files are optional.
+
+  One policy
+
+  The files are part of the same policy, read from the same commit and
+  registered with it as one document. Only the CLI knows them. The registered
+  document keeps its shape, and a change in any file leads to one new state of
+  the whole policy under DEC-0053.
+
+  One place per Rule Set
+
+  A Rule Set is declared in one place only: in one assignment file or in
+  `policy.toml`. This holds for its assignments and its waivers, and keeps the
+  owner of one file from changing or waiving a Rule Set that has its own file.
+
+  Classes are declared only in `policy.toml`, because several Rule Sets share
+  them.
+
+  Permissions
+
+  Who may change which file is left to the code host, for example code owners
+  with a protected branch.
+
+  This supersedes only the provision of DEC-0044 that a single `policy.toml`
+  holds the whole policy.
+
+  Rejected alternatives
+
+  - One policy per owner of a requirement. It is possible today, but needs a
+    binding each, repeats the classes, and a waiver in any of them applies to
+    all.
+
+  Out of scope
+
+  Changes to the components, which follow in their own issues.
+rationale: >-
+  One file per Rule Set lets each owner change and review their requirement
+  alone, while the policy stays one unit to register, bind and evaluate.
+  Combining the files in the CLI keeps the layout out of the registration
+  contract and the evaluation. Leaving permissions to the code host uses the
+  review the policy repository already has.
+supersedes:
+  - DEC-0044

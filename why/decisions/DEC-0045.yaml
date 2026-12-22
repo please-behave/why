@@ -11,8 +11,8 @@ decision: |-
   What applies
 
   Evaluation happens at the current time in UTC over the active bindings of the
-  repository's owner, each policy at its highest registered version. A policy
-  bound by several owners applies to the repositories of each owner only.
+  repository's owner, each policy in its current state under DEC-0053. A
+  policy bound by several owners applies to the repositories of each owner only.
 
   A repository is in the scope of an assignment when it belongs to one of the
   assignment's classes:

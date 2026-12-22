@@ -71,7 +71,7 @@ Does this make development expectations easier to define, verify, enforce or und
 - [DEC-0041](decisions/DEC-0041.yaml) Register Rule Set Definitions and Member Digests
 - [DEC-0042](decisions/DEC-0042.yaml) Verify Results Within Their Digest Scheme
 - [DEC-0043](decisions/DEC-0043.yaml) Organization Administrators Derived from the Code Host
-- [DEC-0044](decisions/DEC-0044.yaml) Governance Policies Declared in Code, Registered and Bound
+- [DEC-0044](decisions/DEC-0044.yaml) Governance Policies Declared in Code, Registered and Bound (amended by DEC-0053 and DEC-0054)
 - [DEC-0045](decisions/DEC-0045.yaml) Compliance Against Governance Policies (amended by DEC-0046)
 - [DEC-0046](decisions/DEC-0046.yaml) Waivers for Governance Policies
 - [DEC-0047](decisions/DEC-0047.yaml) Commit Links Follow Rewrites and Travel with the Push
@@ -80,3 +80,5 @@ Does this make development expectations easier to define, verify, enforce or und
 - [DEC-0050](decisions/DEC-0050.yaml) Only a Repository's Own Rules Block
 - [DEC-0051](decisions/DEC-0051.yaml) Complete Rule Sets Need Verified Results
 - [DEC-0052](decisions/DEC-0052.yaml) Reports Are Shown With Their Objects
+- [DEC-0053](decisions/DEC-0053.yaml) The Latest Registered State of a Policy Applies
+- [DEC-0054](decisions/DEC-0054.yaml) Policy Assignments in One File per Rule Set

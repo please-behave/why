@@ -1,0 +1,63 @@
+id: DEC-0053
+name: The Latest Registered State of a Policy Applies
+context: >-
+  Under DEC-0044 a policy carries its own version, and the highest registered
+  version is current. Nobody selects a policy version, because a binding
+  follows the branch. The version only orders registrations, and every change
+  has to raise it in the one `policy.toml`, which several people have to edit
+  when they own different requirements (please-behave/why#154).
+decision: |-
+  States
+
+  A policy has no version of its own. A policy source stays the repository,
+  directory and branch of DEC-0044. Its current state is the one registered
+  last. What applied at time T is the state that was current at T, for each
+  source whose binding was active at T.
+
+  A registration whose digest equals that of the current state changes
+  nothing. Any other registration appends a new state, also when its content
+  or commit was registered before. There is no conflict.
+
+  A state is named by its commit and registration time. The commit is the one
+  that first registered the content now in force: a later commit that leaves
+  the content unchanged does not replace it.
+
+  Order of registrations
+
+  Running an old pipeline again puts the old state back in force, as with a
+  deployment pipeline. Protecting the repository and running registrations one
+  after another is the responsibility of the policy repository.
+
+  Transition
+
+  `version` stays an optional field of format 2 without effect on what applies,
+  so that a repository can move to a CLI that does not need it. It is dropped
+  with the next format.
+
+  The history before the change keeps its meaning: what applied then is still
+  the highest version registered by then.
+
+  This supersedes only the provisions of DEC-0044 on the version of a policy:
+  that it orders registrations, that the highest one is current and applies at
+  time T, and that a different digest under the same version is a conflict. The
+  rest of DEC-0044 continues to apply, including the registration digest and
+  that registrations are never deleted. Versions of Rules and Rule Sets under
+  DEC-0039 are not affected.
+
+  Rejected alternatives
+
+  - Ordering by a run number of the CI provider. It ties the platform to one
+    provider and breaks when the provider changes.
+  - Deriving the version from the Git history. It needs a full clone.
+
+  Out of scope
+
+  Changes to the components, which follow in their own issues.
+rationale: >-
+  The branch already decides which policy applies, so a version that someone
+  has to raise adds work and conflicts without adding a choice. The order of
+  registration is known to the ledger without any help from the source or its
+  CI provider. The commit leads to the reviewed content, and the registration
+  time says since when it applies.
+supersedes:
+  - DEC-0044
