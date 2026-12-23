@@ -29,4 +29,3 @@ See the [repository declaration](why/repository.yaml) for the aliases assigned t
 - [Interface palette](brand/palette.md) defines the shared interface tokens and verified contrast pairings.
 - [Interface principles](brand/interface-principles.md) govern how Please Behave web views are organized and reviewed.
 - [Personas](personas/README.md) describe the people the cockpit is built for and what each of them wants to see and do.
-- [Cockpit restructure](restructure/cockpit.md) is the temporary target picture for restructuring the cockpit by what people ask.
