@@ -34,10 +34,6 @@ decision: |-
   keeps the execution_points array, so there is no format change (cli:DEC-0026).
   The cockpit presents it as one execution point.
 
-  The cockpit lists attestations as Reported, Commit, Repository, Overall,
-  Execution point, Sender, Context. Reported comes first because it opens the
-  attestation.
-
   Affected requirements and contracts
 
   - Gateway ingest validation and forwarding (gateway:REQ-0007,

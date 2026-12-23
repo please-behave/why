@@ -31,7 +31,7 @@ decision: |-
   immutable provider ID and display name, and the time of the change as the
   current setting and exposes it with the repository overview. Returning to
   `full` removes the current setting, including its mode and note. Every change
-  is also kept as an appended event for reports (DEC-0067).
+  is also kept as an appended event for reports (DEC-0072).
 
   Only an administrator of the repository may change the setting (DEC-0069).
 rationale: >-

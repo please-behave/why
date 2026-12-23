@@ -10,7 +10,7 @@ decision: |-
   Declaration
 
   A policy under DEC-0065 declares waivers next to its assignments, in
-  `policy.toml` or in the assignment file of the Rule Set. A waiver
+  `policy.toml` or in the assignment file of the Rule Set (DEC-0071). A waiver
   names one repository by its identity normalized as in DEC-0010 and one Rule
   Set by its identity under DEC-0058, with a mandatory reason and a mandatory
   expiry date in UTC. A waiver takes effect when the policy state that contains

@@ -1,0 +1,43 @@
+id: DEC-0070
+name: Request IDs and Reason Codes
+context: >-
+  Only the gateway generates a request ID, which no other component sees. An
+  operator who collects the logs of all components in one place (DEC-0038)
+  cannot follow a request from component to component, and a rejection carries
+  no reason, so a failed delivery in CI shows only an exit status. Components
+  own the contracts they expose (DEC-0006) and the ledger is not a public
+  interface (DEC-0007).
+decision: |-
+  All components correlate requests and report reasons in one way.
+
+  Request correlation
+
+  - Every HTTP request a component handles or sends has an ID, a UUID in
+    hyphenated hexadecimal form, carried in the request header X-Request-Id.
+  - In logs the ID is the field request_id of the span that covers the
+    request, so every line written while the request is handled carries it
+    as span.request_id. Events do not repeat it.
+  - The component that starts a chain generates the ID: the gateway for every
+    inbound request, ignoring a value supplied by the client; the cockpit for
+    every inbound browser request; the collector for every delivery to the
+    ledger.
+  - Each component sends its ID to the ledger. The ledger accepts exactly one
+    valid value and otherwise generates its own. It never rejects or changes
+    an answer because of the header, since the header only correlates.
+  - The gateway returns its ID to its client in the X-Request-Id response
+    header.
+  - The CLI shows the ID in its diagnostics and the Action relays it.
+
+  Reason codes
+
+  - A reason is a stable identifier of a case: lowercase letters, digits and
+    underscores, starting with a letter, at most 64 characters.
+  - A code is never renamed or reused, names the case and never carries
+    content.
+  - Each component owns the table of the codes it produces.
+  - The gateway sends its codes to clients in the response header X-Reason,
+    except for status 401. The CLI shows reasons in its diagnostics and the
+    Action relays them.
+rationale: >-
+  One ID lets a log system join the lines of all components. Reasons make
+  failures diagnosable without access to the producer's logs.

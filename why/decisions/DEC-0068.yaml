@@ -24,53 +24,39 @@ decision: |-
   CLI, locally
 
   A pending run records the commit that was HEAD when it ran. The CLI keeps
-  these records per worktree, in its Git directory, and the assignments below
-  in the clone's common Git directory, both bounded in size, and sends nothing
-  at commit, merge or rewrite time. They survive a push, because a rejected
-  push is followed by a rebase.
+  these records and the assignments of runs to commits locally and sends nothing
+  at commit, merge or rewrite time. They survive a push, because a rejected push
+  is followed by a rebase. cli:REQ-0372 defines the storage and what each hook
+  assigns or moves.
 
-  - post-commit assigns the pending runs recorded on the new commit's first
-    parent to the new commit. post-merge does the same when it created a merge
-    commit. Runs of a merge commit's own commit-msg therefore attach to the
-    merge commit and never to a later commit.
-  - post-rewrite handles each old and new pair. It assigns pending runs recorded
-    on the old commit to the new commit (amend, reword). It moves the runs
-    already assigned to the old commit to the new commit, merging the lists for
-    n:1 and keeping the 100 newest. It moves the recorded HEAD of the remaining
-    pending runs, so the runs of a blocked attempt follow the rewrite. It
-    ignores pairs whose new commit is already reachable from a remote-tracking
-    reference.
+  - Runs of a merge commit's own commit-msg attach to the merge commit and never
+    to a later commit.
+  - A rewrite assigns pending runs recorded on the old commit to the new commit
+    (amend, reword). Runs already assigned and the recorded HEAD of remaining
+    pending runs move too, so the runs of a blocked attempt follow the rewrite.
 
   CLI, at push
 
-  pre-push sends one push record with the normalized repository, the pre-push
-  run ID when one exists, the reference updates and the outgoing commits in push
-  order, each with its run IDs, within bounds. It states which commits a
-  pre-push run sent out, not that the remote accepted them. Delivery is one
-  attempt that never blocks the push, and a failure produces a warning.
+  pre-push sends one push record with the outgoing commits and their run IDs
+  (cli:REQ-0381).
 
   Gateway
 
-  API keys and GitHub OIDC may submit push records. The gateway validates
-  structure, format and bounds, forwards the record with the authenticated
-  sender and uses the repository normalization of DEC-0029. The same holds for
-  the commit-link submission, which older CLIs still use. It carries the
-  normalized repository, the full Git commit ID and a bounded list of run IDs.
+  The gateway accepts push records and the commit-link submission, which older
+  CLIs still use (gateway:CON-0009, gateway:CON-0007), and uses the repository
+  normalization of DEC-0029.
 
   Ledger
 
-  The ledger stores push records and links append-only, links in a dedicated
-  table. Each run of a push record becomes a commit link. A link resolves a run
-  only when its run ID, repository and authenticated sender label match the
-  attestation. The newest matching link received by the ledger wins, so a commit
-  that was rewritten after a rejected push and pushed again replaces the earlier
-  link. Resolution works whether the link or the attestation arrives first.
+  The ledger stores push records and links append-only. Each run of a push
+  record becomes a commit link. A link resolves a run only when its run ID,
+  repository and authenticated sender label match the attestation. The newest
+  matching link received by the ledger wins, so a commit that was rewritten
+  after a rejected push and pushed again replaces the earlier link. The resolved
+  commit is exposed separately from the reported one (ledger:CON-0003).
 
-  Attestation history and detail expose the resolved commit in its own optional
-  field alongside the reported commit. Evidence, repository status and Rule Set
-  completeness use only check attestations under DEC-0021, DEC-0024 and DEC-0055
-  and do not read links. The ledger serves the push records that contain a
-  commit.
+  Evidence, repository status and Rule Set completeness use only check
+  attestations under DEC-0021, DEC-0024 and DEC-0055 and do not read links.
 
   Cockpit
 

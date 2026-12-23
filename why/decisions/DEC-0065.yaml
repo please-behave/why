@@ -4,40 +4,10 @@ context: >-
   Repositories choose which Rule Sets they import, and Rule Set completeness
   (DEC-0055) measures those choices. An owner needs to declare which Rule Set
   versions its repositories must run and from when, including for repositories
-  that have imported no Rule Sets. Several people may own different
-  requirements of one policy.
+  that have imported no Rule Sets.
 decision: |-
-  Document
-
-  A policy is a `policy.toml` file in any directory of any repository outside
-  Rule and Rule Set directories, together with the optional files
-  `assignments/<id>/assignment.toml` next to it. The `policy.toml` declares
-  `kind = "please-behave/policy"` and `format`. The files follow the fixed-name
-  document convention of cli:DEC-0040.
-
-  A policy declares repository classes, assignments and waivers (DEC-0046). A
-  class selects all repositories, repositories by attribute values (custom
-  properties on GitHub), or an explicit list of repositories. An assignment
-  names a Rule Set by its identity under DEC-0058, the classes to which it
-  applies, and stages. Each stage gives a minimum version and the UTC date on
-  which it takes effect. Assignments and stages are unordered. Within an
-  assignment, dates are unique and minimum versions must stay the same or
-  increase in date order. The latest stage whose date has been reached is in
-  force. Future stages are announced.
-
-  Assignment files
-
-  An `assignment.toml` holds the assignments and waivers of one Rule Set. A Rule
-  Set is declared, with its assignments and waivers, in one place only: in one
-  assignment file or in `policy.toml`. This keeps the owner of one file from
-  changing or waiving a Rule Set that has its own file. Classes are declared
-  only in `policy.toml`, because several Rule Sets share them. Who may change
-  which file is left to the code host, for example code owners with a protected
-  branch.
-
-  All files are read from the same commit and registered as one document. Only
-  the CLI knows the separate files, and a change in any of them leads to one new
-  state of the whole policy.
+  A policy is declared in files of a repository (DEC-0071), registered from its
+  CI and bound to an owner.
 
   Registration
 
@@ -89,17 +59,13 @@ decision: |-
   - Ordering registrations by a run number of the CI provider. It ties the
     platform to one provider and breaks when the provider changes.
   - Deriving a version from the Git history. It needs a full clone.
-  - One policy per owner of a requirement. It is possible, but needs a binding
-    each, repeats the classes, and a waiver in any of them applies to all.
 rationale: >-
   Version control makes policy changes reviewable, and binding lets owners
   choose which registered policies govern their repositories. The branch already
   decides which policy applies, so a version that someone has to raise would add
   work and conflicts without adding a choice. The ledger knows the order of
   registration without help from the source or its CI provider, and the history
-  of registrations and bindings shows what applied at a given time. One file per
-  Rule Set lets each owner change and review their requirement alone, while the
-  policy stays one unit to register, bind and evaluate.
+  of registrations and bindings shows what applied at a given time.
 supersedes:
   - DEC-0044
   - DEC-0053

@@ -30,8 +30,8 @@ decision: |-
   authentication method: lowercase host, owner and name. Reports by API key
   and by GitHub OIDC for one repository are therefore one repository
   (DEC-0010). Stored attestations are immutable and are not rewritten.
-  Identities already stored with another case remain separate repositories
-  until they are reconciled. New reports use the normalized identity.
+  Identities already stored with another case remain separate
+  repositories. New reports use the normalized identity.
 
   Reported runs are not a complete record. Delivery stays separate from the
   verdict (cli:DEC-0033), and an undelivered run is not retried later.

@@ -97,3 +97,6 @@ Does this make development expectations easier to define, verify, enforce or und
 - [DEC-0067](decisions/DEC-0067.yaml) Reports on Objects and Their History
 - [DEC-0068](decisions/DEC-0068.yaml) Commit Links and Push Records
 - [DEC-0069](decisions/DEC-0069.yaml) Viewer Access Follows the Code Host
+- [DEC-0070](decisions/DEC-0070.yaml) Request IDs and Reason Codes
+- [DEC-0071](decisions/DEC-0071.yaml) Policy Documents and Assignment Files
+- [DEC-0072](decisions/DEC-0072.yaml) History of Status, Outcomes and Monitoring

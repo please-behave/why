@@ -2,15 +2,12 @@ id: DEC-0038
 name: One Logging Model for All Components
 context: >-
   The components log in different formats, on different streams and at a
-  fixed level, and only the gateway generates a request ID, which no other
-  component sees. An operator who collects the logs of all components in one
-  place cannot follow a request from component to component, and a rejection
-  carries no reason, so a failed delivery in CI shows only an exit status.
+  fixed level. An operator collects the logs of all components in one place.
   gateway:REQ-0003, ledger:REQ-0062 and cockpit:REQ-0005 already promise
-  credential-safe, structured and timed logs. Components own the contracts
-  they expose (DEC-0006) and the ledger is not a public interface (DEC-0007).
+  credential-safe, structured and timed logs.
 decision: |-
-  All components log, correlate requests and report reasons in one way.
+  All components log in one way. DEC-0070 covers how they correlate requests
+  and report reasons.
 
   Format and stream
 
@@ -48,40 +45,12 @@ decision: |-
   - route: the matched route pattern, never a concrete path.
   - status: the status the component answers.
   - duration_ms.
-  - reason: a reason code, see below.
+  - reason: a reason code (DEC-0070).
   - <component>_status: the status of a call to another component, for
     example ledger_status.
   - owner and scope for the collector.
   - A message is a short lowercase phrase without a final period. Existing
     messages that a component documents keep their text.
-
-  Request correlation
-
-  - Every HTTP request a component handles or sends has an ID, a UUID in
-    hyphenated hexadecimal form, carried in the request header X-Request-Id.
-  - In logs the ID is the field request_id of the span that covers the
-    request, so every line written while the request is handled carries it
-    as span.request_id. Events do not repeat it.
-  - The component that starts a chain generates the ID: the gateway for every
-    inbound request, ignoring a value supplied by the client; the cockpit for
-    every inbound browser request; the collector for every delivery to the
-    ledger.
-  - Each component sends its ID to the ledger. The ledger accepts exactly one
-    valid value and otherwise generates its own. It never rejects or changes
-    an answer because of the header, since the header only correlates.
-  - The gateway returns its ID to its client in the X-Request-Id response
-    header.
-
-  Reason codes
-
-  - A reason is a stable identifier of a case: lowercase letters, digits and
-    underscores, starting with a letter, at most 64 characters.
-  - A code is never renamed or reused, names the case and never carries
-    content.
-  - Each component owns the table of the codes it produces.
-  - The gateway sends its codes to clients in the response header X-Reason,
-    except for status 401. The CLI shows reasons in its diagnostics and the
-    Action relays them.
 
   Never logged
 
@@ -96,17 +65,6 @@ decision: |-
     metrics endpoint. Reason-coded, structured logs give the operational
     counts, and the business facts are in the ledger. Revisit when logs from
     the components are evaluated in a tracing backend.
-
-  Implemented by
-
-  - gateway: request ID, reasons and levels.
-  - ledger: accepting the request ID and logging writes.
-  - cockpit: generating and sending request IDs, and levels.
-  - github-collector: generating and sending request IDs, and levels.
-  - cli: reason and request ID in diagnostics.
-  - action: relaying reason and request ID.
 rationale: >-
-  One ID and one set of field names let a log system join the lines of all
-  components. Reasons make failures diagnosable without access to the
-  producer's logs. Levels that mean the same everywhere make alerting
-  possible.
+  One set of field names lets a log system join the lines of all components.
+  Levels that mean the same everywhere make alerting possible.

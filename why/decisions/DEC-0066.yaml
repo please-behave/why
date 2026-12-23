@@ -2,7 +2,8 @@ id: DEC-0066
 name: Evaluating Repositories Against Governance Policies
 context: >-
   DEC-0065 lets an owner bind governance policies that assign Rule Set versions
-  to classes of repositories from dated stages. Rule Set completeness (DEC-0055)
+  to classes of repositories from dated stages (DEC-0071). Rule Set completeness
+  (DEC-0055)
   covers only the sets a repository binds itself, and repository status
   (DEC-0024) covers only the presence of evidence.
 decision: |-

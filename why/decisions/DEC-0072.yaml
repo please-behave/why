@@ -1,0 +1,24 @@
+id: DEC-0072
+name: History of Status, Outcomes and Monitoring
+context: >-
+  Reports answer questions about the past (DEC-0067). The current monitoring
+  mode (DEC-0064) and the status derived on read (DEC-0024) alone cannot date
+  exemptions or violations.
+decision: |-
+  - Every change of the monitoring mode is kept as an appended event with mode,
+    note, the actor's provider ID and display name, and time.
+  - Every change of a repository's derived status under DEC-0024 and of the
+    policy outcome under DEC-0066 and DEC-0046 of each Rule Set that is required
+    of it is kept as a dated interval. The current status stays derived on read.
+    The history records changes for reports only.
+  - A change that follows from a date alone, such as a stage coming into force,
+    a waiver expiring or a pending head turning overdue, is recorded with its
+    future date as a forecast row. A later change that makes the forecast wrong
+    replaces it. The past is never rewritten.
+  - History starts when it is introduced. Earlier periods are reported as
+    without history and never reconstructed.
+rationale: >-
+  Recording changes as intervals answers questions about the past without
+  storing every derived value for every day, and forecast rows make future
+  states visible without rewriting history. Deriving the current status on read
+  keeps one source for the present.
