@@ -36,10 +36,6 @@ decision: |-
   - A CLI preview run with its own attestation that never contains `check`,
     enabled centrally through the code host: the strongest candidate, deferred
     until real demand appears.
-
-  Out of scope
-
-  Component changes and contracts. Nothing is implemented.
 rationale: >-
   Announced stages already answer the question for repositories that bind the
   set, and a pull request trial answers it for the others with the CI the team

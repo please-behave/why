@@ -34,10 +34,6 @@ decision: |-
     state that the run cannot change.
 
   Revisit only on real demand.
-
-  Out of scope
-
-  Component changes and contracts. Nothing is implemented.
 rationale: >-
   Blocking belongs where the repository itself is wrong, and the repository's
   own rules already do it at the execution point. Policies and verification

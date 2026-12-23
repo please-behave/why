@@ -24,9 +24,10 @@ decision: |-
   CLI, locally
 
   A pending run records the commit that was HEAD when it ran. The CLI keeps
-  these records and the assignments below in the clone's common Git directory,
-  bounded in size, and sends nothing at commit, merge or rewrite time. They
-  survive a push, because a rejected push is followed by a rebase.
+  these records per worktree, in its Git directory, and the assignments below
+  in the clone's common Git directory, both bounded in size, and sends nothing
+  at commit, merge or rewrite time. They survive a push, because a rejected
+  push is followed by a rebase.
 
   - post-commit assigns the pending runs recorded on the new commit's first
     parent to the new commit. post-merge does the same when it created a merge

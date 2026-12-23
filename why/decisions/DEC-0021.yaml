@@ -21,7 +21,7 @@ decision: >-
   The cockpit's commit-evidence contract and display requirements follow
   the reported-results presentation in cockpit:CON-0002 and
   cockpit:REQ-0010 and the ledger-computed completeness used in
-  cockpit:CON-0006 and cockpit:REQ-0028.
+  cockpit:CON-0006.
 rationale: >-
   Selecting one check attestation for the exact commit ties the result to
   one reported run and avoids combining partial outcomes from different

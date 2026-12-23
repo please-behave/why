@@ -10,10 +10,9 @@ context: >-
 decision: |-
   Any execution point, including the Git-hook points and project-defined
   ones, can be reported as an attestation, one per run and also when the run
-  fails. Evidence and status stay based solely on check: DEC-0021, DEC-0024,
-  the dashboard verdict of cockpit:DEC-0016 and Rule Set completeness
-  (ledger:REQ-0040). Other execution points are informational and appear in
-  the attestation histories.
+  fails. Evidence and status stay based solely on check: DEC-0021, DEC-0024
+  and Rule Set completeness (ledger:REQ-0040). Other execution points are
+  informational and appear in the attestation histories.
 
   The commit is optional. A run before the commit exists reports none, and an
   attestation without a commit is evidence for no commit. An attestation

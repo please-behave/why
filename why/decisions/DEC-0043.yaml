@@ -20,9 +20,7 @@ decision: |-
   The operator configures infrastructure, secrets and tenancy, including which
   owners are collected and which repositories may send data.
 
-  Delegation to additional administrators remains open. Possible approaches
-  are delegation recorded in the ledger or a team or custom role on the code
-  host.
+  This decision does not cover delegation to additional administrators.
 rationale: >-
   The code host supplies the authority for each owner. Expiring collected
   authority limits how long a revoked administrator can retain access.
