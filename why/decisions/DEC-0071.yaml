@@ -17,8 +17,8 @@ decision: |-
   class selects all repositories, repositories by attribute values (custom
   properties on GitHub), or an explicit list of repositories. An assignment
   names a Rule Set by its identity under DEC-0058, the classes to which it
-  applies, and stages. Each stage gives a minimum version and the UTC date on
-  which it takes effect. Assignments and stages are unordered. Within an
+  applies, and stages. Each stage gives a minimum version and the date
+  (DEC-0027) on which it takes effect. Assignments and stages are unordered. Within an
   assignment, dates are unique and minimum versions must stay the same or
   increase in date order. The latest stage whose date has been reached is in
   force. Future stages are announced.

@@ -13,7 +13,7 @@ decision: |-
   `policy.toml` or in the assignment file of the Rule Set (DEC-0071). A waiver
   names one repository by its identity normalized as in DEC-0010 and one Rule
   Set by its identity under DEC-0058, with a mandatory reason and a mandatory
-  expiry date in UTC. A waiver takes effect when the policy state that contains
+  expiry date (DEC-0027). A waiver takes effect when the policy state that contains
   it is registered. Review and history come from the policy
   repository, for example through a pull request. Waivers cover no classes and
   lower no minimum version: a requirement that should apply later for many

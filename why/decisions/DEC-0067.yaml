@@ -37,7 +37,7 @@ decision: |-
   A scope is an owner, a repository, a policy, the class of a policy, a Rule
   Set, a custom property of the code host, every repository the viewer can see
   or the repositories the viewer can at least push to. The period is a range of
-  calendar dates in UTC (DEC-0027). A report sums only over the repositories the
+  calendar dates (DEC-0027). A report sums only over the repositories the
   viewer can see under DEC-0069, for every scope, and states how many
   repositories in scope are visible.
 

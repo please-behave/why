@@ -9,7 +9,7 @@ context: >-
 decision: |-
   What applies
 
-  Evaluation happens at the current time in UTC over the active bindings of the
+  Evaluation happens at the current time, by the day of DEC-0027, over the active bindings of the
   repository's owner, each policy in its current state. A policy bound by
   several owners applies to the repositories of each owner only. DEC-0067 covers
   what applied at a past date.

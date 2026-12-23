@@ -54,7 +54,7 @@ Does this make development expectations easier to define, verify, enforce or und
 - [DEC-0024](decisions/DEC-0024.yaml) Repository Inventory and Status
 - [DEC-0025](decisions/DEC-0025.yaml) Archived Repositories (superseded by DEC-0063)
 - [DEC-0026](decisions/DEC-0026.yaml) Shared Web Interface Principles
-- [DEC-0027](decisions/DEC-0027.yaml) UTC Timestamps and Local Display
+- [DEC-0027](decisions/DEC-0027.yaml) UTC Timestamps, Local Display and Calendar Days of the Installation
 - [DEC-0028](decisions/DEC-0028.yaml) Shared Visual Identity and Interface Palette
 - [DEC-0029](decisions/DEC-0029.yaml) Hook-Bound Execution Points Report Like Any Attestation
 - [DEC-0030](decisions/DEC-0030.yaml) API Keys Serve Agent Environments (superseded by DEC-0062)

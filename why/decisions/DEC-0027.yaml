@@ -1,15 +1,37 @@
 id: DEC-0027
-name: UTC Timestamps and Local Display
+name: UTC Timestamps, Local Display and Calendar Days of the Installation
 context: >-
   Please Behave components produce, store and exchange timestamps for the
   same events. Viewers need to recognize those times in their own time zone.
-decision: >-
+  Reports, stages and waivers use calendar days, which have no meaning
+  without a time zone. An organization expects a stage to start and a report
+  to be cut at its own midnight.
+decision: |-
+  Instants
+
   A timestamp represents an instant. Store it in UTC and use RFC 3339 with
   a Z suffix in textual storage and data exchanged between components.
   Never store or send a local time without an offset. Convert an instant
   to the viewer's local time zone only for display. Never use a fixed
   display time zone.
+
+  Calendar days
+
+  A calendar day is a day in the time zone of the installation. The operator
+  sets one IANA time zone name, such as `Europe/Berlin`, on the ledger; the
+  default is UTC. It applies to every calendar day: report periods and days,
+  stage dates, waiver expiry dates and forecasts. A day follows the clock
+  changes of the zone and is never computed with a fixed offset. The ledger
+  names the zone in its API, and every other component takes it from there
+  instead of having a setting of its own. A calendar day is never converted to
+  the viewer's time zone. After a change of the time zone, days follow the new
+  zone, and data kept per day before the change stays as it is.
 rationale: >-
   A canonical representation keeps an instant unambiguous across machines
   and time zones. Local display lets viewers relate the instant to their
-  own clocks without changing the underlying evidence.
+  own clocks without changing the underlying evidence. One time zone for
+  the days gives every viewer the same report and every repository the same
+  moment at which a stage takes effect; days per viewer would give each
+  viewer other numbers, and days in UTC start in the middle of the working
+  day or evening for many organizations. A single setting on the ledger, which
+  computes the days, cannot contradict another one.
