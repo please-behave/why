@@ -3,7 +3,7 @@ name: Evaluating Repositories Against Governance Policies
 context: >-
   DEC-0065 lets an owner bind governance policies that assign Rule Set versions
   to classes of repositories from dated stages (DEC-0071). Rule Set completeness
-  (DEC-0055)
+  (DEC-0073)
   covers only the sets a repository binds itself, and repository status
   (DEC-0024) covers only the presence of evidence.
 decision: |-
@@ -40,7 +40,7 @@ decision: |-
   - `missing` when the attestation does not bind the set at `check`.
   - `outdated` when it binds the set in a version lower than required.
   - `failing` when the bound version is sufficient but not complete under
-    DEC-0055, including a version that is not registered.
+    DEC-0073, including a version that is not registered.
   - `met` when the bound version is sufficient and complete.
 
   A waiver replaces the outcome with `waived` until its expiry date (DEC-0046).

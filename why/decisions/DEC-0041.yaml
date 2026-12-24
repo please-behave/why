@@ -11,7 +11,7 @@ decision: |-
   It also covers the complete parsed knowledge document and the list of
   members with each member's rule identity (DEC-0010), version (DEC-0039),
   digest (DEC-0040), enabled state in the set, effective execution points
-  and flag indicating whether it declares file-change triggers (DEC-0055).
+  and flag indicating whether it declares file-change triggers (DEC-0073).
 
   This supersedes DEC-0017. Register
   each version once from the CI of the repository that holds the set under

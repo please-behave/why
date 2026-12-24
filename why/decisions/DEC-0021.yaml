@@ -1,7 +1,7 @@
 id: DEC-0021
 name: Evidence per Commit
 context: >-
-  DEC-0055 defines Rule Set completeness for a repository. A release can
+  DEC-0073 defines Rule Set completeness for a repository. A release can
   refer to an older commit, so viewers need the results and completed Rule
   Sets for that particular commit.
 decision: >-
@@ -10,7 +10,7 @@ decision: >-
   tie, use the greater attestation identifier as in ledger:CON-0002. Without a
   qualifying attestation the commit has no evidence. The selected attestation
   determines the reported rule results and the completed Rule Sets. Apply
-  DEC-0055 to that attestation. The cockpit displays the ledger's computation as
+  DEC-0073 to that attestation. The cockpit displays the ledger's computation as
   reported evidence under DEC-0008.
 
   The ledger commit-evidence read contract follows the receipt ordering of

@@ -82,7 +82,7 @@ Does this make development expectations easier to define, verify, enforce or und
 - [DEC-0052](decisions/DEC-0052.yaml) Reports Are Shown With Their Objects (superseded by DEC-0067)
 - [DEC-0053](decisions/DEC-0053.yaml) The Latest Registered State of a Policy Applies (superseded by DEC-0065)
 - [DEC-0054](decisions/DEC-0054.yaml) Policy Assignments in One File per Rule Set (superseded by DEC-0065)
-- [DEC-0055](decisions/DEC-0055.yaml) When a Rule Set Is Complete
+- [DEC-0055](decisions/DEC-0055.yaml) When a Rule Set Is Complete (superseded by DEC-0073)
 - [DEC-0056](decisions/DEC-0056.yaml) Verification of Results Against Registrations
 - [DEC-0057](decisions/DEC-0057.yaml) Ownership of Registrations
 - [DEC-0058](decisions/DEC-0058.yaml) Rule Set Identity and Versioning
@@ -100,3 +100,4 @@ Does this make development expectations easier to define, verify, enforce or und
 - [DEC-0070](decisions/DEC-0070.yaml) Request IDs and Reason Codes
 - [DEC-0071](decisions/DEC-0071.yaml) Policy Documents and Assignment Files
 - [DEC-0072](decisions/DEC-0072.yaml) History of Status, Outcomes and Monitoring
+- [DEC-0073](decisions/DEC-0073.yaml) A Rule That Nothing Triggered Counts as Passed

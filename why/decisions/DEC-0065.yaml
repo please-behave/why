@@ -2,7 +2,7 @@ id: DEC-0065
 name: Governance Policies Are Declared, Registered and Bound
 context: >-
   Repositories choose which Rule Sets they import, and Rule Set completeness
-  (DEC-0055) measures those choices. An owner needs to declare which Rule Set
+  (DEC-0073) measures those choices. An owner needs to declare which Rule Set
   versions its repositories must run and from when, including for repositories
   that have imported no Rule Sets.
 decision: |-
