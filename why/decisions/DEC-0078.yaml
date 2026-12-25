@@ -1,0 +1,36 @@
+id: DEC-0078
+name: The Gateway Bridges Short Outages of the Ledger
+context: >-
+  Git hooks deliver a run once and never repeat it, and a CI run ends after its
+  delivery. When the ledger is unreachable for a few minutes, for example during
+  an update, their results are lost although the gateway is running.
+decision: |-
+  The gateway keeps validated deliveries that report what happened in a run,
+  which are attestations, commit links and push records, in its memory while the
+  ledger does not take them, and passes them on once it does. It answers them
+  with status 202: the gateway has accepted the delivery, the ledger has not
+  confirmed it.
+
+  - The buffer is limited in size and age. A full buffer refuses with 503 as
+    without a buffer. Every delivery that is given up is logged as lost.
+  - A delivery carries the time at which the gateway received it, and the ledger
+    records that time. The run that arrived last decides (DEC-0075), also when
+    the ledger learns of it later.
+  - A delivery carries an identity from the gateway, so that repeating it has no
+    further effect.
+  - Registrations, releases and deployments are not buffered. Their senders need
+    the answer of the ledger, such as a conflict, and can repeat them.
+
+  The sender treats 202 as success and says that the gateway accepted the
+  delivery. That a restart of the gateway can still lose it is explained in the
+  documentation and not repeated in every message.
+
+  Rejected alternatives
+
+  - Storing the buffer. It needs a volume or a database for every instance. It
+    can follow when outages turn out to last longer than memory bridges.
+  - Repeating in the CLI. It would hold up commits and pushes.
+rationale: >-
+  An update or a short outage of the ledger should not leave gaps in the
+  evidence. Memory is enough for minutes and keeps the gateway free of storage
+  to operate.

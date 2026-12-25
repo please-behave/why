@@ -1,0 +1,35 @@
+id: DEC-0077
+name: Binding a Policy Across Organizations Grants No Sight
+context: >-
+  In a corporate group one organization can set requirements that are binding
+  for its companies, each with an organization of its own. DEC-0065 lets
+  several owners bind the same policy. The people of a bound organization may
+  not have access to the repository that holds the policy.
+decision: |-
+  An organization administrator can bind a policy of any organization, also one
+  whose repository they cannot see at the code host. It applies like a policy
+  of their own organization.
+
+  Visibility follows DEC-0069 alone. A binding gives nobody access to a
+  repository, neither to the repository of the policy nor to those of another
+  organization that binds it.
+
+  Viewers of the bound organization see what the policy requires of it: the
+  address of the policy, its classes, Rule Sets, minimum versions and dates,
+  and its waivers. A repository that the viewer cannot see is never named, also
+  when a class or a waiver of the policy names it, and is not counted. The
+  registered document and its history stay hidden from a viewer who cannot see
+  the repository of the policy.
+
+  The cockpit suggests only visible repositories and does not tell whether an
+  entered one exists. An administrator who knows the address of a policy can bind
+  it and then sees its requirements. That is accepted, because nobody can be
+  bound by requirements they cannot read.
+
+  Giving the people who have to meet a policy access to its repository is the
+  responsibility of the organizations. Without it everything works, but links to
+  the policy lead nowhere for them.
+rationale: >-
+  A group can state its requirements once instead of copying them into every
+  organization. The code host stays the only source of access, so a policy can
+  never show employees repositories they may not see there.

@@ -104,3 +104,5 @@ Does this make development expectations easier to define, verify, enforce or und
 - [DEC-0074](decisions/DEC-0074.yaml) A Disabled Rule Counts Nowhere
 - [DEC-0075](decisions/DEC-0075.yaml) The CI Run That Arrived Last Decides
 - [DEC-0076](decisions/DEC-0076.yaml) The Address of the Server Stays Out of Output
+- [DEC-0077](decisions/DEC-0077.yaml) Binding a Policy Across Organizations Grants No Sight
+- [DEC-0078](decisions/DEC-0078.yaml) The Gateway Bridges Short Outages of the Ledger
