@@ -1,0 +1,27 @@
+id: DEC-0075
+name: The CI Run That Arrived Last Decides
+context: >-
+  The state of a repository and its policy outcomes rest on its newest
+  attestation containing check, and newest means received last. Somebody can
+  run CI again for an older commit, and that result then decides until the next
+  run arrives. The question was whether the ledger should prefer the run of the
+  newest commit instead.
+decision: |-
+  The run received last decides, whatever commit it belongs to. Please Behave
+  does not try to recognize a repeated or outdated pipeline.
+
+  The latest commit of the default branch is watched independently
+  (DEC-0024), so a latest commit without a check does not go unnoticed.
+
+  Results that must not decide, such as those of a pull request, are sent at an
+  execution point other than check. They are visible as evidence and decide
+  neither the state nor a policy outcome. Sending them is a choice of the
+  project and is not prevented.
+
+  Rejected alternative: prefer the run of the newest observed commit. An old
+  pipeline can also deploy an old state again, and Please Behave would hide
+  what ran last while covering only part of the consequences.
+rationale: >-
+  How pipelines are repeated is an organizational matter with effects far
+  beyond Please Behave. A rule that anybody can predict is worth more than one
+  that guesses the intention behind a run.

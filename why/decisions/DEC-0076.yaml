@@ -1,0 +1,16 @@
+id: DEC-0076
+name: The Address of the Server Stays Out of Output
+context: >-
+  Public repositories use Please Behave with a private installation. Their CI
+  logs, job summaries and hook output can be read by anybody. Showing the
+  target of a delivery would help to notice a wrong configuration.
+decision: >-
+  The CLI and the Action never print the gateway address or its host, neither
+  in messages and errors nor in reports and summaries. A failed delivery is
+  described without it. The one exception is the cockpit address in links of
+  the job summary, which a project turns on for itself and which warns of the
+  disclosure.
+rationale: >-
+  Whoever can read a repository need not learn where its server runs, because
+  a known address invites attacks. The person who configures the address can
+  look it up where they set it.
