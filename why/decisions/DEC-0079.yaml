@@ -1,0 +1,29 @@
+id: DEC-0079
+name: The Execution Point Alone Chooses the Reviews
+context: >-
+  A run can leave out its AI reviews with checks-only. The option was meant for
+  trying something locally without a model call, but CI workflows use it to save
+  cost. Such a run reports every review as NOT_RUN without evaluating its
+  triggers, so nobody can tell a review that nothing triggered from one that
+  should have run and was left out (DEC-0073).
+decision: |-
+  A run executes every rule that belongs to its execution point. The option
+  checks-only is removed from the CLI and the Action in their next major
+  versions.
+
+  Where a review runs is decided by its execution points. A review that should
+  cost nothing in CI does not run at check but at a Git hook such as pre-push.
+  Somebody who wants to try only the checks runs an execution point without
+  reviews.
+
+  With the option gone, a NOT_RUN in a passed run always means that nothing
+  triggered the rule. The known limit of DEC-0073 then applies only to runs of
+  older CLI versions, whose stored evidence stays as it is.
+
+  Rejected alternatives
+
+  - Sending the reason for each NOT_RUN. It adds a field to every contract to
+    describe a case that nobody needs.
+rationale: >-
+  One place decides what runs, so evidence means the same everywhere. A caller
+  can no longer weaken a run without a trace in the rules.

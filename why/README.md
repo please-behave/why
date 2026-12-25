@@ -106,3 +106,4 @@ Does this make development expectations easier to define, verify, enforce or und
 - [DEC-0076](decisions/DEC-0076.yaml) The Address of the Server Stays Out of Output
 - [DEC-0077](decisions/DEC-0077.yaml) Binding a Policy Across Organizations Grants No Sight
 - [DEC-0078](decisions/DEC-0078.yaml) The Gateway Bridges Short Outages of the Ledger
+- [DEC-0079](decisions/DEC-0079.yaml) The Execution Point Alone Chooses the Reviews
