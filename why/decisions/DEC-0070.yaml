@@ -38,6 +38,8 @@ decision: |-
   - The gateway sends its codes to clients in the response header X-Reason,
     except for status 401. The CLI shows reasons in its diagnostics and the
     Action relays them.
+  - For status 401 only the log of the gateway names the cause, so that a
+    sender without access cannot probe credentials.
 rationale: >-
   One ID lets a log system join the lines of all components. Reasons make
   failures diagnosable without access to the producer's logs.
