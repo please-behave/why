@@ -101,3 +101,4 @@ Does this make development expectations easier to define, verify, enforce or und
 - [DEC-0071](decisions/DEC-0071.yaml) Policy Documents and Assignment Files
 - [DEC-0072](decisions/DEC-0072.yaml) History of Status, Outcomes and Monitoring
 - [DEC-0073](decisions/DEC-0073.yaml) A Rule That Nothing Triggered Counts as Passed
+- [DEC-0074](decisions/DEC-0074.yaml) A Disabled Rule Counts Nowhere
