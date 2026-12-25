@@ -16,8 +16,8 @@ decision: |-
   be evaluated and is not complete. Other execution points are stored but do
   not decide completeness.
 
-  A member counts only if its effective execution points contain check: its own
-  where it declares any, and otherwise those of its Rule Set. The registration
+  A member counts only if it is enabled (DEC-0074) and its effective execution
+  points contain check: its own where it declares any, and otherwise those of its Rule Set. The registration
   of the bound version carries what the ledger needs to decide this and whether
   a member declares file-change triggers.
 

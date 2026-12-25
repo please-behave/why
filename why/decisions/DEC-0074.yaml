@@ -1,0 +1,16 @@
+id: DEC-0074
+name: A Disabled Rule Counts Nowhere
+context: >-
+  A Rule Set version can carry a member as disabled. Such a rule never runs
+  (cli:REQ-0144) and a project cannot enable it again (cli:REQ-0188). Judged
+  like any other member, it kept every repository from completing the set.
+decision: >-
+  A member that the bound version of a Rule Set disables is left out wherever a
+  run, release or deployment is judged against that version, whatever result is
+  reported for it. A set without an enabled member is complete once it is
+  bound. Lists of members still name the rule and its state.
+rationale: >-
+  Only the publisher of a Rule Set can disable a rule, and does so with a new
+  version. A policy demands a minimum version, so a repository on the newer
+  version meets it without that rule. Counting the rule, the alternative, asks
+  repositories for a result that they have no way to produce.
