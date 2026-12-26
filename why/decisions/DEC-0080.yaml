@@ -19,23 +19,16 @@ decision: |-
 
   Renamed
 
-  - Collectors report the number under which the code host keeps a repository
-    across renames. A deleted entry whose number a present repository carries
-    was renamed to that repository.
-  - The former name appears in no list. The present repository names it and
-    links to its history, and whoever may see the present repository may read
-    the history of its former names. The monitoring setting moves along.
-  - Stored facts keep the name under which they arrived. No trend or report
-    joins the history before and after a rename.
+  - A repository that a sync finds under another name is the same repository
+    (DEC-0081). It is not deleted, and its records, its history and its
+    monitoring setting continue under the new name.
   - A policy that names a repository is not changed. Its author adapts it.
 
   Reused names
 
-  - A name that reappears with another number is another repository. The records
-    of the former one must not be shown for it.
+  - A name that reappears with another number is another repository, which
+    starts without records. The deleted one stays a repository of its own.
 rationale: >-
-  The number of the code host is the only proof that two names are one
-  repository. Linking the histories answers what happened before a rename
-  without rewriting evidence, which stays as it was received (DEC-0029).
-  Visibility stays with what the code host confirms today: the rights on the
-  present repository, or the administration of the owner.
+  A renamed repository answers for the same code, so its evidence and trends
+  belong together. Visibility stays with what the code host confirms today: the
+  rights on the present repository, or the administration of the owner.

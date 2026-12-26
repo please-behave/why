@@ -1,0 +1,38 @@
+id: DEC-0081
+name: Repository Identity Independent of the Name
+context: >-
+  The ledger identifies a repository by its host, owner and name. A name
+  changes when a repository is renamed or transferred, and it can be given to
+  another repository later. The name therefore splits one history in two or
+  joins two histories in one. Senders such as Git hooks know only the name.
+decision: |-
+  The ledger gives every repository an internal identity of its own. Stored
+  records refer to it. The name is an attribute for display and for addressing.
+
+  - The code host identifies a repository by platform, host and the number it
+    keeps across renames. Numbers of different hosts are unrelated. Collectors
+    register repositories with that number, and the ledger maps it to the
+    internal identity. A repository that a collector no longer finds is
+    deregistered: it counts as deleted (DEC-0080) and keeps its identity.
+  - A record arrives with a name. The ledger resolves it once, on receipt, to
+    the repository that holds the name, or that held it last when no other one
+    took it since. It also keeps the name as received (DEC-0029). Resolving by
+    name is accepted, because local senders know nothing else.
+  - A name that no collector has registered gets an identity that is marked
+    unverified. No code host states who may see it, so only administrators of
+    the owner it names see it, and it takes part in no count and no policy. The
+    first sync that reports the name registers it, or merges it into the
+    repository that already has the number.
+  - Interfaces and addresses keep using the name. The internal identity is
+    exposed only where a name does not tell two repositories apart.
+
+  A CI environment can prove the number of its repository, for example with a
+  claim of its OIDC token. Checking it on receipt can raise the trust in a
+  record later. It is no condition for resolving the name.
+rationale: >-
+  With an identity of its own, a rename changes one attribute and no evidence,
+  and a reused name needs no special case. The number of the code host as the
+  key would tie records to one platform, fail for records that arrive before a
+  sync and prevent linking a repository that moves to another platform. Writing
+  the new name into all records on a rename needs fewer changes, but alters
+  received evidence and still cannot tell apart two repositories with one name.
