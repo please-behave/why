@@ -23,6 +23,12 @@ decision: |-
     the owner it names see it, and it takes part in no count and no policy. The
     first sync that reports the name registers it, or merges it into the
     repository that already has the number.
+  - A policy belongs to the repository that registered it, and a binding to the
+    repository whose policy was bound. The administrator binds by name and the
+    ledger derives the identity. A renamed policy repository keeps its bindings
+    and its policies. When the repository is deleted, the bindings stay in force
+    and are marked, so that administrators notice. Repository names inside a
+    policy or waiver stay names, because their author means whoever holds them.
   - Interfaces and addresses keep using the name. The internal identity is
     exposed only where a name does not tell two repositories apart.
 
@@ -36,3 +42,5 @@ rationale: >-
   sync and prevent linking a repository that moves to another platform. Writing
   the new name into all records on a rename needs fewer changes, but alters
   received evidence and still cannot tell apart two repositories with one name.
+  A binding by name would lose its policy on a rename and could follow a policy
+  that another repository registers under the old name without anyone agreeing.
