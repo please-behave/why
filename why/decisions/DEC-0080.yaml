@@ -1,0 +1,41 @@
+id: DEC-0080
+name: Renamed and Deleted Repositories
+context: >-
+  The platform identifies a repository by its name (DEC-0010). When a
+  repository is renamed, the inventory shows two unrelated ones, and the
+  history of the former name is lost to its viewers once the stored access is
+  too old. A deleted repository keeps counting for the same time, and a public
+  one stays visible without end, although nobody finds it at the code host.
+decision: |-
+  Deleted
+
+  - A repository that a completed sync no longer finds counts as deleted.
+    Losing access to it looks the same, and the platform does not claim to
+    know the difference.
+  - Like an archived repository (DEC-0063), it keeps its data, takes part in no
+    count and no policy, and is listed only on request.
+  - The code host no longer states who may see it, so only administrators of its
+    owner see it. This is an exception to DEC-0069.
+
+  Renamed
+
+  - Collectors report the number under which the code host keeps a repository
+    across renames. A deleted entry whose number a present repository carries
+    was renamed to that repository.
+  - The former name appears in no list. The present repository names it and
+    links to its history, and whoever may see the present repository may read
+    the history of its former names. The monitoring setting moves along.
+  - Stored facts keep the name under which they arrived. No trend or report
+    joins the history before and after a rename.
+  - A policy that names a repository is not changed. Its author adapts it.
+
+  Reused names
+
+  - A name that reappears with another number is another repository. The records
+    of the former one must not be shown for it.
+rationale: >-
+  The number of the code host is the only proof that two names are one
+  repository. Linking the histories answers what happened before a rename
+  without rewriting evidence, which stays as it was received (DEC-0029).
+  Visibility stays with what the code host confirms today: the rights on the
+  present repository, or the administration of the owner.
