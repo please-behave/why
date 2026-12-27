@@ -1,9 +1,11 @@
 id: DEC-0078
-name: The Gateway Bridges Short Outages of the Ledger
+name: Gateway and Senders Bridge Short Outages
 context: >-
   Git hooks deliver a run once and never repeat it, and a CI run ends after its
   delivery. When the ledger is unreachable for a few minutes, for example during
-  an update, their results are lost although the gateway is running.
+  an update, their results are lost although the gateway is running. An
+  installation with a single gateway instance is also unreachable for some
+  seconds while that instance is replaced.
 decision: |-
   The gateway keeps validated deliveries that report what happened in a run,
   which are attestations, commit links and push records, in its memory while the
@@ -22,15 +24,34 @@ decision: |-
     the answer of the ledger, such as a conflict, and can repeat them.
 
   The sender treats 202 as success and says that the gateway accepted the
-  delivery. That a restart of the gateway can still lose it is explained in the
-  documentation and not repeated in every message.
+  delivery. What can still be lost is explained in the documentation and not
+  repeated in every message.
+
+  An operator can give a gateway instance a directory of its own. It then writes
+  each delivery there before it answers 202, and passes on what it finds there
+  after a restart. Without a directory the buffer stays in memory, and an
+  instance that ends loses what it holds.
+
+  When the gateway itself cannot be reached, only the sender can bridge the
+  outage. The CLI repeats a delivery for as long as the project configures, by
+  default not at all.
+
+  - The setting covers every delivery, including registrations, releases and
+    deployments, so that a workflow need not be started again by hand.
+  - The gateway gives a delivery its identity on receipt, so a repeated run
+    counts as another one. The CLI therefore repeats it only when no gateway
+    took it, and not when only the answer is missing. Registrations, releases
+    and deployments have no further effect when they are repeated.
 
   Rejected alternatives
 
-  - Storing the buffer. It needs a volume or a database for every instance. It
-    can follow when outages turn out to last longer than memory bridges.
-  - Repeating in the CLI. It would hold up commits and pushes.
+  - Storing the buffer always. It needs a volume for every instance, which
+    several instances behind a load balancer do not need.
+  - Repeating in the CLI by default. It holds up a push, and with several
+    gateway instances an outage of all of them is rare.
 rationale: >-
-  An update or a short outage of the ledger should not leave gaps in the
-  evidence. Memory is enough for minutes and keeps the gateway free of storage
-  to operate.
+  An update or a short outage should not leave gaps in the evidence. Memory is
+  enough for minutes and keeps the gateway free of storage to operate. With one
+  instance, a restart during an outage and the replacement of the gateway are
+  the gaps that remain. Closing them costs a volume and a wait, so the operator
+  and the project choose.

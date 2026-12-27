@@ -105,7 +105,8 @@ Does this make development expectations easier to define, verify, enforce or und
 - [DEC-0075](decisions/DEC-0075.yaml) The CI Run That Arrived Last Decides
 - [DEC-0076](decisions/DEC-0076.yaml) The Address of the Server Stays Out of Output
 - [DEC-0077](decisions/DEC-0077.yaml) Binding a Policy Across Organizations Grants No Sight
-- [DEC-0078](decisions/DEC-0078.yaml) The Gateway Bridges Short Outages of the Ledger
+- [DEC-0078](decisions/DEC-0078.yaml) Gateway and Senders Bridge Short Outages
 - [DEC-0079](decisions/DEC-0079.yaml) The Execution Point Alone Chooses the Reviews
 - [DEC-0080](decisions/DEC-0080.yaml) Renamed and Deleted Repositories
 - [DEC-0081](decisions/DEC-0081.yaml) Repository Identity Independent of the Name
+- [DEC-0082](decisions/DEC-0082.yaml) Every Change Carries over to the Next Platform State
