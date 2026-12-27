@@ -26,6 +26,11 @@ decision: |-
   it and then sees its requirements. That is accepted, because nobody can be
   bound by requirements they cannot read.
 
+  When such a repository is renamed, the bound organization keeps seeing the
+  address under which it was bound. An administrator who guesses the new name
+  can confirm it by binding it. That is accepted too: it reveals a name, and
+  neither the content of the repository nor who has access to it.
+
   Giving the people who have to meet a policy access to its repository is the
   responsibility of the organizations. Without it everything works, but links to
   the policy lead nowhere for them.
