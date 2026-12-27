@@ -1,32 +1,37 @@
 id: DEC-0082
-name: Every Change Carries over to the Next Platform State
+name: Every Change Carries over to the Next Platform Version
 context: >-
-  The components are released one by one, and a platform state (platform:DEC-0001)
-  says which versions belong together. Operators update from one state to the
-  next. A change can be compatible for whoever installs each component release
-  and still fail for them, because a state often skips releases in between.
+  The components are released one by one, and a platform version (platform:DEC-0004)
+  says which versions belong together. Operators update from one version to
+  another. A change can be compatible for whoever installs each component release
+  and still fail for them, because a platform version often skips releases in between.
   Ledger 4.0.0 showed this: its migration needed an interruption that the
-  update of a state must not have.
+  update of the platform must not have.
 decision: |-
   Whoever changes a component or a contract between components considers the
-  update from the newest platform state to the next one, and not only the step
-  from the previous release.
+  update from the published platform versions to the next one, and not only the
+  step from the previous release.
 
-  - An operator updates one state at a time. The next update starts when the
-    background work of the last one, such as a backfill, has ended.
+  - Every version of a major version can be updated straight to every later
+    one. A new major version starts from the last version of the old one. The
+    next update starts when the background work of the last one, such as a
+    backfill, has ended.
   - An update needs no knowledge and no step by hand beyond installing the new
-    state. Migrations run on their own before the new ledger starts, and
+    version. Migrations run on their own before the new ledger starts, and
     backfills run on their own after it.
   - No delivery may fail or be lost because of an update. The ledger may be
     unable to answer for a short time, which the gateway and the senders bridge
     (DEC-0078).
   - What the cockpit shows may be incomplete or out of date until the
     background work has ended. After that everything is current.
+  - What a CLI version could deliver keeps arriving after a minor or patch
+    update of the CLI, also at older platform versions that accepted it before.
+    Otherwise the CLI gets a new major version.
   - A change that cannot meet this is discussed before it is built. The answer
-    can be a state in between or a different design. An exception is agreed for
-    one state and named in its release notes.
+    can be a different design, or a new major version whose release notes name
+    what the operator does.
 rationale: >-
   An operator should not have to know the history of the components to update
   them. Considering the update while a change is designed is cheap. Finding the
-  conflict when a state is put together means redesigning what is already
+  conflict when a platform version is put together means redesigning what is already
   released.
