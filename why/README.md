@@ -110,3 +110,4 @@ Does this make development expectations easier to define, verify, enforce or und
 - [DEC-0080](decisions/DEC-0080.yaml) Renamed and Deleted Repositories
 - [DEC-0081](decisions/DEC-0081.yaml) Repository Identity Independent of the Name
 - [DEC-0082](decisions/DEC-0082.yaml) Every Change Carries over to the Next Platform Version
+- [DEC-0083](decisions/DEC-0083.yaml) Agents Read Findings Through the Cockpit

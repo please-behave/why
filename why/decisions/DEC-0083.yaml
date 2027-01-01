@@ -1,0 +1,63 @@
+id: DEC-0083
+name: Agents Read Findings Through the Cockpit
+context: >-
+  The cockpit shows which repositories do not meet their requirements and why.
+  Organizations that work with coding agents want an agent to read the same
+  findings, so that it understands what is wrong and can help to repair it.
+  The Model Context Protocol (MCP) is an interface that agents of different
+  providers support. The ledger has to stay on the private network (DEC-0007).
+decision: |-
+  The cockpit offers a read-only MCP endpoint for findings. A finding is a
+  required Rule Set that a repository does not meet, or another reason for
+  which the cockpit shows a repository as to fix or not checked.
+
+  Scope
+
+  - An agent can list the findings across repositories and read what is known
+    about those of one repository: the Rule Set, the version in use and the one
+    required, the policy that requires it, the failed rules, the CI run where it
+    is known, waivers and announced stages.
+  - Trends, reports, releases and deployments are not offered.
+  - The endpoint changes nothing. Please Behave explains a finding, and the
+    agent repairs it with its own tools and rights, or not at all (DEC-0001).
+  - Tool output, messages and findings of a run stay with the sender
+    (DEC-0008). The agent gets them by running the rule or from the CI run.
+
+  Access
+
+  - An agent acts for a signed-in person and sees what that person sees in the
+    cockpit (DEC-0069). There is no access to everything and no role for agents.
+    An organization administrator sees the organization because the code host
+    grants it.
+  - The cockpit establishes the person through its sign-in provider and accepts
+    only credentials that it issued for this endpoint, never a token of the
+    code host.
+
+  Operation
+
+  - The endpoint is part of the cockpit and not a component of its own. The
+    operator turns it on with a setting of the cockpit. It is off by default.
+  - The ledger stays on the private network. The cockpit reads the findings
+    from it like everything else it shows.
+
+  One meaning
+
+  - The ledger determines the state of a repository and its reasons. The pages
+    of the cockpit and the MCP endpoint both take them from there.
+
+  Rejected alternatives
+
+  - A component of its own. It would be a third service on the Internet and
+    would repeat the sign-in, the ledger client and the viewer handling of the
+    cockpit.
+  - An endpoint of the ledger. It would open the private network boundary.
+  - Access to all data with a key of the installation. It would bypass the
+    rights of the code host and serve administrators only.
+rationale: >-
+  Findings are what a repair starts from, and everything else would widen the
+  interface without helping it. The cockpit is already public, knows the viewer
+  and reads the ledger, so the endpoint adds no new trust boundary between
+  components. It is off by default because it sends names and states of private
+  repositories to the model an agent uses, and whether that is acceptable is a
+  decision of the organization. One place that determines the state keeps an
+  agent from reporting something else than the cockpit shows.
